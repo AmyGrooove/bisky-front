@@ -1,7 +1,0 @@
-export type { IIconProps } from './IIconProps'
-export type { IForwardRefComponent } from './IForwardRefComponent'
-export type { TResponse } from './TResponse'
-export type { TUseQueryOptions } from './TUseQueryOptions'
-export type { TUseMutationOptions } from './TUseMutationOptions'
-export type { IPaginationMeta } from './IPaginationMeta'
-export type { IPaginationQuery } from './IPaginationQuery'
