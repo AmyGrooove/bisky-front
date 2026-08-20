@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+release/
+coverage/
+.env
+.env.local
+.pnpm-store/
+.agents/
+tsconfig.tsbuildinfo
+next-env.d.ts

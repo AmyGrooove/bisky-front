@@ -1,0 +1,22 @@
+allowBuilds:
+  '@parcel/watcher': false
+  core-js-pure: false
+  esbuild: true
+  unrs-resolver: true
+
+autoInstallPeers: false
+
+overrides:
+  # With Vite 8, Storybook skips the vite-tsconfig-paths fallback.
+  'tsconfck@3.1.6>typescript:peer': '-'
+
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-import@2.32.0>eslint': '10.16.0'
+    'eslint-plugin-jsx-a11y@6.10.2>eslint': '10.16.0'
+    'eslint-plugin-react@7.37.5>eslint': '10.16.0'
+
+minimumReleaseAgeExcludePrune: true
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.84.0
