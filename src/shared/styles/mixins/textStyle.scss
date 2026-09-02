@@ -1,0 +1,29 @@
+@use 'sass:map';
+
+$text-line-heights: (
+  12: 16px,
+  16: 24px,
+  20: 28px,
+  24: 32px,
+  28: 36px,
+  32: 40px,
+  40: 48px,
+);
+$text-font-weights: (
+  400: 400,
+  700: 700,
+);
+
+@mixin text-style($size, $weight: 400) {
+  @if not map.has-key($text-line-heights, $size) {
+    @error 'Unknown text style size: #{$size}. Expected one of #{map.keys($text-line-heights)}.';
+  }
+
+  @if $weight != null and not map.has-key($text-font-weights, $weight) {
+    @error 'Unknown text style weight: #{$weight}. Expected one of #{map.keys($text-font-weights)}.';
+  }
+
+  font-size: #{$size}px;
+  line-height: map.get($text-line-heights, $size);
+  font-weight: map.get($text-font-weights, $weight);
+}
