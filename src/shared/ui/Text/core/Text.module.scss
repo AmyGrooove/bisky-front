@@ -1,0 +1,31 @@
+@use '@shared/styles/reusable.scss' as *;
+
+$font-size-variants: 12, 16, 20, 24, 28, 32, 40;
+$font-weight-variants: 400, 700;
+
+.root {
+  margin: 0;
+  color: inherit;
+
+  :where(&) {
+    @include text-style(16);
+  }
+
+  @each $variant in $font-size-variants {
+    &_fontSize_#{$variant} {
+      @include text-style($variant, $weight: null);
+    }
+  }
+
+  @each $variant in $font-weight-variants {
+    &_weight_#{$variant} {
+      font-weight: $variant;
+    }
+  }
+
+  &_clamped {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+  }
+}
