@@ -1,0 +1,10 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  background-color: var(--color-dark-light);
+  @include shimmer(var(--color-dark-lightest));
+
+  &_flexShrinkDisabled {
+    flex-shrink: 0;
+  }
+}
