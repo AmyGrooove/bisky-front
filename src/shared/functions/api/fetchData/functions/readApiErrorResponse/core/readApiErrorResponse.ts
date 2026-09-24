@@ -1,0 +1,41 @@
+import { isNil } from '@shared/functions/checks/isNil'
+import { isObject } from '@shared/functions/checks/isObject'
+import { isString } from '@shared/functions/checks/isString'
+import { ERROR_CODES } from '@shared/static/ApiError'
+import type { IApiErrorResponse } from '@shared/static/ApiError'
+
+const readApiErrorResponse = async (
+  response: Response,
+): Promise<IApiErrorResponse> => {
+  const fallbackErrorResponse: IApiErrorResponse = {
+    code: 'INTERNAL_ERROR',
+    details: null,
+    message: `Network error: ${response.status}`,
+  }
+
+  try {
+    const body: unknown = await response.json()
+
+    if (!isObject(body)) {
+      return fallbackErrorResponse
+    }
+
+    const error = isObject(body.error) ? body.error : body
+    const { details, message } = error
+    const code = ERROR_CODES.find((code) => code === error.code)
+
+    if (
+      isNil(code) ||
+      !isString(message) ||
+      (details !== null && !isObject(details))
+    ) {
+      return fallbackErrorResponse
+    }
+
+    return { code, details, message }
+  } catch {
+    return fallbackErrorResponse
+  }
+}
+
+export { readApiErrorResponse }
