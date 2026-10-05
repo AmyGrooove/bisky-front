@@ -1,0 +1,18 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  inline-size: min(100%, 384px);
+  margin-inline: auto;
+  padding: 4px;
+}
+
+.error {
+  color: var(--color-system-error);
+}
+
+.message {
+  color: var(--color-light-lightest);
+}
