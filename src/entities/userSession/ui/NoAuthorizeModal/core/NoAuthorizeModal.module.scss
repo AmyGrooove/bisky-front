@@ -1,0 +1,27 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  inline-size: min(100%, 384px);
+  margin-inline: auto;
+  padding: 4px;
+}
+
+.credentials {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-dark-deep);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  user-select: all;
+}
+
+.error {
+  color: var(--color-system-error);
+}
