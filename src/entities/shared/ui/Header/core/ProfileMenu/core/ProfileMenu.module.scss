@@ -1,0 +1,42 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--border-radius-16);
+  background-color: var(--color-dark-lightest);
+  @include interactive;
+
+  :focus-visible > & {
+    outline-color: var(--color-accent-lightest);
+  }
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  place-items: center;
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-dark-light);
+}
+
+.name {
+  overflow: hidden;
+  max-inline-size: 20ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel {
+  display: grid;
+  gap: 8px;
+}
+
+.username {
+  padding-inline: 12px;
+  overflow-wrap: anywhere;
+}
