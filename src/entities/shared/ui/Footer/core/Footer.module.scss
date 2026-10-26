@@ -1,0 +1,40 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  border-radius: var(--border-radius-20);
+  background-color: var(--color-dark-deep);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.copyright {
+  color: var(--color-light-deepest);
+}
+
+.link {
+  display: inline-flex;
+  padding-block: 4px;
+  border-radius: var(--border-radius-4);
+  color: var(--color-light-light);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-lightest);
+    outline-offset: 2px;
+  }
+}
