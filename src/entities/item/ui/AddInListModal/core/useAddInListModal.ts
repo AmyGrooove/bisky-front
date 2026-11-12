@@ -1,0 +1,102 @@
+import { useGetItem } from '@entities/item/api/useGetItem'
+import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { useDeleteUserItem } from '@entities/userItem/api/useDeleteUserItem'
+import { usePatchUserItem } from '@entities/userItem/api/usePatchUserItem'
+import type { TLibraryStatus } from '@entities/userItem/types/TLibraryStatus'
+import { isNil } from '@shared/functions/checks/isNil'
+import { ApiError } from '@shared/static/ApiError'
+import { closeDialog } from '@shared/ui/Dialog'
+import { showPromiseToast } from '@shared/ui/Toast'
+
+import { LIBRARY_STATUSES } from '../static/LIBRARY_STATUSES'
+import type { IAddInListModalProps } from '../types/IAddInListModalProps'
+
+const useAddInListModal = (props: IAddInListModalProps) => {
+  const { itemId, excludedStatuses, onAuthorize, onStatusChange } = props
+
+  const { data, error, isFetching, isPending, refetch } = useGetItem(itemId)
+  const patchEntry = usePatchUserItem()
+  const removeEntry = useDeleteUserItem()
+
+  const labels = DICTIONARY.item.addInListModal
+  const statusLabels = DICTIONARY.userItem.status
+
+  const isUnauthorized = error instanceof ApiError && error.status === 401
+  const isAuthRequired =
+    isUnauthorized || (!isNil(data) && data.viewer === undefined)
+  const isLoadError = !isNil(error) && !isUnauthorized && isNil(data)
+  const isRetrying = isLoadError && isFetching
+
+  const isSaving = patchEntry.isPending || removeEntry.isPending
+
+  const currentStatus = data?.viewer?.status
+  const currentStatusLabel = isNil(currentStatus)
+    ? undefined
+    : statusLabels[currentStatus]
+  const statusOptions = LIBRARY_STATUSES.filter(
+    (status) =>
+      status !== currentStatus && excludedStatuses?.includes(status) !== true,
+  ).map((status) => ({ status, label: statusLabels[status] }))
+
+  const handleRetry = () => {
+    void refetch()
+  }
+
+  const saveStatus = async (status: TLibraryStatus | null) => {
+    const isRemoval = status === null
+    const promise = isRemoval
+      ? removeEntry.mutateAsync(itemId)
+      : patchEntry.mutateAsync({ itemId, body: { status } })
+
+    try {
+      await showPromiseToast({
+        promise,
+        loading: { title: labels.saving },
+        success: { title: isRemoval ? labels.removed : labels.saved },
+        error: (failure) => {
+          if (failure instanceof ApiError && failure.status === 401) {
+            return {
+              title: labels.authorizationRequired,
+              action: { label: labels.authorize, onClick: onAuthorize },
+            }
+          }
+
+          return {
+            title:
+              failure instanceof ApiError && failure.status === 409
+                ? labels.statusUnavailable
+                : labels.saveError,
+          }
+        },
+      })
+    } catch {
+      return
+    }
+
+    onStatusChange?.(status)
+  }
+
+  const handleChangeStatus = (status: TLibraryStatus | null) => {
+    if (isSaving) {
+      return
+    }
+
+    closeDialog()
+    void saveStatus(status)
+  }
+
+  return {
+    labels,
+    isLoading: isPending,
+    isAuthRequired,
+    isLoadError,
+    isRetrying,
+    currentStatusLabel,
+    statusOptions,
+    handleAuthorize: onAuthorize,
+    handleChangeStatus,
+    handleRetry,
+  }
+}
+
+export { useAddInListModal }
