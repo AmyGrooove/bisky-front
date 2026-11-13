@@ -1,0 +1,45 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  inline-size: var(--circle-size);
+  aspect-ratio: 1;
+
+  &_big {
+    --circle-size: 180px;
+    --ring-width: 36px;
+  }
+
+  &_small {
+    --circle-size: 120px;
+    --ring-width: 24px;
+  }
+}
+
+.caption {
+  z-index: 1;
+  grid-area: 1 / 1;
+  place-self: center;
+}
+
+.circle {
+  grid-area: 1 / 1;
+  padding: var(--ring-width);
+  border-radius: 50%;
+  background-color: var(--color-dark-light);
+  mask:
+    linear-gradient(currentcolor 0 0) content-box,
+    linear-gradient(currentcolor 0 0);
+  mask-composite: exclude;
+}
+
+.visuallyHidden {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

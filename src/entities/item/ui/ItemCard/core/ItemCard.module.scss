@@ -1,0 +1,159 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-inline-size: 100%;
+
+  &_big {
+    inline-size: 200px;
+
+    .frame {
+      aspect-ratio: 5 / 8;
+    }
+
+    .caption {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .title {
+      padding: 8px;
+      border-radius: 0 0 var(--border-radius-20) var(--border-radius-20);
+      background-color: color-mix(
+        in srgb,
+        var(--color-dark-deepest) 88%,
+        transparent
+      );
+    }
+
+    .edit {
+      position: absolute;
+      inset-block-start: 8px;
+      inset-inline-start: 8px;
+      pointer-events: auto;
+    }
+  }
+
+  &_small {
+    inline-size: 120px;
+
+    .frame {
+      aspect-ratio: 12 / 19;
+    }
+  }
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--border-radius-20);
+  background-color: var(--color-dark-light);
+}
+
+.poster,
+.link {
+  position: absolute;
+  inset: 0;
+}
+
+.placeholder {
+  color: var(--color-light-deepest);
+}
+
+.link {
+  z-index: 1;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  @include transition(border-color);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-accent-lightest);
+  }
+}
+
+.rating {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.edit {
+  flex: none;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.accessibleLabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .root_big .main:has(.link, .edit) {
+    .frame::after {
+      position: absolute;
+      inset: 0;
+      background-color: color-alpha(var(--color-dark-deepest), medium);
+      pointer-events: none;
+      content: '';
+    }
+
+    &:not(:hover, :focus-within) {
+      .frame::after,
+      .edit {
+        opacity: 0;
+      }
+
+      &:has(.poster) .title {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+.root_big .frame::after,
+.root_big .title,
+.root_big .edit {
+  @include transition(opacity);
+}
