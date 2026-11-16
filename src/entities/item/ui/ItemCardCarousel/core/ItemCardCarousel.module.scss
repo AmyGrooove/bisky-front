@@ -1,0 +1,69 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+
+  &_big {
+    --item-carousel-slide-width: 200px;
+    --item-carousel-poster-ratio: 5 / 8;
+
+    gap: 12px;
+  }
+
+  &_small {
+    --item-carousel-slide-width: 120px;
+    --item-carousel-poster-ratio: 12 / 19;
+
+    gap: 8px;
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  color: var(--color-accent-lightest);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.skeleton,
+.linkSlide {
+  box-sizing: border-box;
+  inline-size: var(--item-carousel-slide-width);
+  aspect-ratio: var(--item-carousel-poster-ratio);
+  border-radius: var(--border-radius-20);
+}
+
+.linkSlide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid transparent;
+  background-color: var(--color-dark-light);
+  color: var(--color-light-lightest);
+  text-align: center;
+  overflow-wrap: anywhere;
+  @include transition(border-color);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-accent-lightest);
+  }
+}
