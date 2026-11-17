@@ -1,0 +1,3 @@
+const COLLECTION_VERSION_HEADER = 'Collection-Version'
+
+export { COLLECTION_VERSION_HEADER }
