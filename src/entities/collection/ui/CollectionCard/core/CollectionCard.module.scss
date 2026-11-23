@@ -1,0 +1,103 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-inline-size: 100%;
+
+  &_big {
+    inline-size: 200px;
+  }
+
+  &_small {
+    inline-size: 120px;
+  }
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--border-radius-20);
+  background-color: var(--color-dark-light);
+  color: var(--color-light-lightest);
+}
+
+.poster,
+.placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--color-light-deepest);
+}
+
+.metadata {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.author {
+  margin-inline-start: auto;
+  background-color: var(--color-dark-lightest);
+}
+
+.caption {
+  z-index: 1;
+  min-inline-size: 0;
+  padding: 8px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-dark-deepest) 88%,
+    transparent
+  );
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-20);
+    content: '';
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    border-color: var(--color-accent-lightest);
+  }
+}
+
+.count {
+  color: var(--color-light-deep);
+}
+
+.viewerRating {
+  align-self: flex-start;
+}
+
+.accessibleLabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

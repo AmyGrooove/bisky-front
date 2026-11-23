@@ -1,0 +1,84 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--border-radius-100);
+  color: var(--color-light-lightest);
+  text-decoration: none;
+  background-color: transparent;
+  width: fit-content;
+  cursor: pointer;
+  @include transition((background-color, filter));
+
+  &_small {
+    gap: 4px;
+    padding-right: 4px;
+    max-width: 100px;
+
+    .avatar {
+      width: 12px;
+      height: 12px;
+    }
+
+    .name {
+      @include text-style(12);
+    }
+  }
+
+  &_medium {
+    gap: 4px;
+    padding-right: 4px;
+    max-width: 160px;
+
+    .avatar {
+      width: 24px;
+      height: 24px;
+    }
+
+    .name {
+      @include text-style(16);
+    }
+  }
+
+  &_big {
+    gap: 8px;
+    padding-right: 12px;
+    max-width: 200px;
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+    }
+
+    .name {
+      @include text-style(16, 700);
+    }
+  }
+
+  &_currentUser {
+    background-color: var(--color-accent-deep);
+  }
+
+  &:hover {
+    background-color: var(--color-accent-deepest);
+  }
+
+  &:active {
+    filter: brightness(80%);
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--border-radius-100);
+}
+
+.name {
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
