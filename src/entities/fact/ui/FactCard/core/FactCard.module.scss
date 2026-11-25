@@ -1,0 +1,46 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px 12px;
+  inline-size: 100%;
+  padding: 12px;
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-dark-deep);
+
+  &_big {
+    flex-flow: row wrap;
+    align-items: flex-end;
+    border-radius: var(--border-radius-20);
+
+    .content {
+      flex: 1 1 16rem;
+    }
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.illustration {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-dark-light);
+  color: var(--color-accent-lightest);
+}
+
+.text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
