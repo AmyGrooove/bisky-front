@@ -3,6 +3,7 @@ import type { TFetchDataQueryValue } from './TFetchDataQueryValue'
 interface IFetchDataProps<TResponse = unknown> {
   path: string
 
+  acceptLanguage?: string
   body?: unknown
   credentials?: RequestCredentials
   method?: 'DELETE' | 'GET' | 'PATCH' | 'POST' | 'PUT' | 'QUERY'

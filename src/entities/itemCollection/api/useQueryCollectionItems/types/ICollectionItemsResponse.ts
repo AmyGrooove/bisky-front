@@ -34,12 +34,24 @@ interface ICollectionItemsMetadata {
   description: string | null
 }
 
-interface ICollectionItemsResponse {
+interface ICollectionItemsPage {
   nextCursor: string | null
-  blocks: (ICollectionItemsGroupBlock | ICollectionItemsTextBlock)[]
 
-  items?: ICollectionItem[]
   metadata?: ICollectionItemsMetadata
 }
 
-export type { ICollectionItemsResponse }
+interface IGroupedCollectionItemsPage extends ICollectionItemsPage {
+  blocks: (ICollectionItemsGroupBlock | ICollectionItemsTextBlock)[]
+
+  items?: never
+}
+
+interface IFlatCollectionItemsPage extends ICollectionItemsPage {
+  blocks: []
+  items: ICollectionItem[]
+}
+
+type TCollectionItemsResponse =
+  IGroupedCollectionItemsPage | IFlatCollectionItemsPage
+
+export type { TCollectionItemsResponse as ICollectionItemsResponse }

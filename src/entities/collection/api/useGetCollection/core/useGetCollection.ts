@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { useContext } from 'react'
 
 import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
+import { TEXT_LOCALE_CONTEXT } from '@shared/hooks/useText'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
 import { isNil } from '@shared/functions/checks/isNil'
 import { isObject } from '@shared/functions/checks/isObject'
@@ -15,14 +17,16 @@ import type {
 
 const readCollection = async <TResponse extends { version: number }>(
   collectionId: string,
-  signal?: AbortSignal,
-  view?: 'editor',
+  options: { signal?: AbortSignal; view?: 'editor'; acceptLanguage?: string },
 ) => {
+  const { acceptLanguage, signal, view } = options
+
   if (!isMongoObjectId(collectionId)) {
     throw new Error(getEntitiesText().apiErrors.invalidCollectionId)
   }
 
   const collection = await fetchData<TResponse>({
+    acceptLanguage,
     credentials: 'include',
     path: `/collections/${collectionId}`,
     query: { view },
@@ -58,20 +62,32 @@ const readCollection = async <TResponse extends { version: number }>(
   return collection
 }
 
-const getCollection = (collectionId: string, signal?: AbortSignal) =>
-  readCollection<ICollectionResponse>(collectionId, signal)
+const getCollection = (
+  collectionId: string,
+  signal?: AbortSignal,
+  acceptLanguage?: string,
+) => {
+  return readCollection<ICollectionResponse>(collectionId, {
+    signal,
+    acceptLanguage,
+  })
+}
 
 const getCollectionForEditor = (collectionId: string, signal?: AbortSignal) =>
-  readCollection<TCollectionEditorResponse>(collectionId, signal, 'editor')
+  readCollection<TCollectionEditorResponse>(collectionId, {
+    signal,
+    view: 'editor',
+  })
 
 const useGetCollection = (collectionId: string) => {
+  const locale = useContext(TEXT_LOCALE_CONTEXT)
   return useQuery({
     gcTime: 0,
-    queryKey: QUERY_KEYS.collection.detail(collectionId),
+    queryKey: QUERY_KEYS.collection.detail(collectionId, locale),
     queryFn: (context) => {
       const { signal } = context
 
-      return getCollection(collectionId, signal)
+      return getCollection(collectionId, signal, locale)
     },
     staleTime: 0,
   })

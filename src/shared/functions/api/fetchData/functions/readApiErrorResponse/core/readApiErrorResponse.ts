@@ -24,8 +24,12 @@ const readApiErrorResponse = async (
     }
 
     const error = isObject(body.error) ? body.error : body
-    const { details, message } = error
-    const code = ERROR_CODES.find((code) => code === error.code)
+    const { details, message, requestId } = error
+    const httpCode = `HTTP_${response.status}` as const
+    const code =
+      error.code === httpCode
+        ? httpCode
+        : ERROR_CODES.find((knownCode) => knownCode === error.code)
 
     if (
       isNil(code) ||
@@ -35,7 +39,12 @@ const readApiErrorResponse = async (
       return fallbackErrorResponse
     }
 
-    return { code, details, message }
+    return {
+      code,
+      details,
+      message,
+      ...(isString(requestId) && { requestId }),
+    }
   } catch {
     return fallbackErrorResponse
   }

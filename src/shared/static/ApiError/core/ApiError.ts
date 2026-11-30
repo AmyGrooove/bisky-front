@@ -5,9 +5,10 @@ class ApiError extends Error {
   readonly code: TErrorCode
   readonly details: Record<string, unknown> | null
   readonly status: number
+  readonly requestId?: string
 
   constructor(props: IApiErrorProps) {
-    const { message, code, details, status } = props
+    const { message, code, details, status, requestId } = props
 
     super(message)
 
@@ -15,6 +16,7 @@ class ApiError extends Error {
     this.code = code
     this.details = details
     this.status = status
+    this.requestId = requestId
   }
 }
 

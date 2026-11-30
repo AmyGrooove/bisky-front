@@ -2,7 +2,7 @@
 
 ## HTTP entrypoint
 
-Reuse [fetchData](../src/shared/functions/api/fetchData/index.ts) for API requests. Its [implementation](../src/shared/functions/api/fetchData/core/fetchData.ts) accepts `path` and optional `body`, `credentials`, `method`, `query`, `readResponse` and `signal`. [IFetchDataProps](../src/shared/functions/api/fetchData/types/IFetchDataProps.ts)
+Reuse [fetchData](../src/shared/functions/api/fetchData/index.ts) for API requests. Its [implementation](../src/shared/functions/api/fetchData/core/fetchData.ts) accepts `path` and optional `acceptLanguage`, `body`, `credentials`, `method`, `query`, `readResponse` and `signal`. [IFetchDataProps](../src/shared/functions/api/fetchData/types/IFetchDataProps.ts)
 
 - Defaults to GET. Supported method literals are DELETE, GET, PATCH, POST, PUT and QUERY. For a NestJS `QUERY` endpoint, put filters and pagination in the JSON `body`.
 - Joins the configured API base URL and `path`, removing trailing slashes from the base URL and adding a leading slash to the path when needed. Pass the actual route as `path`, such as `/facts/random` for an unversioned random fact request or `/v1/...` for a versioned route. A missing or empty base URL throws an ordinary Error before fetching.
@@ -13,13 +13,13 @@ Reuse [fetchData](../src/shared/functions/api/fetchData/index.ts) for API reques
 
 [ENV](../src/shared/static/ENV.ts) reads `API_URL` for server requests and `NEXT_PUBLIC_API_URL` for browser requests. Set `NEXT_PUBLIC_API_URL` before building the web app so Next.js can inline the browser-reachable URL. When the API uses a different origin, configure API `CORS_ORIGINS` with the web app's origin for cross-origin requests and the CSRF check on writes.
 
-Public catalogue reads return localized strings using the request's `Accept-Language`. Use `getCollectionForEditor` or `useGetCollectionForEditor` to read both translations with a verified author session. The editor query key extends the public detail key so collection invalidations cover both views.
+Localized query hooks send the interface locale as `Accept-Language` and include it in their query keys. Raw requests accept an optional language. Use `getCollectionForEditor` or `useGetCollectionForEditor` to read both translations with a verified author session. Public and editor query keys share a collection detail prefix so invalidation covers both views.
 
 ## Error contract
 
-Non-OK HTTP responses throw [ApiError](../src/shared/static/ApiError/index.ts), whose [class](../src/shared/static/ApiError/core/ApiError.ts) retains `code`, `details`, `status` and Error's `message`.
+Non-OK HTTP responses throw [ApiError](../src/shared/static/ApiError/index.ts), whose [class](../src/shared/static/ApiError/core/ApiError.ts) retains `code`, `details`, `status`, Error's `message` and the server's `requestId` when present.
 
-The helper reads the API error from the `error` envelope and also accepts a flat error body. It accepts either shape only when its code belongs to [ERROR_CODES](../src/shared/static/ApiError/static/ERROR_CODES.ts), message is a string, and details is null or an object. Invalid or unreadable error bodies fall back to `INTERNAL_ERROR`, null details and the localized network error with the HTTP status. Fetch failures themselves are not converted into ApiError.
+The helper reads the API error from the `error` envelope and also accepts a flat error body. It accepts a code from [ERROR_CODES](../src/shared/static/ApiError/static/ERROR_CODES.ts) or the corresponding `HTTP_<status>` code. The message must be a string and details must be null or an object. Invalid or unreadable error bodies fall back to `INTERNAL_ERROR`, null details and the localized network error with the HTTP status. Fetch failures themselves are not converted into ApiError.
 
 ## Query cache
 

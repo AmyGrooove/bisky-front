@@ -15,24 +15,32 @@ const QUERY_KEYS = {
   },
   collection: {
     all: ['collection'],
-    detail: (collectionId: string) =>
-      ['collection', 'detail', collectionId.toLowerCase()] as const,
+    detail: (collectionId: string, ...language: [locale?: string]) =>
+      [
+        'collection',
+        'detail',
+        collectionId.toLowerCase(),
+        ...language,
+      ] as const,
     editorDetail: (collectionId: string) =>
       ['collection', 'detail', collectionId.toLowerCase(), 'editor'] as const,
-    items: (collectionId: string, ...page: [body?: ICollectionItemsBody]) =>
-      ['collection', 'items', collectionId.toLowerCase(), ...page] as const,
+    items: (
+      collectionId: string,
+      ...page: [body?: ICollectionItemsBody, locale?: string]
+    ) => ['collection', 'items', collectionId.toLowerCase(), ...page] as const,
   },
   fact: {
-    random: ['fact', 'random'],
+    randomForLocale: (locale: string) => ['fact', 'random', locale] as const,
   },
   homeFeed: {
     all: ['homeFeed'],
-    feed: (body: IHomeFeedBody) => ['homeFeed', 'feed', body] as const,
+    feed: (body: IHomeFeedBody, ...language: [locale?: string]) =>
+      ['homeFeed', 'feed', body, ...language] as const,
   },
   item: {
     all: ['item'],
-    detail: (itemId: string) =>
-      ['item', 'detail', itemId.toLowerCase()] as const,
+    detail: (itemId: string, ...language: [locale?: string]) =>
+      ['item', 'detail', itemId.toLowerCase(), ...language] as const,
   },
   job: {
     all: ['job'],
@@ -40,29 +48,38 @@ const QUERY_KEYS = {
   },
   recommendation: {
     all: ['recommendation'],
-    items: (body: IRecommendationsBody) =>
-      ['recommendation', 'items', body] as const,
+    items: (body: IRecommendationsBody, ...language: [locale?: string]) =>
+      ['recommendation', 'items', body, ...language] as const,
     itemsPrefix: ['recommendation', 'items'],
     preferences: ['recommendation', 'preferences'],
   },
   search: {
     all: ['search'],
-    results: (body: ISearchBody) => ['search', 'results', body] as const,
+    results: (body: ISearchBody, ...language: [locale?: string]) =>
+      ['search', 'results', body, ...language] as const,
   },
   tag: {
-    search: (body: ITagsBody) => ['tag', 'search', body] as const,
+    search: (body: ITagsBody, ...language: [locale?: string]) =>
+      ['tag', 'search', body, ...language] as const,
   },
   user: {
     activityPrefix: ['user', 'activity'],
     profilePrefix: ['user', 'profile'],
-    activity: (userId: string, body: IUserActivityBody) =>
-      ['user', 'activity', userId.toLowerCase(), body] as const,
+    activity: (
+      userId: string,
+      body: IUserActivityBody,
+      ...language: [locale?: string]
+    ) => ['user', 'activity', userId.toLowerCase(), body, ...language] as const,
     profile: (userId: string) => ['user', 'profile', userId] as const,
   },
   userItem: {
     libraryPrefix: ['userItem', 'library'],
-    library: (userId: string, body: IUserLibraryItemsBody) =>
-      ['userItem', 'library', userId.toLowerCase(), body] as const,
+    library: (
+      userId: string,
+      body: IUserLibraryItemsBody,
+      ...language: [locale?: string]
+    ) =>
+      ['userItem', 'library', userId.toLowerCase(), body, ...language] as const,
   },
 } as const
 

@@ -10,6 +10,7 @@ import type { IFetchDataProps } from '../types/IFetchDataProps'
 
 const fetchData = async <TResponse>(props: IFetchDataProps<TResponse>) => {
   const {
+    acceptLanguage,
     body,
     credentials,
     method = 'GET',
@@ -42,6 +43,10 @@ const fetchData = async <TResponse>(props: IFetchDataProps<TResponse>) => {
     throw new Error(
       getSharedText().apiErrors.urlNotConfigured({ key: apiUrlKey }),
     )
+  }
+
+  if (!isNil(acceptLanguage)) {
+    headers.set('Accept-Language', acceptLanguage)
   }
 
   if (!isNil(body) && !isFormData) {
