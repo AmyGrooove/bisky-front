@@ -1,3 +1,4 @@
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { Attachment } from '@shared/ui/Attachment'
 import { Button } from '@shared/ui/Button'
 import { Dropdown } from '@shared/ui/Dropdown'
@@ -9,14 +10,13 @@ import st from './ProfileMenu.module.scss'
 import type { IProfileMenuProps } from '../types/IProfileMenuProps'
 
 const ProfileMenu = (props: IProfileMenuProps) => {
+  const text = useEntitiesText()
   const {
     avatarUrl,
-    copyUsername,
     displayName,
     handleCopyUsername,
     handleSignOut,
     isSigningOut,
-    signOut,
     username,
   } = useProfileMenu(props)
 
@@ -29,7 +29,7 @@ const ProfileMenu = (props: IProfileMenuProps) => {
             {username}
           </Text>
           <Button onClick={() => void handleCopyUsername()} variant="ghost">
-            <Text render={<span />}>{copyUsername}</Text>
+            <Text render={<span />}>{text.header.copyUsername}</Text>
           </Button>
           <Separator />
           <Button
@@ -37,7 +37,7 @@ const ProfileMenu = (props: IProfileMenuProps) => {
             onClick={handleSignOut}
             variant="secondary"
           >
-            <Text render={<span />}>{signOut}</Text>
+            <Text render={<span />}>{text.header.signOut}</Text>
           </Button>
         </div>
       }

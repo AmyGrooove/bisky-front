@@ -1,4 +1,4 @@
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { openNoAuthorizeModal } from '@entities/userSession/ui/NoAuthorizeModal'
 import { setDialog } from '@shared/ui/Dialog'
 
@@ -14,7 +14,7 @@ const openAddInListModal = (props: IOpenAddInListModalProps) => {
       content: (
         <AddInListModal key={itemId} {...props} onAuthorize={handleAuthorize} />
       ),
-      title: ENTITIES_DICTIONARY.item.addInListModal.title,
+      title: getEntitiesText().item.addInListModal.title,
     })
   }
 

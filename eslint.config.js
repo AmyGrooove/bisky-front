@@ -125,6 +125,7 @@ const eslintConfig = defineConfig([
   {
     files: [
       'src/app/**/{page,layout,template,loading,error,global-error,not-found,global-not-found,default,robots,sitemap,manifest,icon,apple-icon,opengraph-image,twitter-image}.{ts,tsx}',
+      'src/app/i18n/request.ts',
     ],
     rules: {
       'import/no-default-export': 'off',

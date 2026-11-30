@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import Link from 'next/link'
 import { Dropdown } from '@shared/ui/Dropdown'
 import { Icon } from '@shared/ui/Icon'
@@ -8,13 +9,9 @@ import { useMobileHeader } from './useMobileHeader'
 import st from './MobileHeader.module.scss'
 
 const MobileHeader = () => {
-  const {
-    chevron,
-    handleMenuNavigate,
-    handleMenuOpenChange,
-    homeLabel,
-    isMenuOpen,
-  } = useMobileHeader()
+  const text = useEntitiesText()
+  const { chevron, handleMenuNavigate, handleMenuOpenChange, isMenuOpen } =
+    useMobileHeader()
 
   return (
     <header className={st.root}>
@@ -26,7 +23,7 @@ const MobileHeader = () => {
               className={st.link}
               render={<Link href="/" onNavigate={handleMenuNavigate} />}
             >
-              {homeLabel}
+              {text.mobileHeader.home}
             </Text>
           </nav>
         }
@@ -39,7 +36,7 @@ const MobileHeader = () => {
           render={<span />}
           weight={700}
         >
-          {homeLabel}
+          {text.mobileHeader.home}
           <Icon name={chevron} size={20} />
         </Text>
       </Dropdown>

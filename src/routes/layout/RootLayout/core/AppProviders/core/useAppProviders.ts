@@ -1,11 +1,9 @@
 import type { IAppProvidersProps } from '../types/IAppProvidersProps'
 
 const useAppProviders = (props: IAppProvidersProps) => {
-  const { children } = props
+  const { children, locale } = props
 
-  return {
-    children,
-  }
+  return { children, locale }
 }
 
 export { useAppProviders }

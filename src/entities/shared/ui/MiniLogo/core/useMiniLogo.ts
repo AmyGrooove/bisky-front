@@ -1,8 +1,11 @@
 import type { LinkProps } from 'next/link'
 import type { IMiniLogoProps } from '../types/IMiniLogoProps'
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 
 const useMiniLogo = (props: IMiniLogoProps) => {
   const { className, variant = 'big', isDisabled = false } = props
+
+  const text = useEntitiesText()
 
   const href = '/'
   const handleNavigate: NonNullable<LinkProps['onNavigate']> = (event) => {
@@ -14,7 +17,7 @@ const useMiniLogo = (props: IMiniLogoProps) => {
     }
   }
 
-  return { className, variant, href, isDisabled, handleNavigate }
+  return { className, text, variant, href, isDisabled, handleNavigate }
 }
 
 export { useMiniLogo }

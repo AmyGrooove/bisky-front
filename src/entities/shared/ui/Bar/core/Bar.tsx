@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import Link from 'next/link'
 import { cn } from '@shared/functions/utility/cn'
 import { Icon } from '@shared/ui/Icon'
@@ -8,7 +9,8 @@ import { useBar } from './useBar'
 import st from './Bar.module.scss'
 
 const Bar = () => {
-  const { homeHref, homeLabel, isHomeSelected } = useBar()
+  const text = useEntitiesText()
+  const { homeHref, isHomeSelected } = useBar()
 
   return (
     <nav className={st.root}>
@@ -18,7 +20,7 @@ const Bar = () => {
       >
         <Icon name="home" size={20} />
         <Text fontSize={12} render={<span />}>
-          {homeLabel}
+          {text.bar.home}
         </Text>
       </Link>
     </nav>

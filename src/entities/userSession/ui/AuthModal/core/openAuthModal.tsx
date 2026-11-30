@@ -1,4 +1,4 @@
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { closeDialog, setDialog } from '@shared/ui/Dialog'
 
 import { AuthModal } from './AuthModal'
@@ -18,7 +18,7 @@ const openAuthModal = (props: IAuthModalProps = {}) => {
 
   setDialog({
     content: <AuthModal key={dialogKey} onSuccess={handleSuccess} />,
-    title: ENTITIES_DICTIONARY.authModal.title,
+    title: getEntitiesText().authModal.title,
   })
 }
 

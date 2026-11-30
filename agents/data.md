@@ -19,7 +19,7 @@ Public catalogue reads return localized strings using the request's `Accept-Lang
 
 Non-OK HTTP responses throw [ApiError](../src/shared/static/ApiError/index.ts), whose [class](../src/shared/static/ApiError/core/ApiError.ts) retains `code`, `details`, `status` and Error's `message`.
 
-The helper reads the API error from the `error` envelope and also accepts a flat error body. It accepts either shape only when its code belongs to [ERROR_CODES](../src/shared/static/ApiError/static/ERROR_CODES.ts), message is a string, and details is null or an object. Invalid or unreadable error bodies fall back to `INTERNAL_ERROR`, null details and `Network error: <status>`. Fetch failures themselves are not converted into ApiError.
+The helper reads the API error from the `error` envelope and also accepts a flat error body. It accepts either shape only when its code belongs to [ERROR_CODES](../src/shared/static/ApiError/static/ERROR_CODES.ts), message is a string, and details is null or an object. Invalid or unreadable error bodies fall back to `INTERNAL_ERROR`, null details and the localized network error with the HTTP status. Fetch failures themselves are not converted into ApiError.
 
 ## Query cache
 
@@ -29,4 +29,4 @@ The helper reads the API error from the `error` envelope and also accepts a flat
 
 ## Shared helpers
 
-Reuse public entrypoints under [checks](../src/shared/functions/checks) for type/nil/empty checks, [cn](../src/shared/functions/utility/cn/index.ts) for class composition, and [formatDateLabel](../src/shared/functions/format/formatDateLabel/index.ts) for displayed dates. Date formatting returns `DD.MM.YYYY` or `SHARED_DICTIONARY.common.dateNotSpecified`; its implementation also rejects invalid calendar-date prefixes in strings.
+Reuse public entrypoints under [checks](../src/shared/functions/checks) for type/nil/empty checks, [cn](../src/shared/functions/utility/cn/index.ts) for class composition, and [formatDateLabel](../src/shared/functions/format/formatDateLabel/index.ts) for displayed dates. Date formatting returns `DD.MM.YYYY` for valid dates. For missing or invalid dates, read `text.common.dateNotSpecified` from `useSharedText` and pass it as the second argument. The helper uses the current locale's catalog as its default fallback and rejects invalid calendar-date prefixes in strings.

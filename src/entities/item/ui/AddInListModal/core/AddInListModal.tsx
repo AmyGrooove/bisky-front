@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isNil } from '@shared/functions/checks/isNil'
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
@@ -9,8 +10,8 @@ import { useAddInListModal } from './useAddInListModal'
 import type { IAddInListModalProps } from '../types/IAddInListModalProps'
 
 const AddInListModal = (props: IAddInListModalProps) => {
+  const text = useEntitiesText()
   const {
-    labels,
     isLoading,
     isAuthRequired,
     isLoadError,
@@ -23,15 +24,17 @@ const AddInListModal = (props: IAddInListModalProps) => {
   } = useAddInListModal(props)
 
   if (isLoading) {
-    return <Text render={<output />}>{labels.loading}</Text>
+    return <Text render={<output />}>{text.item.addInListModal.loading}</Text>
   }
 
   if (isLoadError) {
     return (
       <Box alignItems="start" flexDirection="column" gap={12}>
-        <Text render={<p role="alert" />}>{labels.loadError}</Text>
+        <Text render={<p role="alert" />}>
+          {text.item.addInListModal.loadError}
+        </Text>
         <Button isLoading={isRetrying} onClick={handleRetry}>
-          <Text render={<span />}>{labels.retry}</Text>
+          <Text render={<span />}>{text.item.addInListModal.retry}</Text>
         </Button>
       </Box>
     )
@@ -40,9 +43,9 @@ const AddInListModal = (props: IAddInListModalProps) => {
   if (isAuthRequired) {
     return (
       <Box alignItems="start" flexDirection="column" gap={12}>
-        <Text>{labels.authorizationRequired}</Text>
+        <Text>{text.item.addInListModal.authorizationRequired}</Text>
         <Button onClick={handleAuthorize}>
-          <Text render={<span />}>{labels.authorize}</Text>
+          <Text render={<span />}>{text.item.addInListModal.authorize}</Text>
         </Button>
       </Box>
     )
@@ -52,7 +55,7 @@ const AddInListModal = (props: IAddInListModalProps) => {
     <Box alignItems="start" flexDirection="column" gap={16}>
       {!isNil(currentStatusLabel) && (
         <Box alignItems="baseline" flexWrap="wrap" gap={8}>
-          <Text>{labels.currentStatus}</Text>
+          <Text>{text.item.addInListModal.currentStatus}</Text>
           <Text weight={700}>{currentStatusLabel}</Text>
         </Box>
       )}
@@ -69,11 +72,11 @@ const AddInListModal = (props: IAddInListModalProps) => {
           ))}
         </Box>
       ) : (
-        <Text>{labels.noStatuses}</Text>
+        <Text>{text.item.addInListModal.noStatuses}</Text>
       )}
       {!isNil(currentStatusLabel) && (
         <Button onClick={() => handleChangeStatus(null)} variant="outlined">
-          <Text render={<span />}>{labels.remove}</Text>
+          <Text render={<span />}>{text.item.addInListModal.remove}</Text>
         </Button>
       )}
     </Box>

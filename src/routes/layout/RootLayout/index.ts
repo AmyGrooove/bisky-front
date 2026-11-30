@@ -1,3 +1,3 @@
 export { RootLayout } from './core/RootLayout'
-export { METADATA } from './static/METADATA'
+export { generateMetadata } from './core/generateMetadata'
 export { VIEWPORT } from './static/VIEWPORT'

@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isString } from '@shared/functions/checks/isString'
@@ -17,7 +17,7 @@ const postEmailChange = async (body: IRequestEmailChangeBody) => {
   })
 
   if (!isString(response?.jobId) || isEmptyString(response.jobId)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.missingAccountMailJobId)
+    throw new Error(getEntitiesText().apiErrors.missingAccountMailJobId)
   }
 
   return response

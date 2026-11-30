@@ -1,0 +1,5 @@
+export type { ILocalizedText } from './ILocalizedText'
+export type { ITextCatalog } from './ITextCatalog'
+export type { ITextCatalogs } from './ITextCatalogs'
+export type { TLocalizedText } from './TLocalizedText'
+export type { TTextParameters } from './TTextParameters'

@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "library": {
+      "title": "Библиотека"
+    },
+    "notFound": {
+      "title": "Ошибка",
+      "description": "Страница не найдена",
+      "goToMain": "На главную"
+    },
+    "serverError": {
+      "title": "Ошибка",
+      "description": "Проблема на сервере",
+      "reload": "Обновить страницу",
+      "goToMain": "На главную"
+    },
+    "unauthorized": {
+      "title": "Требуется авторизация",
+      "authorize": "Авторизоваться",
+      "goToMain": "На главную"
+    },
+    "forbidden": {
+      "title": "Доступ запрещен",
+      "goToMain": "На главную"
+    },
+    "settings": {
+      "title": "Настройки"
+    },
+    "swipe": {
+      "title": "Свайп"
+    }
+  },
+  "errors": {
+    "unhandledApplication": "Необработанная ошибка приложения"
+  }
+}

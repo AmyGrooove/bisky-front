@@ -1,4 +1,4 @@
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { usePostLogout } from '@entities/userSession/api/usePostLogout'
 import { showToast } from '@shared/ui/Toast'
 import type { IProfileMenuProps } from '../types/IProfileMenuProps'
@@ -9,41 +9,33 @@ const useProfileMenu = (props: IProfileMenuProps) => {
 
   const { isPending: isSigningOut, mutate: postLogout } = usePostLogout()
 
-  const {
-    copyUsername,
-    copyUsernameError,
-    signOut,
-    signOutError,
-    usernameCopied,
-  } = ENTITIES_DICTIONARY.header
+  const text = useEntitiesText()
 
   const handleCopyUsername = async () => {
     try {
       await navigator.clipboard.writeText(username)
     } catch {
-      showToast({ title: copyUsernameError, type: 'error' })
+      showToast({ title: text.header.copyUsernameError, type: 'error' })
       return
     }
 
-    showToast({ title: usernameCopied, type: 'success' })
+    showToast({ title: text.header.usernameCopied, type: 'success' })
   }
 
   const handleSignOut = () => {
     postLogout(undefined, {
       onError: () => {
-        showToast({ title: signOutError, type: 'error' })
+        showToast({ title: text.header.signOutError, type: 'error' })
       },
     })
   }
 
   return {
     avatarUrl,
-    copyUsername,
     displayName,
     handleCopyUsername,
     handleSignOut,
     isSigningOut,
-    signOut,
     username,
   }
 }

@@ -1,7 +1,7 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
+import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useGlobalError } from './useGlobalError'
 import st from './GlobalError.module.scss'
@@ -9,6 +9,7 @@ import st from './GlobalError.module.scss'
 import type { IGlobalErrorProps } from '../types/IGlobalErrorProps'
 
 const GlobalError = (props: IGlobalErrorProps) => {
+  const text = useRoutesText()
   const { handleGoToMainClick, handleReloadPageClick } = useGlobalError(props)
 
   return (
@@ -28,28 +29,28 @@ const GlobalError = (props: IGlobalErrorProps) => {
           >
             <Box alignItems="center" gap={12}>
               <Text fontSize={32} render={<h1 />} weight={700}>
-                {ROUTES_DICTIONARY.pages.serverError.title}
+                {text.pages.serverError.title}
               </Text>
               <Text className={st.code} fontSize={32} weight={700}>
-                {ROUTES_DICTIONARY.pages.serverError.code}
+                500
               </Text>
             </Box>
             <Text fontSize={20} render={<p />}>
-              {ROUTES_DICTIONARY.pages.serverError.description}
+              {text.pages.serverError.description}
             </Text>
             <Button
               className={st.button}
               onClick={handleReloadPageClick}
               size="large"
             >
-              {ROUTES_DICTIONARY.pages.serverError.reload}
+              {text.pages.serverError.reload}
             </Button>
             <Button
               className={st.button}
               onClick={handleGoToMainClick}
               size="large"
             >
-              {ROUTES_DICTIONARY.pages.serverError.goToMain}
+              {text.pages.serverError.goToMain}
             </Button>
           </Box>
         </Box>

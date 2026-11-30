@@ -3,7 +3,7 @@ import { isArray } from '@shared/functions/checks/isArray'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 import { ENV } from '@shared/static/ENV'
-import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
+import { getSharedText } from '@shared/hooks/useSharedText/functions/getSharedText'
 
 import { readApiErrorResponse } from '../functions/readApiErrorResponse'
 import type { IFetchDataProps } from '../types/IFetchDataProps'
@@ -39,7 +39,9 @@ const fetchData = async <TResponse>(props: IFetchDataProps<TResponse>) => {
   const apiUrl = ENV[apiUrlKey]?.replace(/\/+$/, '')
 
   if (isNil(apiUrl) || isEmptyString(apiUrl)) {
-    throw new Error(SHARED_DICTIONARY.apiErrors.urlNotConfigured(apiUrlKey))
+    throw new Error(
+      getSharedText().apiErrors.urlNotConfigured({ key: apiUrlKey }),
+    )
   }
 
   if (!isNil(body) && !isFormData) {

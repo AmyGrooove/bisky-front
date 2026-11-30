@@ -3,7 +3,7 @@ import { isObject } from '@shared/functions/checks/isObject'
 import { isString } from '@shared/functions/checks/isString'
 import { ERROR_CODES } from '@shared/static/ApiError'
 import type { IApiErrorResponse } from '@shared/static/ApiError'
-import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
+import { getSharedText } from '@shared/hooks/useSharedText/functions/getSharedText'
 
 const readApiErrorResponse = async (
   response: Response,
@@ -11,7 +11,9 @@ const readApiErrorResponse = async (
   const fallbackErrorResponse: IApiErrorResponse = {
     code: 'INTERNAL_ERROR',
     details: null,
-    message: SHARED_DICTIONARY.apiErrors.networkError(response.status),
+    message: getSharedText().apiErrors.networkError({
+      status: response.status,
+    }),
   }
 
   try {

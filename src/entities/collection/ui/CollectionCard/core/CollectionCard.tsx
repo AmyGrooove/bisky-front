@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { AuthorBadge } from '@entities/user/ui/AuthorBadge'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
@@ -13,6 +14,7 @@ import st from './CollectionCard.module.scss'
 import type { ICollectionCardProps } from '../types/ICollectionCardProps'
 
 const CollectionCard = (props: ICollectionCardProps) => {
+  const text = useEntitiesText()
   const {
     authorData,
     authorName,
@@ -20,13 +22,14 @@ const CollectionCard = (props: ICollectionCardProps) => {
     badgeSize,
     className,
     href,
-    itemCountText,
-    labels,
+    itemCount,
     posterUrl,
-    title,
+    title: collectionTitle,
     variant,
     viewerRating,
   } = useCollectionCard(props)
+
+  const title = collectionTitle ?? text.collection.card.untitled
 
   return (
     <article className={cn(st.root, st[`root_${variant}`], className)}>
@@ -38,7 +41,7 @@ const CollectionCard = (props: ICollectionCardProps) => {
               <Icon name="star" size={12} />
               <Text fontSize={12} render={<span />}>
                 <Text className={st.accessibleLabel} render={<span />}>
-                  {labels.averageRating}{' '}
+                  {text.collection.card.averageRating}{' '}
                 </Text>
                 {averageRating}
               </Text>
@@ -65,14 +68,14 @@ const CollectionCard = (props: ICollectionCardProps) => {
             )}
           </Text>
           <Text className={st.count} fontSize={12}>
-            {itemCountText}
+            {text.collection.card.itemCount({ count: itemCount })}
           </Text>
         </div>
       </div>
       {!isNil(viewerRating) && (
         <Badge className={st.viewerRating} size={badgeSize} variant="outlined">
           <Text fontSize={12} render={<span />}>
-            {labels.viewerRating} {viewerRating}
+            {text.collection.card.viewerRating} {viewerRating}
           </Text>
         </Badge>
       )}

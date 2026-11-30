@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { usePatchPasswordReset } from '@entities/user/api/usePatchPasswordReset'
 import { usePostPasswordReset } from '@entities/user/api/usePostPasswordReset'
 import { usePostLoginCode } from '@entities/userSession/api/usePostLoginCode'
@@ -35,12 +35,7 @@ const useAuthModal = (props: IAuthModalProps) => {
   const requestReset = usePostPasswordReset()
   const confirmReset = usePatchPasswordReset()
 
-  const {
-    actions,
-    fields: labels,
-    messages,
-    errors,
-  } = ENTITIES_DICTIONARY.authModal
+  const text = useEntitiesText()
   const { username, password, accessCode, email, code, newPassword } = values
   const normalizedUsername = username.trim().toLowerCase()
   const normalizedAccessCode = accessCode.trim()
@@ -65,23 +60,25 @@ const useAuthModal = (props: IAuthModalProps) => {
   > = {
     password: {
       fieldNames: ['username', 'password'],
-      submitLabel: actions.signIn,
-      message: isPasswordReset ? messages.passwordReset : undefined,
+      submitLabel: text.authModal.actions.signIn,
+      message: isPasswordReset
+        ? text.authModal.messages.passwordReset
+        : undefined,
     },
     accessCode: {
       fieldNames: ['accessCode'],
-      submitLabel: actions.signIn,
-      message: messages.accessCode,
+      submitLabel: text.authModal.actions.signIn,
+      message: text.authModal.messages.accessCode,
     },
     recover: {
       fieldNames: ['email'],
-      submitLabel: actions.sendCode,
-      message: messages.recover,
+      submitLabel: text.authModal.actions.sendCode,
+      message: text.authModal.messages.recover,
     },
     confirm: {
       fieldNames: ['code', 'newPassword'],
-      submitLabel: actions.resetPassword,
-      message: messages.confirmation,
+      submitLabel: text.authModal.actions.resetPassword,
+      message: text.authModal.messages.confirmation,
     },
   }
   const { fieldNames, message, submitLabel } = steps[step]
@@ -120,7 +117,7 @@ const useAuthModal = (props: IAuthModalProps) => {
 
     return {
       name,
-      label: labels[name],
+      label: text.authModal.fields[name],
       value: values[name],
       type: isSecret ? ('password' as const) : ('text' as const),
       ref: index === 0 ? firstInputRef : undefined,
@@ -134,7 +131,7 @@ const useAuthModal = (props: IAuthModalProps) => {
   ) => {
     if (requestError instanceof ApiError) {
       if (requestError.status === 429) {
-        setError(errors.rateLimit)
+        setError(text.authModal.errors.rateLimit)
         return
       }
 
@@ -144,7 +141,7 @@ const useAuthModal = (props: IAuthModalProps) => {
       }
     }
 
-    setError(errors.request)
+    setError(text.authModal.errors.request)
   }
 
   const handleRequestCode = () => {
@@ -161,7 +158,7 @@ const useAuthModal = (props: IAuthModalProps) => {
         onError: (requestError) =>
           handleRequestError(requestError, {
             status: 400,
-            message: errors.email,
+            message: text.authModal.errors.email,
           }),
         onSuccess: () => {
           setRequestedEmail(normalizedEmail)
@@ -197,12 +194,12 @@ const useAuthModal = (props: IAuthModalProps) => {
     switch (step) {
       case 'password':
         if (!/^[a-z0-9_]+$/.test(normalizedUsername)) {
-          setError(errors.username)
+          setError(text.authModal.errors.username)
           return
         }
 
         if (!isValidPassword(password)) {
-          setError(errors.password)
+          setError(text.authModal.errors.password)
           return
         }
 
@@ -212,7 +209,7 @@ const useAuthModal = (props: IAuthModalProps) => {
             onError: (requestError) =>
               handleRequestError(requestError, {
                 status: 401,
-                message: errors.loginPassword,
+                message: text.authModal.errors.loginPassword,
               }),
             onSuccess,
           },
@@ -220,7 +217,7 @@ const useAuthModal = (props: IAuthModalProps) => {
         return
       case 'accessCode':
         if (!/^[A-Za-z0-9_-]{32}$/.test(normalizedAccessCode)) {
-          setError(errors.accessCode)
+          setError(text.authModal.errors.accessCode)
           return
         }
 
@@ -230,7 +227,7 @@ const useAuthModal = (props: IAuthModalProps) => {
             onError: (requestError) =>
               handleRequestError(requestError, {
                 status: 401,
-                message: errors.loginCode,
+                message: text.authModal.errors.loginCode,
               }),
             onSuccess,
           },
@@ -241,7 +238,7 @@ const useAuthModal = (props: IAuthModalProps) => {
           normalizedEmail.length > 254 ||
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
         ) {
-          setError(errors.email)
+          setError(text.authModal.errors.email)
           return
         }
 
@@ -249,12 +246,12 @@ const useAuthModal = (props: IAuthModalProps) => {
         return
       case 'confirm':
         if (!/^\d{6}$/.test(normalizedCode)) {
-          setError(errors.code)
+          setError(text.authModal.errors.code)
           return
         }
 
         if (!isValidPassword(newPassword)) {
-          setError(errors.password)
+          setError(text.authModal.errors.password)
           return
         }
 
@@ -264,7 +261,7 @@ const useAuthModal = (props: IAuthModalProps) => {
             onError: (requestError) =>
               handleRequestError(requestError, {
                 status: 400,
-                message: errors.resetCode,
+                message: text.authModal.errors.resetCode,
               }),
             onSuccess: () => {
               handlePasswordStep()
@@ -296,7 +293,6 @@ const useAuthModal = (props: IAuthModalProps) => {
   }, [resendUntil])
 
   return {
-    actions,
     error,
     fields,
     handleAccessCodeStep,
@@ -312,7 +308,6 @@ const useAuthModal = (props: IAuthModalProps) => {
     isSubmitLoading,
     isSubmitting,
     message,
-    messages,
     submitLabel,
   }
 }

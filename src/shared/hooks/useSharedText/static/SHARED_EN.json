@@ -1,0 +1,14 @@
+{
+  "common": {
+    "close": "Close",
+    "dateNotSpecified": "Not specified"
+  },
+  "apiErrors": {
+    "urlNotConfigured": "{key} is not configured",
+    "networkError": "Network error: {status}"
+  },
+  "queryErrors": {
+    "mutation": "React Query mutation error",
+    "query": "React Query query error"
+  }
+}

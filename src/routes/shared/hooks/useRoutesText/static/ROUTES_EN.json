@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "library": {
+      "title": "Library"
+    },
+    "notFound": {
+      "title": "Error",
+      "description": "Page not found",
+      "goToMain": "Go to home"
+    },
+    "serverError": {
+      "title": "Error",
+      "description": "Something went wrong on the server",
+      "reload": "Reload page",
+      "goToMain": "Go to home"
+    },
+    "unauthorized": {
+      "title": "Sign-in required",
+      "authorize": "Sign in",
+      "goToMain": "Go to home"
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "goToMain": "Go to home"
+    },
+    "settings": {
+      "title": "Settings"
+    },
+    "swipe": {
+      "title": "Swipe"
+    }
+  },
+  "errors": {
+    "unhandledApplication": "Unhandled application error"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "brand": {
+    "name": "Bisky"
+  },
+  "authModal": {
+    "title": "Sign in to your account",
+    "fields": {
+      "username": "Username",
+      "password": "Password",
+      "accessCode": "Secret code",
+      "email": "Email address",
+      "code": "Code from email",
+      "newPassword": "New password"
+    },
+    "actions": {
+      "signIn": "Sign in",
+      "signInWithCode": "Sign in with a secret code",
+      "signInWithPassword": "Sign in with a password",
+      "forgotPassword": "Forgot your password?",
+      "sendCode": "Send code",
+      "resendCode": "Send code again",
+      "changeEmail": "Change email address",
+      "resetPassword": "Save new password"
+    },
+    "messages": {
+      "accessCode": "Enter the secret code you received when you created your account.",
+      "recover": "Enter the email address linked to your account.",
+      "confirmation": "If an account is linked to this email address, you’ll receive a code.",
+      "resend": "You can request another code one minute after your last request.",
+      "passwordReset": "Your password has changed. Sign in with your new password."
+    },
+    "errors": {
+      "username": "Enter a username using Latin letters, numbers, or underscores.",
+      "password": "Enter a password with at least 8 characters and no more than 72 bytes.",
+      "accessCode": "Enter your 32-character secret code.",
+      "email": "Enter a valid email address.",
+      "code": "Enter the 6 digits from the email.",
+      "loginPassword": "Incorrect username or password.",
+      "loginCode": "The secret code is invalid.",
+      "resetCode": "The code from your email is incorrect or has expired.",
+      "rateLimit": "Too many requests. Try again later.",
+      "request": "The request failed. Try again."
+    }
+  },
+  "noAuthorizeModal": {
+    "title": "Sign in or create an account",
+    "actions": {
+      "signIn": "Sign in to your account",
+      "register": "Create an account",
+      "continue": "Continue"
+    },
+    "messages": {
+      "signInRequired": "Sign in or create an account to continue.",
+      "saveCredentials": "Your account is ready. Save your secret code so you can use it to sign in.",
+      "registrationError": "We couldn’t create your account. Try again."
+    }
+  },
+  "bar": {
+    "home": "Home"
+  },
+  "collection": {
+    "card": {
+      "untitled": "Untitled collection",
+      "itemCount": "{count, plural, one {# title} other {# titles}}",
+      "averageRating": "Average rating",
+      "viewerRating": "My rating"
+    }
+  },
+  "footer": {
+    "apiDocsLabel": "API documentation",
+    "copyright": "© {year} {brand}. All rights reserved"
+  },
+  "header": {
+    "accountUnavailable": "We couldn’t load your account",
+    "retry": "Try again",
+    "copyUsername": "Copy username",
+    "copyUsernameError": "We couldn’t copy your username",
+    "signOut": "Sign out",
+    "signOutError": "We couldn’t sign you out",
+    "usernameCopied": "Username copied"
+  },
+  "mobileHeader": {
+    "home": "Home"
+  },
+  "item": {
+    "addInListModal": {
+      "title": "Library status",
+      "currentStatus": "Current status",
+      "noStatuses": "No status options are available.",
+      "remove": "Remove from library",
+      "loading": "Loading library status…",
+      "loadError": "We couldn’t load the library status.",
+      "retry": "Try again",
+      "authorizationRequired": "Sign in or create an account to use the library.",
+      "authorize": "Sign in or create an account",
+      "saving": "Updating your library…",
+      "saved": "Library status saved",
+      "removed": "Removed from your library",
+      "statusUnavailable": "This status is currently unavailable for this title.",
+      "saveError": "We couldn’t update your library."
+    },
+    "card": {
+      "untitled": "Untitled",
+      "editLibraryEntry": "Edit library entry",
+      "addToLibrary": "Add to library"
+    },
+    "circleViews": {
+      "loading": "Loading status breakdown",
+      "total": "Total library entries: {count}"
+    }
+  },
+  "userItem": {
+    "status": {
+      "planned": "Planned",
+      "inProgress": "In progress",
+      "onHold": "On hold",
+      "completed": "Completed",
+      "dropped": "Dropped",
+      "skipped": "Skipped",
+      "blocked": "Blocked"
+    }
+  },
+  "apiErrors": {
+    "emptyCollectionItemsResponse": "Collection items response is empty",
+    "emptyCollectionResponse": "Collection response is empty",
+    "emptyHomeFeedResponse": "Home feed response is empty",
+    "emptyItemResponse": "Item response is empty",
+    "emptyJobStatusResponse": "Job status response is empty",
+    "emptyRandomFactResponse": "Random fact response is empty",
+    "emptyRecommendationsResponse": "Recommendations response is empty",
+    "emptyRegistrationResponse": "Registration response is empty",
+    "emptySearchResponse": "Search response is empty",
+    "emptyTagsResponse": "Tags response is empty",
+    "emptyUserActivityResponse": "User activity response is empty",
+    "emptyUserLibraryResponse": "User library response is empty",
+    "emptyUserProfileResponse": "User profile response is empty",
+    "emptyWhoamiResponse": "Whoami response is empty",
+    "invalidAccessCodeResponse": "Invalid access code response",
+    "invalidAttemptId": "Invalid attempt ID",
+    "invalidAvatarResponse": "Invalid avatar response",
+    "invalidCollectionCreationResponse": "Invalid collection creation response",
+    "invalidCollectionId": "Invalid collection ID",
+    "invalidCollectionResponse": "Invalid collection response",
+    "invalidCollectionVersion": "Invalid collection version",
+    "invalidItemId": "Invalid item ID",
+    "invalidRecommendationPreferencesResponse": "Invalid recommendation preferences response",
+    "invalidSessionId": "Invalid session ID",
+    "invalidSessionsResponse": "Invalid sessions response",
+    "invalidUserId": "Invalid user ID",
+    "missingAccountMailJobId": "Account mail response is missing jobId"
+  }
+}

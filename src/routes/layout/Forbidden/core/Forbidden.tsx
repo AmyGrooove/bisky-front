@@ -3,12 +3,13 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
+import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useForbidden } from './useForbidden'
 import st from './Forbidden.module.scss'
 
 const Forbidden = () => {
+  const text = useRoutesText()
   const { handleGoToMainClick } = useForbidden()
 
   return (
@@ -26,10 +27,10 @@ const Forbidden = () => {
       >
         <Box alignItems="center" gap={12}>
           <Text fontSize={32} render={<h1 />} weight={700}>
-            {ROUTES_DICTIONARY.pages.forbidden.title}
+            {text.pages.forbidden.title}
           </Text>
           <Text className={st.code} fontSize={32} weight={700}>
-            {ROUTES_DICTIONARY.pages.forbidden.code}
+            403
           </Text>
         </Box>
         <Button
@@ -37,7 +38,7 @@ const Forbidden = () => {
           onClick={handleGoToMainClick}
           size="large"
         >
-          {ROUTES_DICTIONARY.pages.forbidden.goToMain}
+          {text.pages.forbidden.goToMain}
         </Button>
       </Box>
     </Box>

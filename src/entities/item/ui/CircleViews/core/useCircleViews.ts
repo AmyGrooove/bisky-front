@@ -1,4 +1,3 @@
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import type { ICircleViewsProps } from '../types/ICircleViewsProps'
 
 const useCircleViews = (props: ICircleViewsProps) => {
@@ -12,21 +11,32 @@ const useCircleViews = (props: ICircleViewsProps) => {
     dropped = 0,
   } = data?.statusCounts ?? {}
 
-  const { status } = ENTITIES_DICTIONARY.userItem
   const segments = [
-    { label: status.planned, count: planned, color: '--color-accent-light' },
     {
-      label: status.inProgress,
+      status: 'planned' as const,
+      count: planned,
+      color: '--color-accent-light',
+    },
+    {
+      status: 'inProgress' as const,
       count: inProgress,
       color: '--color-specific-alpha',
     },
-    { label: status.onHold, count: onHold, color: '--color-system-warning' },
     {
-      label: status.completed,
+      status: 'onHold' as const,
+      count: onHold,
+      color: '--color-system-warning',
+    },
+    {
+      status: 'completed' as const,
       count: completed,
       color: '--color-system-success',
     },
-    { label: status.dropped, count: dropped, color: '--color-system-error' },
+    {
+      status: 'dropped' as const,
+      count: dropped,
+      color: '--color-system-error',
+    },
   ]
   const total = planned + inProgress + onHold + completed + dropped
   const isDistributionVisible = !isLoading && total > 0
@@ -49,9 +59,6 @@ const useCircleViews = (props: ICircleViewsProps) => {
     circleGradient = `conic-gradient(${stops.join(', ')})`
   }
 
-  const { loading: loadingLabel, total: totalLabel } =
-    ENTITIES_DICTIONARY.item.circleViews
-
   return {
     className,
     variant,
@@ -60,8 +67,6 @@ const useCircleViews = (props: ICircleViewsProps) => {
     circleGradient,
     segments,
     total,
-    loadingLabel,
-    totalLabel,
   }
 }
 

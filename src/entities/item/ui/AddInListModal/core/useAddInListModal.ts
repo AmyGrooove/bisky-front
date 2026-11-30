@@ -1,5 +1,5 @@
 import { useGetItem } from '@entities/item/api/useGetItem'
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { useDeleteUserItem } from '@entities/userItem/api/useDeleteUserItem'
 import { usePatchUserItem } from '@entities/userItem/api/usePatchUserItem'
 import type { TLibraryStatus } from '@entities/userItem/types/TLibraryStatus'
@@ -25,8 +25,7 @@ const useAddInListModal = (props: IAddInListModalProps) => {
   const patchEntry = usePatchUserItem()
   const removeEntry = useDeleteUserItem()
 
-  const labels = ENTITIES_DICTIONARY.item.addInListModal
-  const statusLabels = ENTITIES_DICTIONARY.userItem.status
+  const text = useEntitiesText()
 
   const isUnauthorized = error instanceof ApiError && error.status === 401
   const isAuthRequired =
@@ -39,11 +38,11 @@ const useAddInListModal = (props: IAddInListModalProps) => {
   const currentStatus = item?.viewer?.status
   const currentStatusLabel = isNil(currentStatus)
     ? undefined
-    : statusLabels[currentStatus]
+    : text.userItem.status[currentStatus]
   const statusOptions = LIBRARY_STATUSES.filter(
     (status) =>
       status !== currentStatus && excludedStatuses?.includes(status) !== true,
-  ).map((status) => ({ status, label: statusLabels[status] }))
+  ).map((status) => ({ status, label: text.userItem.status[status] }))
 
   const handleRetry = () => {
     void refetch()
@@ -58,21 +57,28 @@ const useAddInListModal = (props: IAddInListModalProps) => {
     try {
       await showPromiseToast({
         promise,
-        loading: { title: labels.saving },
-        success: { title: isRemoval ? labels.removed : labels.saved },
+        loading: { title: text.item.addInListModal.saving },
+        success: {
+          title: isRemoval
+            ? text.item.addInListModal.removed
+            : text.item.addInListModal.saved,
+        },
         error: (failure) => {
           if (failure instanceof ApiError && failure.status === 401) {
             return {
-              title: labels.authorizationRequired,
-              action: { label: labels.authorize, onClick: onAuthorize },
+              title: text.item.addInListModal.authorizationRequired,
+              action: {
+                label: text.item.addInListModal.authorize,
+                onClick: onAuthorize,
+              },
             }
           }
 
           return {
             title:
               failure instanceof ApiError && failure.status === 409
-                ? labels.statusUnavailable
-                : labels.saveError,
+                ? text.item.addInListModal.statusUnavailable
+                : text.item.addInListModal.saveError,
           }
         },
       })
@@ -93,7 +99,6 @@ const useAddInListModal = (props: IAddInListModalProps) => {
   }
 
   return {
-    labels,
     isLoading: isPending,
     isAuthRequired,
     isLoadError,

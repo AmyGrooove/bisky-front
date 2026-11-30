@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
@@ -19,7 +19,7 @@ const readCollection = async <TResponse extends { version: number }>(
   view?: 'editor',
 ) => {
   if (!isMongoObjectId(collectionId)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidCollectionId)
+    throw new Error(getEntitiesText().apiErrors.invalidCollectionId)
   }
 
   const collection = await fetchData<TResponse>({
@@ -32,19 +32,19 @@ const readCollection = async <TResponse extends { version: number }>(
       const versionHeader = headers.get(COLLECTION_VERSION_HEADER)
 
       if (isNil(versionHeader) || !/^\d+$/.test(versionHeader)) {
-        throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidCollectionVersion)
+        throw new Error(getEntitiesText().apiErrors.invalidCollectionVersion)
       }
 
       const version = Number(versionHeader)
 
       if (!Number.isSafeInteger(version)) {
-        throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidCollectionVersion)
+        throw new Error(getEntitiesText().apiErrors.invalidCollectionVersion)
       }
 
       const body = (await response.json()) as Omit<TResponse, 'version'>
 
       if (!isObject(body)) {
-        throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidCollectionResponse)
+        throw new Error(getEntitiesText().apiErrors.invalidCollectionResponse)
       }
 
       return { ...body, version } as TResponse
@@ -52,7 +52,7 @@ const readCollection = async <TResponse extends { version: number }>(
   })
 
   if (isNil(collection)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.emptyCollectionResponse)
+    throw new Error(getEntitiesText().apiErrors.emptyCollectionResponse)
   }
 
   return collection

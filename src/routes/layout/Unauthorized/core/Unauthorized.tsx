@@ -3,12 +3,13 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
+import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useUnauthorized } from './useUnauthorized'
 import st from './Unauthorized.module.scss'
 
 const Unauthorized = () => {
+  const text = useRoutesText()
   const { handleAuthorizeClick, handleGoToMainClick } = useUnauthorized()
 
   return (
@@ -26,10 +27,10 @@ const Unauthorized = () => {
       >
         <Box alignItems="center" gap={12}>
           <Text fontSize={32} render={<h1 />} weight={700}>
-            {ROUTES_DICTIONARY.pages.unauthorized.title}
+            {text.pages.unauthorized.title}
           </Text>
           <Text className={st.code} fontSize={32} weight={700}>
-            {ROUTES_DICTIONARY.pages.unauthorized.code}
+            401
           </Text>
         </Box>
         <Button
@@ -37,14 +38,14 @@ const Unauthorized = () => {
           onClick={handleAuthorizeClick}
           size="large"
         >
-          {ROUTES_DICTIONARY.pages.unauthorized.authorize}
+          {text.pages.unauthorized.authorize}
         </Button>
         <Button
           className={st.button}
           onClick={handleGoToMainClick}
           size="large"
         >
-          {ROUTES_DICTIONARY.pages.unauthorized.goToMain}
+          {text.pages.unauthorized.goToMain}
         </Button>
       </Box>
     </Box>

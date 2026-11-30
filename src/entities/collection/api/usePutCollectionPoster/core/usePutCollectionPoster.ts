@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
@@ -11,7 +11,7 @@ const putCollectionPoster = async (props: IPutCollectionPosterProps) => {
   const { collectionId, file } = props
 
   if (!isMongoObjectId(collectionId)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidCollectionId)
+    throw new Error(getEntitiesText().apiErrors.invalidCollectionId)
   }
 
   const body = new FormData()

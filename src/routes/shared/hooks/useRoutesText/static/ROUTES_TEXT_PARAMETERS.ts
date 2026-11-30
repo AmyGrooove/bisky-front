@@ -1,0 +1,3 @@
+const ROUTES_TEXT_PARAMETERS = {}
+
+export { ROUTES_TEXT_PARAMETERS }

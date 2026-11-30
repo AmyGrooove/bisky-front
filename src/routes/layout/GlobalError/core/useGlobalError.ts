@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
+import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import type { IGlobalErrorProps } from '../types/IGlobalErrorProps'
 
 const useGlobalError = (props: IGlobalErrorProps) => {
   const { error, reset } = props
+
+  const text = useRoutesText()
 
   const router = useRouter()
 
@@ -18,8 +20,8 @@ const useGlobalError = (props: IGlobalErrorProps) => {
   }
 
   useEffect(() => {
-    console.error(ROUTES_DICTIONARY.errors.unhandledApplication, error)
-  }, [error])
+    console.error(text.errors.unhandledApplication, error)
+  }, [error, text.errors.unhandledApplication])
 
   return {
     handleGoToMainClick,

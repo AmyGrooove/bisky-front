@@ -1,15 +1,12 @@
-'use client'
-
 import Link from 'next/link'
 import { cn } from '@shared/functions/utility/cn'
 import { Text } from '@shared/ui/Text'
 import { useMiniLogo } from './useMiniLogo'
 import st from './MiniLogo.module.scss'
 import type { IMiniLogoProps } from '../types/IMiniLogoProps'
-import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
 
 const MiniLogo = (props: IMiniLogoProps) => {
-  const { className, variant, href, isDisabled, handleNavigate } =
+  const { className, variant, text, href, isDisabled, handleNavigate } =
     useMiniLogo(props)
 
   return (
@@ -39,7 +36,7 @@ const MiniLogo = (props: IMiniLogoProps) => {
           fill="var(--color-accent-lightest)"
         />
       </svg>
-      <Text className={st.name}>{SHARED_DICTIONARY.brand.name}</Text>
+      <Text className={st.name}>{text.brand.name}</Text>
     </Link>
   )
 }

@@ -1,5 +1,4 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
 import { Icon } from '@shared/ui/Icon'
 import { Text } from '@shared/ui/Text'
 import { useDialogDesktop } from './useDialogDesktop'
@@ -7,7 +6,7 @@ import st from './DialogDesktop.module.scss'
 import type { IDialogViewProps } from '../../../types/IDialogViewProps'
 
 const DialogDesktop = (props: IDialogViewProps) => {
-  const { content, isOpen, title, onOpenChange, onOpenChangeComplete } =
+  const { content, isOpen, title, onOpenChange, onOpenChangeComplete, text } =
     useDialogDesktop(props)
 
   return (
@@ -34,7 +33,7 @@ const DialogDesktop = (props: IDialogViewProps) => {
                   <button className={st.closeButton}>
                     <Icon name="x" size={40} />
                     <Text className={st.closeLabel} render={<span />}>
-                      {SHARED_DICTIONARY.common.close}
+                      {text.common.close}
                     </Text>
                   </button>
                 }

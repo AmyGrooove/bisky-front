@@ -7,3 +7,4 @@
 - Render visible component text with [Text](../src/shared/ui/Text/index.ts). When visible text names a native link or button, let it supply the accessible name and omit redundant ARIA attributes.
 - When component props use a subset of an entity response, use `Pick` for existing fields, including nested response fields, to keep their types in sync.
 - In web collection types, define fixed string values as literal unions in separate `T*.ts` files. Match the allowed values in the corresponding API schema.
+- Keep Russian and English JSON catalogs under each layer's text hook. At the top of a component, read its layer's hook into `text` and use nested properties directly. For messages with parameters, call the corresponding typed property with named values. Keep application names and technical diagnostics in the same locale catalogs and use the non-React text readers where hooks are unavailable.

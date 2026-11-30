@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Attachment } from '@shared/ui/Attachment'
@@ -13,8 +14,19 @@ import st from './ItemCard.module.scss'
 import type { IItemCardProps } from '../types/IItemCardProps'
 
 const ItemCard = (props: IItemCardProps) => {
-  const { className, href, variant, isBig, title, posterUrl, badges, edit } =
-    useItemCard(props)
+  const text = useEntitiesText()
+  const {
+    className,
+    href,
+    variant,
+    isBig,
+    title: itemTitle,
+    posterUrl,
+    badges,
+    edit,
+  } = useItemCard(props)
+
+  const title = itemTitle ?? text.item.card.untitled
 
   return (
     <div className={cn(st.root, st[`root_${variant}`], className)}>
@@ -51,7 +63,9 @@ const ItemCard = (props: IItemCardProps) => {
           >
             <Icon name={edit.icon} size={16} />
             <Text className={st.accessibleLabel} render={<span />}>
-              {edit.label}
+              {edit.isInLibrary
+                ? text.item.card.editLibraryEntry
+                : text.item.card.addToLibrary}
             </Text>
           </Button>
         </div>
@@ -67,7 +81,7 @@ const ItemCard = (props: IItemCardProps) => {
         {!isNil(badges.status) && (
           <Badge size={badges.size} variant="secondary">
             <Text fontSize={12} render={<span />}>
-              {badges.status}
+              {text.userItem.status[badges.status]}
             </Text>
           </Badge>
         )}

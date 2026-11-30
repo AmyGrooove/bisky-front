@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { cn } from '@shared/functions/utility/cn'
 import { Skeleton } from '@shared/ui/Skeleton'
 import { Text } from '@shared/ui/Text'
@@ -9,6 +10,7 @@ import st from './CircleViews.module.scss'
 import type { ICircleViewsProps } from '../types/ICircleViewsProps'
 
 const CircleViews = (props: ICircleViewsProps) => {
+  const text = useEntitiesText()
   const {
     className,
     variant,
@@ -17,17 +19,17 @@ const CircleViews = (props: ICircleViewsProps) => {
     circleGradient,
     segments,
     total,
-    loadingLabel,
-    totalLabel,
   } = useCircleViews(props)
 
   return (
     <figure className={cn(st.root, st[`root_${variant}`], className)}>
       <Text className={st.caption} render={<figcaption />} weight={700}>
         <Text className={st.visuallyHidden} render={<span />}>
-          {isLoading ? loadingLabel : totalLabel}
+          {isLoading
+            ? text.item.circleViews.loading
+            : text.item.circleViews.total({ count: total })}
         </Text>
-        {!isLoading && total}
+        {!isLoading && <span aria-hidden="true">{total}</span>}
       </Text>
       {isLoading ? (
         <Skeleton className={st.circle} />
@@ -39,9 +41,9 @@ const CircleViews = (props: ICircleViewsProps) => {
       )}
       {isDistributionVisible && (
         <dl className={st.visuallyHidden}>
-          {segments.map(({ label, count }) => (
-            <Fragment key={label}>
-              <Text render={<dt />}>{label}</Text>
+          {segments.map(({ status, count }) => (
+            <Fragment key={status}>
+              <Text render={<dt />}>{text.userItem.status[status]}</Text>
               <Text render={<dd />}>{count}</Text>
             </Fragment>
           ))}

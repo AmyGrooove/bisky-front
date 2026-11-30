@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
 import { isNil } from '@shared/functions/checks/isNil'
@@ -18,7 +18,7 @@ const postCollection = async (body: ICreateCollectionBody) => {
 
   if (isNil(response) || !isMongoObjectId(response.collectionId)) {
     throw new Error(
-      ENTITIES_DICTIONARY.apiErrors.invalidCollectionCreationResponse,
+      getEntitiesText().apiErrors.invalidCollectionCreationResponse,
     )
   }
 

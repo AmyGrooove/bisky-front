@@ -2,11 +2,11 @@
 
 ## Entrypoints and shell
 
-- [src/app/layout.tsx](../src/app/layout.tsx) imports global SCSS and re-exports `RootLayout`, `METADATA` and `VIEWPORT` from [RootLayout's public entrypoint](../src/routes/layout/RootLayout/index.ts).
-- [RootLayout](../src/routes/layout/RootLayout/core/RootLayout.tsx) renders Russian-language HTML, the Roboto font, `GlassDistortionFilter` and `AppProviders`. It renders the [Footer](../src/entities/shared/ui/Footer/index.ts) after route content. The SVG filter is shared with the [liquid glass mixin](../src/shared/styles/mixins/liquidGlass.scss).
+- [src/app/layout.tsx](../src/app/layout.tsx) imports global SCSS and re-exports `RootLayout`, `generateMetadata` and `VIEWPORT` from [RootLayout's public entrypoint](../src/routes/layout/RootLayout/index.ts).
+- [RootLayout](../src/routes/layout/RootLayout/core/RootLayout.tsx) sets the HTML language from [the next-intl request configuration](../src/app/i18n/request.ts) and passes the locale to `AppProviders`, which supplies the language context to the layer text hooks. It renders the Roboto font, `GlassDistortionFilter` and the localized [Footer](../src/entities/shared/ui/Footer/index.ts). The SVG filter is shared with the [liquid glass mixin](../src/shared/styles/mixins/liquidGlass.scss).
 - [AppProviders](../src/routes/layout/RootLayout/core/AppProviders/core/AppProviders.tsx) is a client boundary. Its nesting is `TooltipProvider` -> `QueryProvider` -> `ToastProvider` -> `DialogProvider` -> children. Dialog and toast providers also mount their shared rendering hosts.
 - [src/app/(main)/page.tsx](<../src/app/(main)/page.tsx>) delegates `/` to [MainPage](../src/routes/main/MainPage/core/MainPage.tsx), which mounts [Header](../src/entities/shared/ui/Header/index.ts) on desktop and [MobileHeader](../src/entities/shared/ui/MobileHeader/index.ts) on mobile. Inspect actual route files before treating a product screen as implemented.
-- [Metadata](../src/routes/layout/RootLayout/static/METADATA.ts) sets the Bisky title and `/favicon.svg`; [viewport](../src/routes/layout/RootLayout/static/VIEWPORT.ts) sets device width and initial scale. [ROBOTO_FONT](../src/routes/layout/RootLayout/static/ROBOTO_FONT.ts) uses `next/font/google` with Cyrillic/Latin subsets and weights 400/700.
+- [generateMetadata](../src/routes/layout/RootLayout/core/generateMetadata.ts) sets the application title from the locale catalog and `/favicon.svg`; [viewport](../src/routes/layout/RootLayout/static/VIEWPORT.ts) sets device width and initial scale. [ROBOTO_FONT](../src/routes/layout/RootLayout/static/ROBOTO_FONT.ts) uses `next/font/google` with Cyrillic/Latin subsets and weights 400/700.
 
 ## Error screens
 

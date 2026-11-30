@@ -1,1 +1,1 @@
-export { ENTITIES_DICTIONARY as DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+export { default as DICTIONARY } from '@entities/shared/hooks/useEntitiesText/static/ENTITIES_RU.json'

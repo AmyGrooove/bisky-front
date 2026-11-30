@@ -1,5 +1,6 @@
 'use client'
 
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { MiniLogo } from '@entities/shared/ui/MiniLogo'
 import { isNil } from '@shared/functions/checks/isNil'
 import { Button } from '@shared/ui/Button'
@@ -10,40 +11,38 @@ import { useHeader } from './useHeader'
 import st from './Header.module.scss'
 
 const Header = () => {
+  const text = useEntitiesText()
   const {
-    accountUnavailable,
     handleRetry,
     handleSignIn,
     isAccountUnavailable,
     isFetching,
     isPending,
-    retry,
-    signIn,
     user,
   } = useHeader()
 
   return (
     <header className={st.root}>
-      <MiniLogo size="large" />
+      <MiniLogo variant="big" />
       {isPending ? (
         <Skeleton className={st.skeleton} />
       ) : !isNil(user) ? (
         <ProfileMenu data={user} />
       ) : isAccountUnavailable ? (
         <div className={st.error}>
-          <Text render={<output />}>{accountUnavailable}</Text>
+          <Text render={<output />}>{text.header.accountUnavailable}</Text>
           <Button
             isLoading={isFetching}
             onClick={handleRetry}
             variant="outlined"
           >
-            <Text render={<span />}>{retry}</Text>
+            <Text render={<span />}>{text.header.retry}</Text>
           </Button>
         </div>
       ) : (
         <Button onClick={handleSignIn} size="large">
           <Text fontSize={20} render={<span />} weight={700}>
-            {signIn}
+            {text.authModal.actions.signIn}
           </Text>
         </Button>
       )}

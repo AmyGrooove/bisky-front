@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
@@ -16,7 +16,7 @@ const queryUserLibraryItems = async (
   const { userId, body = {} } = props
 
   if (!isMongoObjectId(userId)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidUserId)
+    throw new Error(getEntitiesText().apiErrors.invalidUserId)
   }
 
   const page = await fetchData<IUserLibraryItemsResponse>({
@@ -28,7 +28,7 @@ const queryUserLibraryItems = async (
   })
 
   if (isNil(page)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.emptyUserLibraryResponse)
+    throw new Error(getEntitiesText().apiErrors.emptyUserLibraryResponse)
   }
 
   return page

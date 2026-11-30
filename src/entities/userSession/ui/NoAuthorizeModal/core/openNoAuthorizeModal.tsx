@@ -1,4 +1,4 @@
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { setDialog } from '@shared/ui/Dialog'
 
 import { NoAuthorizeModal } from './NoAuthorizeModal'
@@ -13,7 +13,7 @@ const openNoAuthorizeModal = (props: TNoAuthorizeModalProps = {}) => {
 
   setDialog({
     content: <NoAuthorizeModal key={dialogKey} onSuccess={onSuccess} />,
-    title: ENTITIES_DICTIONARY.noAuthorizeModal.title,
+    title: getEntitiesText().noAuthorizeModal.title,
   })
 }
 

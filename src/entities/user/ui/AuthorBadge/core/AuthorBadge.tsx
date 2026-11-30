@@ -1,5 +1,3 @@
-'use client'
-
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Attachment } from '@shared/ui/Attachment'

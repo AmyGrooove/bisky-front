@@ -1,3 +1,4 @@
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isNil } from '@shared/functions/checks/isNil'
 import { Button } from '@shared/ui/Button'
 import { Input } from '@shared/ui/Input'
@@ -8,8 +9,8 @@ import st from './AuthModal.module.scss'
 import type { IAuthModalProps } from '../types/IAuthModalProps'
 
 const AuthModal = (props: IAuthModalProps) => {
+  const text = useEntitiesText()
   const {
-    actions,
     error,
     fields,
     handleAccessCodeStep,
@@ -25,7 +26,6 @@ const AuthModal = (props: IAuthModalProps) => {
     isSubmitLoading,
     isSubmitting,
     message,
-    messages,
     submitLabel,
   } = useAuthModal(props)
 
@@ -60,11 +60,11 @@ const AuthModal = (props: IAuthModalProps) => {
             onClick={handleResend}
             variant="secondary"
           >
-            <Text render={<span />}>{actions.resendCode}</Text>
+            <Text render={<span />}>{text.authModal.actions.resendCode}</Text>
           </Button>
           {isResendCoolingDown && (
             <Text fontSize={12} render={<p />}>
-              {messages.resend}
+              {text.authModal.messages.resend}
             </Text>
           )}
           <Button
@@ -72,7 +72,7 @@ const AuthModal = (props: IAuthModalProps) => {
             onClick={handleRecoverStep}
             variant="ghost"
           >
-            <Text render={<span />}>{actions.changeEmail}</Text>
+            <Text render={<span />}>{text.authModal.actions.changeEmail}</Text>
           </Button>
         </>
       )}
@@ -83,14 +83,18 @@ const AuthModal = (props: IAuthModalProps) => {
             onClick={handleAccessCodeStep}
             variant="secondary"
           >
-            <Text render={<span />}>{actions.signInWithCode}</Text>
+            <Text render={<span />}>
+              {text.authModal.actions.signInWithCode}
+            </Text>
           </Button>
           <Button
             isDisabled={isSubmitting}
             onClick={handleRecoverStep}
             variant="ghost"
           >
-            <Text render={<span />}>{actions.forgotPassword}</Text>
+            <Text render={<span />}>
+              {text.authModal.actions.forgotPassword}
+            </Text>
           </Button>
         </>
       ) : (
@@ -99,7 +103,9 @@ const AuthModal = (props: IAuthModalProps) => {
           onClick={handlePasswordStep}
           variant="ghost"
         >
-          <Text render={<span />}>{actions.signInWithPassword}</Text>
+          <Text render={<span />}>
+            {text.authModal.actions.signInWithPassword}
+          </Text>
         </Button>
       )}
     </form>

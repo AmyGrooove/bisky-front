@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText/functions/getEntitiesText'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isNil } from '@shared/functions/checks/isNil'
@@ -14,7 +14,7 @@ const getUserProfile = async (userId: string, signal?: AbortSignal) => {
   })
 
   if (isNil(profile)) {
-    throw new Error(ENTITIES_DICTIONARY.apiErrors.emptyUserProfileResponse)
+    throw new Error(getEntitiesText().apiErrors.emptyUserProfileResponse)
   }
 
   return profile

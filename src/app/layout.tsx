@@ -1,7 +1,7 @@
 import '@shared/styles/global.scss'
 
 export {
-  METADATA as metadata,
+  generateMetadata,
   RootLayout as default,
   VIEWPORT as viewport,
 } from '@routes/layout/RootLayout'

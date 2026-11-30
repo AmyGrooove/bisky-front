@@ -3,13 +3,14 @@
 import { Box } from '@shared/ui/Box'
 import { Text } from '@shared/ui/Text'
 import { Button } from '@shared/ui/Button'
-import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
+import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useNotFound } from './useNotFound'
 import st from './NotFound.module.scss'
 import { Attachment } from '@shared/ui/Attachment'
 
 const NotFound = () => {
+  const text = useRoutesText()
   const { handleGoToDefaultClick } = useNotFound()
 
   return (
@@ -27,14 +28,14 @@ const NotFound = () => {
       >
         <Box alignItems="center" gap={12}>
           <Text fontSize={32} render={<h1 />} weight={700}>
-            {ROUTES_DICTIONARY.pages.notFound.title}
+            {text.pages.notFound.title}
           </Text>
           <Text className={st.code} fontSize={32} weight={700}>
-            {ROUTES_DICTIONARY.pages.notFound.code}
+            404
           </Text>
         </Box>
         <Text fontSize={20} render={<p />}>
-          {ROUTES_DICTIONARY.pages.notFound.description}
+          {text.pages.notFound.description}
         </Text>
         <Attachment className={st.image} src="" />
         <Button
@@ -42,7 +43,7 @@ const NotFound = () => {
           onClick={handleGoToDefaultClick}
           size="large"
         >
-          {ROUTES_DICTIONARY.pages.notFound.goToMain}
+          {text.pages.notFound.goToMain}
         </Button>
       </Box>
     </Box>

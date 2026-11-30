@@ -1,0 +1,14 @@
+{
+  "common": {
+    "close": "Закрыть",
+    "dateNotSpecified": "Не указана"
+  },
+  "apiErrors": {
+    "urlNotConfigured": "Параметр {key} не настроен",
+    "networkError": "Ошибка сети: {status}"
+  },
+  "queryErrors": {
+    "mutation": "Ошибка мутации React Query",
+    "query": "Ошибка запроса React Query"
+  }
+}
