@@ -1,8 +1,4 @@
-const DICTIONARY = {
-  common: {
-    close: 'Закрыть',
-    dateNotSpecified: 'Не указана',
-  },
+const ROUTES_DICTIONARY = {
   pages: {
     library: {
       title: 'Библиотека',
@@ -38,6 +34,9 @@ const DICTIONARY = {
       title: 'Свайп',
     },
   },
+  errors: {
+    unhandledApplication: 'Unhandled application error',
+  },
 } as const
 
-export { DICTIONARY }
+export { ROUTES_DICTIONARY }

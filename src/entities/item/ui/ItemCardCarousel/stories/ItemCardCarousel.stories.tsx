@@ -5,20 +5,20 @@ import type { IItemCardCarouselProps } from '../types/IItemCardCarouselProps'
 
 const onEditLibraryEntry = fn<(itemId: string) => void>()
 
-const items = [
+const data = [
   {
-    item: {
+    data: {
       itemId: 'night-train',
       title: { ru: 'Ночной поезд', en: null },
       posterUrl: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8',
       ratingAverage: 8.2,
       viewer: { status: 'inProgress' },
+      series: { releasedEpisodeCount: 4, episodeCount: 12 },
     },
-    series: { releasedEpisodeCount: 4, episodeCount: 12 },
     onEditLibraryEntry,
   },
   {
-    item: {
+    data: {
       itemId: 'island-radio',
       title: { ru: 'Радио с острова', en: null },
       posterUrl: null,
@@ -27,7 +27,7 @@ const items = [
     onEditLibraryEntry,
   },
   {
-    item: {
+    data: {
       itemId: 'paper-city',
       title: { ru: 'Бумажный город', en: null },
       posterUrl: null,
@@ -35,32 +35,23 @@ const items = [
     },
     onEditLibraryEntry,
   },
-] satisfies IItemCardCarouselProps['items']
+] satisfies IItemCardCarouselProps['data']
 
 const meta = {
   title: 'Entities/Item/ItemCardCarousel',
   component: ItemCardCarousel,
   tags: ['autodocs'],
-  decorators: [
-    (Story) => {
-      return (
-        <div style={{ maxWidth: 480 }}>
-          <Story />
-        </div>
-      )
-    },
-  ],
   args: {
-    items,
+    data,
     isLoading: false,
     label: 'Подборка',
     variant: 'big',
   },
   argTypes: {
-    items: {
+    data: {
       control: false,
       table: {
-        type: { summary: 'IItemCardCarouselProps["items"]' },
+        type: { summary: 'IItemCardCarouselProps["data"]' },
       },
     },
     className: {
@@ -105,21 +96,36 @@ const DocsPreview: TStory = {
   tags: ['!dev'],
 }
 
-const Compact: TStory = {
-  name: 'Компактная подборка со ссылкой',
+const Variants: TStory = {
+  name: 'Большие и компактные карточки',
   args: {
-    link: { href: '/', label: 'Вся подборка', isSlideVisible: true },
-    variant: 'small',
+    link: { href: '/', label: 'На главную', isSlideVisible: true },
+  },
+  render: (args) => {
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gap: 24,
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
+          maxWidth: 960,
+        }}
+      >
+        <ItemCardCarousel {...args} variant="big" />
+        <ItemCardCarousel {...args} variant="small" />
+      </div>
+    )
   },
 }
 
 const Loading: TStory = {
   name: 'Первая загрузка',
   args: {
-    items: [],
+    data: [],
     isLoading: true,
   },
 }
 
-export { Compact, DocsPreview, Loading }
+export { DocsPreview, Loading, Variants }
 export default meta

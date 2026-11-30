@@ -1,5 +1,6 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
 
 import { QUERY_DEFAULT_OPTIONS } from '../static/QUERY_DEFAULT_OPTIONS'
 import type { IQueryProviderProps } from '../types/IQueryProviderProps'
@@ -12,12 +13,12 @@ const useQueryProvider = (props: IQueryProviderProps) => {
       defaultOptions: QUERY_DEFAULT_OPTIONS,
       mutationCache: new MutationCache({
         onError: (error) => {
-          console.error('React Query mutation error', error)
+          console.error(SHARED_DICTIONARY.queryErrors.mutation, error)
         },
       }),
       queryCache: new QueryCache({
         onError: (error) => {
-          console.error('React Query query error', error)
+          console.error(SHARED_DICTIONARY.queryErrors.query, error)
         },
       }),
     })

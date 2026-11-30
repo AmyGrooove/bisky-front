@@ -3,7 +3,7 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { DICTIONARY } from '@shared/static/DICTIONARY'
+import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
 
 import { useForbidden } from './useForbidden'
 import st from './Forbidden.module.scss'
@@ -26,10 +26,10 @@ const Forbidden = () => {
       >
         <Box alignItems="center" gap={12}>
           <Text fontSize={32} render={<h1 />} weight={700}>
-            {DICTIONARY.pages.forbidden.title}
+            {ROUTES_DICTIONARY.pages.forbidden.title}
           </Text>
           <Text className={st.code} fontSize={32} weight={700}>
-            {DICTIONARY.pages.forbidden.code}
+            {ROUTES_DICTIONARY.pages.forbidden.code}
           </Text>
         </Box>
         <Button
@@ -37,7 +37,7 @@ const Forbidden = () => {
           onClick={handleGoToMainClick}
           size="large"
         >
-          {DICTIONARY.pages.forbidden.goToMain}
+          {ROUTES_DICTIONARY.pages.forbidden.goToMain}
         </Button>
       </Box>
     </Box>

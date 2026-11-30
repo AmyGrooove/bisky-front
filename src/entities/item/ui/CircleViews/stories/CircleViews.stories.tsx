@@ -1,4 +1,5 @@
 import { CircleViews } from '@entities/item/ui/CircleViews'
+import { Box } from '@shared/ui/Box'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 const meta = {
@@ -8,12 +9,14 @@ const meta = {
   args: {
     isLoading: false,
     variant: 'big',
-    statusCounts: {
-      planned: 24,
-      inProgress: 17,
-      onHold: 6,
-      completed: 48,
-      dropped: 5,
+    data: {
+      statusCounts: {
+        planned: 24,
+        inProgress: 17,
+        onHold: 6,
+        completed: 48,
+        dropped: 5,
+      },
     },
   },
   argTypes: {
@@ -30,10 +33,10 @@ const meta = {
         defaultValue: { summary: 'false' },
       },
     },
-    statusCounts: {
+    data: {
       control: { type: 'object' },
       table: {
-        type: { summary: 'IItemStatusCounts' },
+        type: { summary: '{ statusCounts: IItemStatusCounts }' },
       },
     },
     variant: {
@@ -53,20 +56,29 @@ const DocsPreview: TStory = {
   tags: ['!dev'],
 }
 
-const Compact: TStory = {
-  name: 'Компактное кольцо',
-  args: { variant: 'small' },
+const Sizes: TStory = {
+  name: 'Размеры кольца',
+  render: (args) => {
+    return (
+      <Box alignItems="center" gap={16}>
+        <CircleViews {...args} variant="big" />
+        <CircleViews {...args} variant="small" />
+      </Box>
+    )
+  },
 }
 
 const Empty: TStory = {
   name: 'Пустое распределение',
   args: {
-    statusCounts: {
-      planned: 0,
-      inProgress: 0,
-      onHold: 0,
-      completed: 0,
-      dropped: 0,
+    data: {
+      statusCounts: {
+        planned: 0,
+        inProgress: 0,
+        onHold: 0,
+        completed: 0,
+        dropped: 0,
+      },
     },
   },
 }
@@ -76,5 +88,5 @@ const Loading: TStory = {
   args: { isLoading: true },
 }
 
-export { DocsPreview, Compact, Empty, Loading }
+export { DocsPreview, Sizes, Empty, Loading }
 export default meta

@@ -18,6 +18,10 @@
     .content {
       flex: 1 1 16rem;
     }
+
+    .text {
+      @include text-style(16);
+    }
   }
 }
 
@@ -43,4 +47,5 @@
   min-inline-size: 0;
   overflow-wrap: anywhere;
   white-space: pre-line;
+  @include text-style(12);
 }

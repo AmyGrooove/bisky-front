@@ -1,5 +1,5 @@
 import { useGetItem } from '@entities/item/api/useGetItem'
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { useDeleteUserItem } from '@entities/userItem/api/useDeleteUserItem'
 import { usePatchUserItem } from '@entities/userItem/api/usePatchUserItem'
 import type { TLibraryStatus } from '@entities/userItem/types/TLibraryStatus'
@@ -12,24 +12,31 @@ import { LIBRARY_STATUSES } from '../static/LIBRARY_STATUSES'
 import type { IAddInListModalProps } from '../types/IAddInListModalProps'
 
 const useAddInListModal = (props: IAddInListModalProps) => {
-  const { itemId, excludedStatuses, onAuthorize, onStatusChange } = props
+  const { data, excludedStatuses, onAuthorize, onStatusChange } = props
+  const { itemId } = data
 
-  const { data, error, isFetching, isPending, refetch } = useGetItem(itemId)
+  const {
+    data: item,
+    error,
+    isFetching,
+    isPending,
+    refetch,
+  } = useGetItem(itemId)
   const patchEntry = usePatchUserItem()
   const removeEntry = useDeleteUserItem()
 
-  const labels = DICTIONARY.item.addInListModal
-  const statusLabels = DICTIONARY.userItem.status
+  const labels = ENTITIES_DICTIONARY.item.addInListModal
+  const statusLabels = ENTITIES_DICTIONARY.userItem.status
 
   const isUnauthorized = error instanceof ApiError && error.status === 401
   const isAuthRequired =
-    isUnauthorized || (!isNil(data) && data.viewer === undefined)
-  const isLoadError = !isNil(error) && !isUnauthorized && isNil(data)
+    isUnauthorized || (!isNil(item) && item.viewer === undefined)
+  const isLoadError = !isNil(error) && !isUnauthorized && isNil(item)
   const isRetrying = isLoadError && isFetching
 
   const isSaving = patchEntry.isPending || removeEntry.isPending
 
-  const currentStatus = data?.viewer?.status
+  const currentStatus = item?.viewer?.status
   const currentStatusLabel = isNil(currentStatus)
     ? undefined
     : statusLabels[currentStatus]

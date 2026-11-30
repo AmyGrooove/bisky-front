@@ -1,4 +1,4 @@
-import { Primary, Title } from '@storybook/addon-docs/blocks'
+import { DocsStory, Title } from '@storybook/addon-docs/blocks'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Bar } from '../core/Bar'
 
@@ -20,8 +20,13 @@ const meta = {
       page: () => (
         <>
           <Title />
-          <div style={{ maxWidth: 414 }}>
-            <Primary />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+            <div style={{ flex: '1 1 240px', maxWidth: 414, minWidth: 0 }}>
+              <DocsStory of={DocsPreview} />
+            </div>
+            <div style={{ flex: '1 1 240px', maxWidth: 414, minWidth: 0 }}>
+              <DocsStory of={AwayFromHome} />
+            </div>
           </div>
         </>
       ),
@@ -32,6 +37,7 @@ const meta = {
 type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
+  name: 'Активная ссылка',
   tags: ['!dev'],
 }
 

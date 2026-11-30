@@ -8,10 +8,18 @@
 
   &_big {
     inline-size: 200px;
+
+    .title {
+      @include text-style(24, 700);
+    }
   }
 
   &_small {
     inline-size: 120px;
+
+    .title {
+      @include text-style(12, 700);
+    }
   }
 }
 
@@ -26,16 +34,9 @@
   color: var(--color-light-lightest);
 }
 
-.poster,
-.placeholder {
+.poster {
   position: absolute;
   inset: 0;
-}
-
-.placeholder {
-  display: grid;
-  place-items: center;
-  color: var(--color-light-deepest);
 }
 
 .metadata {
@@ -48,8 +49,21 @@
 }
 
 .author {
+  min-inline-size: 0;
   margin-inline-start: auto;
   background-color: var(--color-dark-lightest);
+
+  &:any-link {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.authorName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include text-style(12);
 }
 
 .caption {
@@ -64,7 +78,11 @@
 }
 
 .title {
+  display: -webkit-box;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .link {

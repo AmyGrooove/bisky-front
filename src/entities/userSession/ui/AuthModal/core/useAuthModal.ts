@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { usePatchPasswordReset } from '@entities/user/api/usePatchPasswordReset'
 import { usePostPasswordReset } from '@entities/user/api/usePostPasswordReset'
 import { usePostLoginCode } from '@entities/userSession/api/usePostLoginCode'
@@ -35,7 +35,12 @@ const useAuthModal = (props: IAuthModalProps) => {
   const requestReset = usePostPasswordReset()
   const confirmReset = usePatchPasswordReset()
 
-  const { actions, fields: labels, messages, errors } = DICTIONARY.authModal
+  const {
+    actions,
+    fields: labels,
+    messages,
+    errors,
+  } = ENTITIES_DICTIONARY.authModal
   const { username, password, accessCode, email, code, newPassword } = values
   const normalizedUsername = username.trim().toLowerCase()
   const normalizedAccessCode = accessCode.trim()

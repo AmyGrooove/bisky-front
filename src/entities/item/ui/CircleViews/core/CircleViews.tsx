@@ -12,7 +12,6 @@ const CircleViews = (props: ICircleViewsProps) => {
   const {
     className,
     variant,
-    fontSize,
     isLoading,
     isDistributionVisible,
     circleGradient,
@@ -24,14 +23,9 @@ const CircleViews = (props: ICircleViewsProps) => {
 
   return (
     <figure className={cn(st.root, st[`root_${variant}`], className)}>
-      <Text
-        className={st.caption}
-        fontSize={fontSize}
-        render={<figcaption />}
-        weight={700}
-      >
+      <Text className={st.caption} render={<figcaption />} weight={700}>
         <Text className={st.visuallyHidden} render={<span />}>
-          {isLoading ? loadingLabel : `${totalLabel}: `}
+          {isLoading ? loadingLabel : totalLabel}
         </Text>
         {!isLoading && total}
       </Text>

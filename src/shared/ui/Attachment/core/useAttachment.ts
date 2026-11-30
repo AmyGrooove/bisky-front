@@ -1,3 +1,4 @@
+import { isNil } from '@shared/functions/checks/isNil'
 import { useState } from 'react'
 import type { ImageLoadingStatus } from '@base-ui/react/avatar'
 import type { IAttachmentProps } from '../types/IAttachmentProps'
@@ -8,8 +9,8 @@ const useAttachment = (props: IAttachmentProps) => {
   const [imageLoadingStatus, setImageLoadingStatus] =
     useState<ImageLoadingStatus>('idle')
 
-  const isError = imageLoadingStatus === 'error'
-  const isLoaded = imageLoadingStatus === 'loaded'
+  const isError = isNil(src) || imageLoadingStatus === 'error'
+  const isLoaded = !isNil(src) && imageLoadingStatus === 'loaded'
 
   const handleImageLoadingStatusChange = (
     nextImageLoadingStatus: ImageLoadingStatus,

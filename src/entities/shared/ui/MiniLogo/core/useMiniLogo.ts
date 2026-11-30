@@ -1,13 +1,8 @@
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
-import { MINI_LOGO_SIZES } from '../static/MINI_LOGO_SIZES'
-import type { IMiniLogoProps } from '../types/IMiniLogoProps'
 import type { LinkProps } from 'next/link'
+import type { IMiniLogoProps } from '../types/IMiniLogoProps'
 
 const useMiniLogo = (props: IMiniLogoProps) => {
-  const { className, size = 'medium' } = props
-
-  const { fontSize, iconSize } = MINI_LOGO_SIZES[size]
-  const brandName = DICTIONARY.brand.name
+  const { className, variant = 'big', isDisabled = false } = props
 
   const href = '/'
   const handleNavigate: NonNullable<LinkProps['onNavigate']> = (event) => {
@@ -19,7 +14,7 @@ const useMiniLogo = (props: IMiniLogoProps) => {
     }
   }
 
-  return { brandName, className, fontSize, handleNavigate, href, iconSize }
+  return { className, variant, href, isDisabled, handleNavigate }
 }
 
 export { useMiniLogo }

@@ -1,4 +1,6 @@
 import type { Preview } from '@storybook/nextjs-vite'
+import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import { addons } from 'storybook/preview-api'
 
 import { TooltipProvider } from '../src/providers/TooltipProvider'
 import '../src/shared/styles/global.scss'
@@ -20,14 +22,26 @@ const preview: Preview = {
   initialGlobals: {
     colorTheme: 'default',
   },
-  decorators: [
-    (Story, context) => {
-      if (context.globals.colorTheme === 'default') {
-        delete document.documentElement.dataset.colorTheme
+  beforeAll: () => {
+    const channel = addons.getChannel()
+    const applyColorTheme = (event: { globals: { colorTheme?: unknown } }) => {
+      if (event.globals.colorTheme === 'bisky') {
+        document.body.dataset.colorTheme = 'bisky'
       } else {
-        document.documentElement.dataset.colorTheme = context.globals.colorTheme
+        delete document.body.dataset.colorTheme
       }
+    }
 
+    channel.on(SET_GLOBALS, applyColorTheme)
+    channel.on(GLOBALS_UPDATED, applyColorTheme)
+
+    return () => {
+      channel.off(SET_GLOBALS, applyColorTheme)
+      channel.off(GLOBALS_UPDATED, applyColorTheme)
+    }
+  },
+  decorators: [
+    (Story) => {
       return (
         <TooltipProvider>
           <svg style={{ display: 'none' }}>

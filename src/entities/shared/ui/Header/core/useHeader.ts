@@ -1,4 +1,4 @@
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { useGetWhoami } from '@entities/user/api/useGetWhoami'
 import { openNoAuthorizeModal } from '@entities/userSession/ui/NoAuthorizeModal'
 import { ApiError } from '@shared/static/ApiError'
@@ -10,8 +10,8 @@ const useHeader = () => {
   const isAccountUnavailable = error !== null && !isGuest
   const user = isGuest ? undefined : data?.user
 
-  const { accountUnavailable, retry } = DICTIONARY.header
-  const { signIn } = DICTIONARY.authModal.actions
+  const { accountUnavailable, retry } = ENTITIES_DICTIONARY.header
+  const { signIn } = ENTITIES_DICTIONARY.authModal.actions
 
   const handleRetry = () => {
     void refetch()

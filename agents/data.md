@@ -29,4 +29,4 @@ The helper reads the API error from the `error` envelope and also accepts a flat
 
 ## Shared helpers
 
-Reuse public entrypoints under [checks](../src/shared/functions/checks) for type/nil/empty checks, [cn](../src/shared/functions/utility/cn/index.ts) for class composition, and [formatDateLabel](../src/shared/functions/format/formatDateLabel/index.ts) for displayed dates. Date formatting returns `DD.MM.YYYY` or `DICTIONARY.common.dateNotSpecified`; its implementation also rejects invalid calendar-date prefixes in strings.
+Reuse public entrypoints under [checks](../src/shared/functions/checks) for type/nil/empty checks, [cn](../src/shared/functions/utility/cn/index.ts) for class composition, and [formatDateLabel](../src/shared/functions/format/formatDateLabel/index.ts) for displayed dates. Date formatting returns `DD.MM.YYYY` or `SHARED_DICTIONARY.common.dateNotSpecified`; its implementation also rejects invalid calendar-date prefixes in strings.

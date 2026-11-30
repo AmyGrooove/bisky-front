@@ -1,11 +1,10 @@
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { ENV } from '@shared/static/ENV'
 
 const useFooter = () => {
-  const { brand, footer } = DICTIONARY
-  const { apiDocsLabel, rightsReserved } = footer
-  const year = new Date().getFullYear()
-  const copyright = `© ${year} ${brand.name}. ${rightsReserved}`
+  const { apiDocsLabel, copyright: formatCopyright } =
+    ENTITIES_DICTIONARY.footer
+  const copyright = formatCopyright(new Date().getFullYear())
 
   const apiUrl = ENV.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, '')
   const apiDocsHref =

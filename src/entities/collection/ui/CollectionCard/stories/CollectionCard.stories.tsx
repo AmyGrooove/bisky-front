@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { Box } from '@shared/ui/Box'
 import { CollectionCard } from '../core/CollectionCard'
 
 const meta = {
@@ -6,7 +7,7 @@ const meta = {
   component: CollectionCard,
   tags: ['autodocs'],
   args: {
-    collection: {
+    data: {
       title: { ru: 'Истории у моря', en: 'Stories by the Sea' },
       posterUrl: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21',
       author: { displayName: 'Мира', avatarUrl: null },
@@ -15,7 +16,7 @@ const meta = {
     variant: 'big',
   },
   argTypes: {
-    collection: {
+    data: {
       control: { type: 'object' },
       table: {
         type: { summary: 'ICollectionCardData' },
@@ -50,22 +51,32 @@ const DocsPreview: TStory = {
   tags: ['!dev'],
 }
 
+const Sizes: TStory = {
+  name: 'Размеры',
+  render: (args) => {
+    return (
+      <Box alignItems="start" flexWrap="wrap" gap={12}>
+        <CollectionCard {...args} variant="big" />
+        <CollectionCard {...args} variant="small" />
+      </Box>
+    )
+  },
+}
+
 const WithViewerRating: TStory = {
-  name: 'Со ссылкой и личной оценкой',
+  name: 'С личной оценкой',
   args: {
-    href: '/',
-    collection: {
-      ...meta.args.collection,
+    data: {
+      ...meta.args.data,
       viewer: { rating: 9 },
     },
   },
 }
 
-const CompactWithoutPoster: TStory = {
-  name: 'Компактная без обложки',
+const WithoutPoster: TStory = {
+  name: 'Без обложки',
   args: {
-    variant: 'small',
-    collection: {
+    data: {
       title: { ru: 'Будущие находки', en: null },
       posterUrl: null,
       author: null,
@@ -74,5 +85,5 @@ const CompactWithoutPoster: TStory = {
   },
 }
 
-export { CompactWithoutPoster, DocsPreview, WithViewerRating }
+export { DocsPreview, Sizes, WithoutPoster, WithViewerRating }
 export default meta

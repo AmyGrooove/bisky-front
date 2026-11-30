@@ -1,4 +1,5 @@
 import { Avatar } from '@base-ui/react/avatar'
+import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Icon } from '@shared/ui/Icon'
 import { Skeleton } from '@shared/ui/Skeleton'
@@ -27,14 +28,16 @@ const Attachment = (props: IAttachmentProps) => {
       ref={ref}
     >
       <Skeleton className={st.skeleton} render={<div />} />
-      <Avatar.Image
-        alt={alt}
-        className={st.image}
-        keepMounted
-        loading="lazy"
-        onLoadingStatusChange={handleImageLoadingStatusChange}
-        src={src ?? ''}
-      />
+      {!isNil(src) && (
+        <Avatar.Image
+          alt={alt}
+          className={st.image}
+          keepMounted
+          loading="lazy"
+          onLoadingStatusChange={handleImageLoadingStatusChange}
+          src={src}
+        />
+      )}
       {isError && <Icon className={st.errorIcon} name={fallbackIcon} />}
     </Avatar.Root>
   )

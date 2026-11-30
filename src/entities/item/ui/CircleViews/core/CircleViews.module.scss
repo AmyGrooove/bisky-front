@@ -10,11 +10,19 @@
   &_big {
     --circle-size: 180px;
     --ring-width: 36px;
+
+    .caption {
+      @include text-style(40, $weight: null);
+    }
   }
 
   &_small {
     --circle-size: 120px;
     --ring-width: 24px;
+
+    .caption {
+      @include text-style(24, $weight: null);
+    }
   }
 }
 

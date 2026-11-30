@@ -1,6 +1,5 @@
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
-import type { TTextFontSize } from '@shared/ui/Text'
 import type { IFactCardProps } from '../types/IFactCardProps'
 
 const useFactCard = (props: IFactCardProps) => {
@@ -20,7 +19,6 @@ const useFactCard = (props: IFactCardProps) => {
   const isTextMissing = isNil(content) || isEmptyString(content)
 
   const isBig = variant === 'big'
-  const fontSize: TTextFontSize = isBig ? 16 : 12
   const authorVariant: 'small' | 'medium' = isBig ? 'medium' : 'small'
 
   return {
@@ -28,7 +26,6 @@ const useFactCard = (props: IFactCardProps) => {
     authorVariant,
     className,
     content,
-    fontSize,
     isBig,
     isTextMissing,
     language,

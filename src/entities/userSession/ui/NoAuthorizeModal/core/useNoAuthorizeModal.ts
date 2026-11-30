@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { usePostRegister } from '@entities/user/api/usePostRegister'
 import { openAuthModal } from '@entities/userSession/ui/AuthModal'
 import { isNil } from '@shared/functions/checks/isNil'
@@ -15,11 +15,11 @@ const useNoAuthorizeModal = (props: TNoAuthorizeModalProps) => {
   const { data: registration, error, isPending, mutate } = usePostRegister()
   const continueButtonRef = useRef<HTMLElement>(null)
 
-  const { actions, messages } = DICTIONARY.noAuthorizeModal
-  const { fields } = DICTIONARY.authModal
+  const { actions, messages } = ENTITIES_DICTIONARY.noAuthorizeModal
+  const { fields } = ENTITIES_DICTIONARY.authModal
   const isRateLimited = error instanceof ApiError && error.status === 429
   const registrationError = isRateLimited
-    ? DICTIONARY.authModal.errors.rateLimit
+    ? ENTITIES_DICTIONARY.authModal.errors.rateLimit
     : messages.registrationError
   const errorMessage = isNil(error) ? undefined : registrationError
 

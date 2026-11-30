@@ -11,6 +11,8 @@ import type { IItemResponse } from '@entities/item/api/useGetItem'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { isNil } from '@shared/functions/checks/isNil'
 import { isObject } from '@shared/functions/checks/isObject'
+import { Box } from '@shared/ui/Box'
+import { Text } from '@shared/ui/Text'
 
 import { AddInListModal } from '..'
 import type { IAddInListModalProps } from '..'
@@ -32,7 +34,8 @@ interface IStoryPreviewProps {
 
 const StoryPreview = (props: IStoryPreviewProps) => {
   const { args, viewer } = props
-  const { itemId } = args
+  const { data } = args
+  const { itemId } = data
 
   const client = useMemo(() => {
     const queryKey = QUERY_KEYS.item.detail(itemId)
@@ -77,16 +80,16 @@ const meta = {
   component: AddInListModal,
   tags: ['autodocs'],
   args: {
-    itemId: '000000000000000000000001',
+    data: { itemId: '000000000000000000000001' },
     excludedStatuses: [],
     onAuthorize: fn(),
     onStatusChange: fn(),
   },
   argTypes: {
-    itemId: {
+    data: {
       control: false,
       table: {
-        type: { summary: 'string' },
+        type: { summary: '{ itemId: string }' },
       },
     },
     excludedStatuses: {
@@ -118,13 +121,34 @@ const DocsPreview: TStory = {
   tags: ['!dev'],
 }
 
-const NewEntry: TStory = {
-  name: 'Добавление в библиотеку',
-}
-
-const ExistingEntry: TStory = {
-  name: 'Изменение и удаление записи',
-  render: (args) => <StoryPreview args={args} viewer={DEMO_VIEWER} />,
+const LibraryStates: TStory = {
+  name: 'Добавление и редактирование записи',
+  render: (args) => (
+    <Box alignItems="start" flexWrap="wrap" gap={24}>
+      <Box
+        flexDirection="column"
+        gap={12}
+        render={<section />}
+        style={{ flex: '1 1 16rem', minWidth: 0 }}
+      >
+        <Text render={<h3 />} weight={700}>
+          Нет записи
+        </Text>
+        <StoryPreview args={args} viewer={null} />
+      </Box>
+      <Box
+        flexDirection="column"
+        gap={12}
+        render={<section />}
+        style={{ flex: '1 1 16rem', minWidth: 0 }}
+      >
+        <Text render={<h3 />} weight={700}>
+          Есть запись
+        </Text>
+        <StoryPreview args={args} viewer={DEMO_VIEWER} />
+      </Box>
+    </Box>
+  ),
 }
 
 const Guest: TStory = {
@@ -132,5 +156,5 @@ const Guest: TStory = {
   render: (args) => <StoryPreview args={args} viewer={undefined} />,
 }
 
-export { DocsPreview, NewEntry, ExistingEntry, Guest }
+export { DocsPreview, LibraryStates, Guest }
 export default meta

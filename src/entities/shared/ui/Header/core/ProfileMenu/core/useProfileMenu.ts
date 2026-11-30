@@ -1,11 +1,11 @@
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { usePostLogout } from '@entities/userSession/api/usePostLogout'
 import { showToast } from '@shared/ui/Toast'
 import type { IProfileMenuProps } from '../types/IProfileMenuProps'
 
 const useProfileMenu = (props: IProfileMenuProps) => {
-  const { user } = props
-  const { avatarUrl, displayName, username } = user
+  const { data } = props
+  const { avatarUrl, displayName, username } = data
 
   const { isPending: isSigningOut, mutate: postLogout } = usePostLogout()
 
@@ -15,7 +15,7 @@ const useProfileMenu = (props: IProfileMenuProps) => {
     signOut,
     signOutError,
     usernameCopied,
-  } = DICTIONARY.header
+  } = ENTITIES_DICTIONARY.header
 
   const handleCopyUsername = async () => {
     try {

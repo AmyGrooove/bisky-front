@@ -14,7 +14,6 @@ const FactCard = (props: IFactCardProps) => {
     authorVariant,
     className,
     content,
-    fontSize,
     isBig,
     isTextMissing,
     language,
@@ -32,11 +31,7 @@ const FactCard = (props: IFactCardProps) => {
             <Icon name="info" size={24} />
           </span>
         )}
-        <Text
-          className={st.text}
-          fontSize={fontSize}
-          render={<p lang={language} />}
-        >
+        <Text className={st.text} render={<p lang={language} />}>
           {content}
         </Text>
       </div>

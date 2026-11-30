@@ -3,7 +3,7 @@
 import { Box } from '@shared/ui/Box'
 import { Text } from '@shared/ui/Text'
 import { Button } from '@shared/ui/Button'
-import { DICTIONARY } from '@shared/static/DICTIONARY'
+import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
 
 import { useNotFound } from './useNotFound'
 import st from './NotFound.module.scss'
@@ -27,14 +27,14 @@ const NotFound = () => {
       >
         <Box alignItems="center" gap={12}>
           <Text fontSize={32} render={<h1 />} weight={700}>
-            {DICTIONARY.pages.notFound.title}
+            {ROUTES_DICTIONARY.pages.notFound.title}
           </Text>
           <Text className={st.code} fontSize={32} weight={700}>
-            {DICTIONARY.pages.notFound.code}
+            {ROUTES_DICTIONARY.pages.notFound.code}
           </Text>
         </Box>
         <Text fontSize={20} render={<p />}>
-          {DICTIONARY.pages.notFound.description}
+          {ROUTES_DICTIONARY.pages.notFound.description}
         </Text>
         <Attachment className={st.image} src="" />
         <Button
@@ -42,7 +42,7 @@ const NotFound = () => {
           onClick={handleGoToDefaultClick}
           size="large"
         >
-          {DICTIONARY.pages.notFound.goToMain}
+          {ROUTES_DICTIONARY.pages.notFound.goToMain}
         </Button>
       </Box>
     </Box>

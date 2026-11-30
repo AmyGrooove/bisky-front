@@ -5,15 +5,7 @@ import type { ComponentProps } from 'react'
 type TItemCardProps = ComponentProps<typeof ItemCard>
 
 interface IItemCardCarouselProps {
-  items: readonly Pick<
-    TItemCardProps,
-    | 'item'
-    | 'href'
-    | 'series'
-    | 'relation'
-    | 'repeatCount'
-    | 'onEditLibraryEntry'
-  >[]
+  data: readonly Pick<TItemCardProps, 'data' | 'href' | 'onEditLibraryEntry'>[]
 
   className?: string
   isLoading?: boolean

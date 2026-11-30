@@ -2,11 +2,11 @@ import dayjs from 'dayjs'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 import { isString } from '@shared/functions/checks/isString'
-import { DICTIONARY } from '@shared/static/DICTIONARY'
+import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
 
 const formatDateLabel = (dateValue: string | number | null | undefined) => {
   if (isNil(dateValue) || isEmptyString(dateValue)) {
-    return DICTIONARY.common.dateNotSpecified
+    return SHARED_DICTIONARY.common.dateNotSpecified
   }
 
   if (isString(dateValue)) {
@@ -16,14 +16,14 @@ const formatDateLabel = (dateValue: string | number | null | undefined) => {
       !isNil(calendarDate) &&
       dayjs(calendarDate).format('YYYY-MM-DD') !== calendarDate
     ) {
-      return DICTIONARY.common.dateNotSpecified
+      return SHARED_DICTIONARY.common.dateNotSpecified
     }
   }
 
   const parsedDate = dayjs(dateValue)
 
   if (!parsedDate.isValid()) {
-    return DICTIONARY.common.dateNotSpecified
+    return SHARED_DICTIONARY.common.dateNotSpecified
   }
 
   return parsedDate.format('DD.MM.YYYY')

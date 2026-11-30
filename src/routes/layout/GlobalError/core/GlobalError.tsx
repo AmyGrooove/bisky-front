@@ -1,7 +1,7 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { DICTIONARY } from '@shared/static/DICTIONARY'
+import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
 
 import { useGlobalError } from './useGlobalError'
 import st from './GlobalError.module.scss'
@@ -28,28 +28,28 @@ const GlobalError = (props: IGlobalErrorProps) => {
           >
             <Box alignItems="center" gap={12}>
               <Text fontSize={32} render={<h1 />} weight={700}>
-                {DICTIONARY.pages.serverError.title}
+                {ROUTES_DICTIONARY.pages.serverError.title}
               </Text>
               <Text className={st.code} fontSize={32} weight={700}>
-                {DICTIONARY.pages.serverError.code}
+                {ROUTES_DICTIONARY.pages.serverError.code}
               </Text>
             </Box>
             <Text fontSize={20} render={<p />}>
-              {DICTIONARY.pages.serverError.description}
+              {ROUTES_DICTIONARY.pages.serverError.description}
             </Text>
             <Button
               className={st.button}
               onClick={handleReloadPageClick}
               size="large"
             >
-              {DICTIONARY.pages.serverError.reload}
+              {ROUTES_DICTIONARY.pages.serverError.reload}
             </Button>
             <Button
               className={st.button}
               onClick={handleGoToMainClick}
               size="large"
             >
-              {DICTIONARY.pages.serverError.goToMain}
+              {ROUTES_DICTIONARY.pages.serverError.goToMain}
             </Button>
           </Box>
         </Box>

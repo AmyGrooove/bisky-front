@@ -1,9 +1,15 @@
-import type { ILanguageText } from '@entities/shared/types/ILanguageText'
-import type { ICollectionResponse } from '@entities/collection/api/useGetCollection'
+import type {
+  ICollectionResponse,
+  TCollectionEditorResponse,
+} from '@entities/collection/api/useGetCollection'
 import type { Route } from 'next'
 
-interface ICollectionCardData extends Pick<ICollectionResponse, 'posterUrl'> {
-  title: ICollectionResponse['title'] | ILanguageText
+interface ICollectionCardData extends Pick<
+  ICollectionResponse<
+    ICollectionResponse['title'] | TCollectionEditorResponse['title']
+  >,
+  'title' | 'posterUrl'
+> {
   author:
     | (Pick<
         NonNullable<ICollectionResponse['author']>,
@@ -17,7 +23,7 @@ interface ICollectionCardData extends Pick<ICollectionResponse, 'posterUrl'> {
 }
 
 interface ICollectionCardProps {
-  collection: ICollectionCardData
+  data: ICollectionCardData
 
   className?: string
   href?: Route

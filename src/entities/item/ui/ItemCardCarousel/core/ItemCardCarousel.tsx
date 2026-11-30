@@ -14,13 +14,11 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
   const {
     className,
     gap,
-    headingSize,
     isDraggable,
     isEmpty,
     isHeaderVisible,
     label,
     link,
-    linkSize,
     slides,
     variant,
   } = useItemCardCarousel(props)
@@ -34,13 +32,13 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
       {isHeaderVisible && (
         <header className={st.header}>
           {!isNil(label) && (
-            <Text fontSize={headingSize} render={<h2 />} weight={700}>
+            <Text className={st.heading} render={<h2 />}>
               {label}
             </Text>
           )}
           {!isNil(link) && (
             <Link className={st.link} href={link.href}>
-              <Text fontSize={linkSize} render={<span />}>
+              <Text className={st.linkLabel} render={<span />}>
                 {link.label}
               </Text>
               <Icon name="chevronRight" size={16} />

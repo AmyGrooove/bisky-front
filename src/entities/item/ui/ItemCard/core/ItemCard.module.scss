@@ -23,6 +23,7 @@
 
     .title {
       padding: 8px;
+      @include text-style(16, $weight: null);
       border-radius: 0 0 var(--border-radius-20) var(--border-radius-20);
       background-color: color-mix(
         in srgb,
@@ -64,17 +65,14 @@
   background-color: var(--color-dark-light);
 }
 
-.poster,
-.link {
+.frame > .poster {
   position: absolute;
   inset: 0;
 }
 
-.placeholder {
-  color: var(--color-light-deepest);
-}
-
 .link {
+  position: absolute;
+  inset: 0;
   z-index: 1;
   border: 2px solid transparent;
   border-radius: inherit;
@@ -104,6 +102,7 @@
   flex: 1;
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  @include text-style(12, $weight: null);
 }
 
 .edit {
@@ -145,7 +144,7 @@
         opacity: 0;
       }
 
-      &:has(.poster) .title {
+      &:has(.frame_withPoster) .title {
         opacity: 0;
       }
     }

@@ -10,7 +10,7 @@
   background-color: transparent;
   width: fit-content;
   cursor: pointer;
-  @include transition((background-color, filter));
+  @include interactive((background-color));
 
   &_small {
     gap: 4px;
@@ -58,15 +58,11 @@
   }
 
   &_currentUser {
-    background-color: var(--color-accent-deep);
-  }
-
-  &:hover {
     background-color: var(--color-accent-deepest);
   }
 
-  &:active {
-    filter: brightness(80%);
+  &:hover {
+    background-color: var(--color-accent-deep);
   }
 }
 

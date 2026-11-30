@@ -19,12 +19,10 @@ const ItemCard = (props: IItemCardProps) => {
   return (
     <div className={cn(st.root, st[`root_${variant}`], className)}>
       <div className={st.main}>
-        <div className={st.frame}>
-          {isNil(posterUrl) ? (
-            <Icon className={st.placeholder} name="imageOff" size={32} />
-          ) : (
-            <Attachment className={st.poster} src={posterUrl} />
-          )}
+        <div
+          className={cn(st.frame, { [st.frame_withPoster]: !isNil(posterUrl) })}
+        >
+          <Attachment className={st.poster} src={posterUrl} />
           {!isNil(href) && (
             <Link className={st.link} href={href}>
               <Text className={st.accessibleLabel} render={<span />}>
@@ -42,12 +40,7 @@ const ItemCard = (props: IItemCardProps) => {
           )}
         </div>
         <div className={st.caption}>
-          <Text
-            className={st.title}
-            fontSize={isBig ? 16 : 12}
-            maxLines={2}
-            weight={700}
-          >
+          <Text className={st.title} maxLines={2} weight={700}>
             {title}
           </Text>
           <Button

@@ -1,18 +1,18 @@
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
-import type { TTextFontSize } from '@shared/ui/Text'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import type { ICircleViewsProps } from '../types/ICircleViewsProps'
 
 const useCircleViews = (props: ICircleViewsProps) => {
-  const { statusCounts, className, isLoading = false, variant = 'big' } = props
+  const { data, className, isLoading = false, variant = 'big' } = props
+
   const {
     planned = 0,
     inProgress = 0,
     onHold = 0,
     completed = 0,
     dropped = 0,
-  } = statusCounts ?? {}
+  } = data?.statusCounts ?? {}
 
-  const { status } = DICTIONARY.userItem
+  const { status } = ENTITIES_DICTIONARY.userItem
   const segments = [
     { label: status.planned, count: planned, color: '--color-accent-light' },
     {
@@ -49,14 +49,12 @@ const useCircleViews = (props: ICircleViewsProps) => {
     circleGradient = `conic-gradient(${stops.join(', ')})`
   }
 
-  const fontSize: TTextFontSize = variant === 'big' ? 40 : 24
   const { loading: loadingLabel, total: totalLabel } =
-    DICTIONARY.item.circleViews
+    ENTITIES_DICTIONARY.item.circleViews
 
   return {
     className,
     variant,
-    fontSize,
     isLoading,
     isDistributionVisible,
     circleGradient,

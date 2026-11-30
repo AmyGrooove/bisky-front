@@ -1,4 +1,3 @@
-import { isNil } from '@shared/functions/checks/isNil'
 import { Attachment } from '@shared/ui/Attachment'
 import { Button } from '@shared/ui/Button'
 import { Dropdown } from '@shared/ui/Dropdown'
@@ -44,13 +43,12 @@ const ProfileMenu = (props: IProfileMenuProps) => {
       }
     >
       <span className={st.trigger}>
-        {!isNil(avatarUrl) ? (
-          <Attachment alt="" className={st.avatar} src={avatarUrl} />
-        ) : (
-          <span className={st.avatar}>
-            <Icon name="imageOff" size={20} />
-          </span>
-        )}
+        <Attachment
+          alt=""
+          className={st.avatar}
+          fallbackIcon="user"
+          src={avatarUrl}
+        />
         <Text className={st.name} render={<span />} weight={700}>
           {displayName}
         </Text>

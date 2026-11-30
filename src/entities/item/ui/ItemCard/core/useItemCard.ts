@@ -1,5 +1,5 @@
 import { openAddInListModal } from '@entities/item/ui/AddInListModal'
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 import type { TBadgeSize } from '@shared/ui/Badge'
@@ -8,17 +8,18 @@ import { useState } from 'react'
 import type { IItemCardProps } from '../types/IItemCardProps'
 
 const useItemCard = (props: IItemCardProps) => {
+  const { data, className, href, variant = 'big', onEditLibraryEntry } = props
   const {
-    item,
-    className,
-    href,
-    variant = 'big',
+    itemId,
+    posterUrl,
+    ratingAverage,
+    title: itemTitle,
+    viewer,
     series,
     relation,
     repeatCount,
-    onEditLibraryEntry,
-  } = props
-  const { itemId, posterUrl, ratingAverage, title: itemTitle, viewer } = item
+  } = data
+
   const viewerStatus = viewer?.status
 
   const [statusUpdate, setStatusUpdate] = useState<{
@@ -33,16 +34,17 @@ const useItemCard = (props: IItemCardProps) => {
       : [itemTitle.ru?.trim(), itemTitle.en?.trim()]
   const title =
     titleOptions.find((value) => !isNil(value) && !isEmptyString(value)) ??
-    DICTIONARY.item.card.untitled
+    ENTITIES_DICTIONARY.item.card.untitled
 
   const isBig = variant === 'big'
   const badgeSize: TBadgeSize = isBig ? 'medium' : 'small'
 
   const { releasedEpisodeCount, episodeCount } = series ?? {}
+  const { unknownEpisodeCount } = ENTITIES_DICTIONARY.item.card
   const episodeProgress =
     isNil(releasedEpisodeCount) && isNil(episodeCount)
       ? undefined
-      : `${releasedEpisodeCount ?? '?'}/${episodeCount ?? '?'}`
+      : `${releasedEpisodeCount ?? unknownEpisodeCount}/${episodeCount ?? unknownEpisodeCount}`
 
   const isCurrentUpdate =
     statusUpdate?.itemId === itemId &&
@@ -61,13 +63,15 @@ const useItemCard = (props: IItemCardProps) => {
     rating: ratingAverage?.toLocaleString('ru-RU', {
       maximumFractionDigits: 1,
     }),
-    status: isNil(status) ? undefined : DICTIONARY.userItem.status[status],
+    status: isNil(status)
+      ? undefined
+      : ENTITIES_DICTIONARY.userItem.status[status],
     episodeProgress,
     relation,
     repeatCount,
   }
 
-  const { addToLibrary, editLibraryEntry } = DICTIONARY.item.card
+  const { addToLibrary, editLibraryEntry } = ENTITIES_DICTIONARY.item.card
   const libraryIcon = isInLibrary ? 'check' : 'plus'
   const editIcon: TIconName = isBig ? libraryIcon : 'ellipsis'
 
@@ -78,7 +82,7 @@ const useItemCard = (props: IItemCardProps) => {
     }
 
     openAddInListModal({
-      itemId,
+      data: { itemId },
       onStatusChange: (status) => {
         setStatusUpdate({ itemId, previousStatus: viewerStatus, status })
       },

@@ -15,20 +15,20 @@ interface IItemCardData
     | Pick<NonNullable<IItemResponse['viewer']>, 'status'>
     | Pick<TItemPreview['viewer'], 'status'>
     | null
-}
-
-interface IItemCardProps {
-  item: IItemCardData
-
-  className?: string
-  href?: Route
-  variant?: 'big' | 'small'
   series?: Pick<
     NonNullable<IItemResponse['details']['series']>,
     'releasedEpisodeCount' | 'episodeCount'
   > | null
   relation?: string
   repeatCount?: number
+}
+
+interface IItemCardProps {
+  data: IItemCardData
+
+  className?: string
+  href?: Route
+  variant?: 'big' | 'small'
   onEditLibraryEntry?: (itemId: IItemCardData['itemId']) => void
 }
 

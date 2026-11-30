@@ -10,6 +10,14 @@
     --item-carousel-poster-ratio: 5 / 8;
 
     gap: 12px;
+
+    .heading {
+      @include text-style(32, 700);
+    }
+
+    .linkLabel {
+      @include text-style(20);
+    }
   }
 
   &_small {
@@ -17,6 +25,14 @@
     --item-carousel-poster-ratio: 12 / 19;
 
     gap: 8px;
+
+    .heading {
+      @include text-style(20, 700);
+    }
+
+    .linkLabel {
+      @include text-style(12);
+    }
   }
 }
 

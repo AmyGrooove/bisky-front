@@ -1,22 +1,38 @@
 @use '@shared/styles/reusable.scss' as *;
 
 .root {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 4px;
-  border-radius: var(--border-radius-4);
   color: var(--color-accent-lightest);
   text-decoration: none;
+  width: fit-content;
+  @include interactive();
 
-  @include transition(filter);
+  &_big {
+    .icon {
+      width: 48px;
+      height: 48px;
+    }
 
-  &:hover {
-    filter: brightness(1.1);
+    .name {
+      @include text-style(40, 700);
+    }
   }
 
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+  &_small {
+    .icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .name {
+      @include text-style(20, 700);
+    }
+  }
+
+  &_disabled {
+    opacity: 1;
   }
 }
 

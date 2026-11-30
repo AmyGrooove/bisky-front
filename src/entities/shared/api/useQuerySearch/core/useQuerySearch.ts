@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { DICTIONARY } from '@entities/shared/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isNil } from '@shared/functions/checks/isNil'
@@ -18,7 +18,7 @@ const querySearch = async (body: ISearchBody = {}, signal?: AbortSignal) => {
   })
 
   if (isNil(response)) {
-    throw new Error(DICTIONARY.apiErrors.emptySearchResponse)
+    throw new Error(ENTITIES_DICTIONARY.apiErrors.emptySearchResponse)
   }
 
   return response

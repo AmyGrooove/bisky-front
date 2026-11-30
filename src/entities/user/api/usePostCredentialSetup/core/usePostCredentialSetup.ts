@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 
-import { DICTIONARY } from '@entities/shared/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isString } from '@shared/functions/checks/isString'
@@ -17,7 +17,7 @@ const postCredentialSetup = async (body: IRequestCredentialSetupBody) => {
   })
 
   if (!isString(response?.jobId) || isEmptyString(response.jobId)) {
-    throw new Error(DICTIONARY.apiErrors.missingAccountMailJobId)
+    throw new Error(ENTITIES_DICTIONARY.apiErrors.missingAccountMailJobId)
   }
 
   return response

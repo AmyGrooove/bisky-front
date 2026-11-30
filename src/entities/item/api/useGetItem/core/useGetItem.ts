@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { DICTIONARY } from '@entities/shared/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
@@ -10,7 +10,7 @@ import type { IItemResponse } from '../types/IItemResponse'
 
 const getItem = async (itemId: string, signal?: AbortSignal) => {
   if (!isMongoObjectId(itemId)) {
-    throw new Error(DICTIONARY.apiErrors.invalidItemId)
+    throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidItemId)
   }
 
   const item = await fetchData<IItemResponse>({
@@ -20,7 +20,7 @@ const getItem = async (itemId: string, signal?: AbortSignal) => {
   })
 
   if (isNil(item)) {
-    throw new Error(DICTIONARY.apiErrors.emptyItemResponse)
+    throw new Error(ENTITIES_DICTIONARY.apiErrors.emptyItemResponse)
   }
 
   return item

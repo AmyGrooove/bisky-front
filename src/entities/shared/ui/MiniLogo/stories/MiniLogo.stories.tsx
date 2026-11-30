@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { MiniLogo } from '../index'
+import { MiniLogo } from '../core/MiniLogo'
 
 const meta = {
   title: 'Entities/Shared/MiniLogo',
@@ -7,7 +7,8 @@ const meta = {
   tags: ['autodocs'],
   parameters: { nextjs: { appDirectory: true } },
   args: {
-    size: 'medium',
+    variant: 'big',
+    isDisabled: false,
   },
   argTypes: {
     className: {
@@ -16,12 +17,19 @@ const meta = {
         type: { summary: 'string' },
       },
     },
-    size: {
+    variant: {
       control: { type: 'radio' },
-      options: ['small', 'medium', 'large'],
+      options: ['small', 'big'],
       table: {
-        type: { summary: '"small" | "medium" | "large"' },
-        defaultValue: { summary: 'medium' },
+        type: { summary: '"small" | "big"' },
+        defaultValue: { summary: 'big' },
+      },
+    },
+    isDisabled: {
+      control: { type: 'boolean' },
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
       },
     },
   },
@@ -35,13 +43,18 @@ const DocsPreview: TStory = {
 
 const Header: TStory = {
   name: 'Для шапки',
-  args: { size: 'large' },
+  args: { variant: 'big' },
 }
 
 const Footer: TStory = {
   name: 'Для подвала',
-  args: { size: 'small' },
+  args: { variant: 'small' },
 }
 
-export { DocsPreview, Header, Footer }
+const Disabled: TStory = {
+  name: 'С флагом isDisabled',
+  args: { isDisabled: true },
+}
+
+export { DocsPreview, Header, Footer, Disabled }
 export default meta

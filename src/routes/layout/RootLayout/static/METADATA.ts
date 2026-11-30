@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import { SHARED_DICTIONARY } from '@shared/static/SHARED_DICTIONARY'
 
 const METADATA: Metadata = {
-  title: 'Bisky',
+  title: SHARED_DICTIONARY.brand.name,
   icons: {
     icon: '/favicon.svg',
   },

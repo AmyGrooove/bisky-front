@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { Box } from '@shared/ui/Box'
 import { FactCard } from '../core/FactCard'
 
 const meta = {
@@ -46,20 +47,34 @@ const DocsPreview: TStory = {
   tags: ['!dev'],
 }
 
-const WithAuthor: TStory = {
-  name: 'Большая карточка с автором',
-}
-
-const Compact: TStory = {
-  name: 'Компактная карточка на английском без автора',
-  args: {
-    data: {
-      text: 'The Moon reflects sunlight.',
-      author: null,
-    },
-    variant: 'small',
+const Variants: TStory = {
+  name: 'Сравнение размеров',
+  render: (args) => {
+    return (
+      <Box
+        gap={12}
+        style={{
+          display: 'grid',
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(min(100%, 20rem), 1fr))',
+        }}
+      >
+        <FactCard {...args} variant="big" />
+        <FactCard {...args} variant="small" />
+      </Box>
+    )
   },
 }
 
-export { DocsPreview, WithAuthor, Compact }
+const WithoutAuthor: TStory = {
+  name: 'Английский текст без автора',
+  args: {
+    data: {
+      text: { ru: null, en: 'The Moon reflects sunlight.' },
+      author: null,
+    },
+  },
+}
+
+export { DocsPreview, Variants, WithoutAuthor }
 export default meta

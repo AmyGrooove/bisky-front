@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { DICTIONARY } from '@entities/shared/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { invalidateUserItemQueries } from '@entities/userItem/functions/invalidateUserItemQueries'
 import { fetchData } from '@shared/functions/api/fetchData'
 import { isMongoObjectId } from '@shared/functions/checks/isMongoObjectId'
 
 const deleteUserItem = async (itemId: string) => {
   if (!isMongoObjectId(itemId)) {
-    throw new Error(DICTIONARY.apiErrors.invalidItemId)
+    throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidItemId)
   }
 
   return fetchData<void>({

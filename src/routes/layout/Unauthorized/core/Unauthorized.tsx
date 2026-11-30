@@ -3,7 +3,7 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { DICTIONARY } from '@shared/static/DICTIONARY'
+import { ROUTES_DICTIONARY } from '@routes/shared/static/ROUTES_DICTIONARY'
 
 import { useUnauthorized } from './useUnauthorized'
 import st from './Unauthorized.module.scss'
@@ -26,10 +26,10 @@ const Unauthorized = () => {
       >
         <Box alignItems="center" gap={12}>
           <Text fontSize={32} render={<h1 />} weight={700}>
-            {DICTIONARY.pages.unauthorized.title}
+            {ROUTES_DICTIONARY.pages.unauthorized.title}
           </Text>
           <Text className={st.code} fontSize={32} weight={700}>
-            {DICTIONARY.pages.unauthorized.code}
+            {ROUTES_DICTIONARY.pages.unauthorized.code}
           </Text>
         </Box>
         <Button
@@ -37,14 +37,14 @@ const Unauthorized = () => {
           onClick={handleAuthorizeClick}
           size="large"
         >
-          {DICTIONARY.pages.unauthorized.authorize}
+          {ROUTES_DICTIONARY.pages.unauthorized.authorize}
         </Button>
         <Button
           className={st.button}
           onClick={handleGoToMainClick}
           size="large"
         >
-          {DICTIONARY.pages.unauthorized.goToMain}
+          {ROUTES_DICTIONARY.pages.unauthorized.goToMain}
         </Button>
       </Box>
     </Box>

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { DICTIONARY } from '@entities/shared/static/DICTIONARY'
+import { ENTITIES_DICTIONARY } from '@entities/shared/static/ENTITIES_DICTIONARY'
 import { resetSessionQueries } from '@entities/userSession/functions/resetSessionQueries'
 import { fetchData } from '@shared/functions/api/fetchData'
 
@@ -8,7 +8,7 @@ import { SESSION_ID_PATTERN } from '../static/SESSION_ID_PATTERN'
 
 const deleteSession = async (sessionId: string) => {
   if (!SESSION_ID_PATTERN.test(sessionId)) {
-    throw new Error(DICTIONARY.apiErrors.invalidSessionId)
+    throw new Error(ENTITIES_DICTIONARY.apiErrors.invalidSessionId)
   }
 
   return fetchData<void>({

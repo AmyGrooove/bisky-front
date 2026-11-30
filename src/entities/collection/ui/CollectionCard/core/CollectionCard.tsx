@@ -20,7 +20,6 @@ const CollectionCard = (props: ICollectionCardProps) => {
     badgeSize,
     className,
     href,
-    isBig,
     itemCountText,
     labels,
     posterUrl,
@@ -32,13 +31,7 @@ const CollectionCard = (props: ICollectionCardProps) => {
   return (
     <article className={cn(st.root, st[`root_${variant}`], className)}>
       <div className={st.frame}>
-        {isNil(posterUrl) ? (
-          <div className={st.placeholder}>
-            <Icon name="imageOff" size={32} />
-          </div>
-        ) : (
-          <Attachment className={st.poster} src={posterUrl} />
-        )}
+        <Attachment className={st.poster} src={posterUrl} />
         <div className={st.metadata}>
           {!isNil(averageRating) && (
             <Badge size={badgeSize} variant="secondary">
@@ -58,18 +51,11 @@ const CollectionCard = (props: ICollectionCardProps) => {
               variant={badgeSize}
             />
           ) : !isNil(authorName) ? (
-            <Text className={st.author} fontSize={12}>
-              {authorName}
-            </Text>
+            <Text className={cn(st.author, st.authorName)}>{authorName}</Text>
           ) : null}
         </div>
         <div className={st.caption}>
-          <Text
-            className={st.title}
-            fontSize={isBig ? 24 : 12}
-            maxLines={2}
-            weight={700}
-          >
+          <Text className={st.title}>
             {isNil(href) ? (
               title
             ) : (

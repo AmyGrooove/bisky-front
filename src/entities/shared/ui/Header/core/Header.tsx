@@ -28,7 +28,7 @@ const Header = () => {
       {isPending ? (
         <Skeleton className={st.skeleton} />
       ) : !isNil(user) ? (
-        <ProfileMenu user={user} />
+        <ProfileMenu data={user} />
       ) : isAccountUnavailable ? (
         <div className={st.error}>
           <Text render={<output />}>{accountUnavailable}</Text>
