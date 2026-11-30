@@ -1,10 +1,7 @@
-import type { TUserItemStatus } from '@entities/userItem/types/TUserItemStatus'
+import type { IUserItemNormalized } from '@entities/userItem/types/IUserItemNormalized'
 
-interface IUserItemBody {
-  status?: TUserItemStatus
-  isFavorite?: boolean
-  rating?: number | null
-  note?: string | null
-}
+type TUserItemBody = Partial<
+  Pick<IUserItemNormalized, 'status' | 'isFavorite' | 'rating' | 'note'>
+>
 
-export type { IUserItemBody }
+export type { TUserItemBody as IUserItemBody }

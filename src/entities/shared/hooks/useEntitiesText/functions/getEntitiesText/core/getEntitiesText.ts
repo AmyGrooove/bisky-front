@@ -9,8 +9,8 @@ const ENTITIES_CATALOGS = {
   parameters: ENTITIES_TEXT_PARAMETERS,
 }
 
-const getEntitiesText = () => {
-  return getText(ENTITIES_CATALOGS)
+const getEntitiesText = (locale?: string) => {
+  return getText(ENTITIES_CATALOGS, locale)
 }
 
 export { getEntitiesText }

@@ -1,6 +1,7 @@
 import type { ICollectionLanguageTextBody } from '@entities/collection/types/ICollectionLanguageTextBody'
+import type { ICollectionNormalized } from '@entities/collection/types/ICollectionNormalized'
 import type { TCollectionBlockBody } from '@entities/collection/types/TCollectionBlockBody'
-import type { TCollectionType } from '@entities/collection/types/TCollectionType'
+import type { IItemCollectionNormalized } from '@entities/itemCollection/types/IItemCollectionNormalized'
 
 interface ICollectionMediaBody {
   src: string
@@ -35,38 +36,32 @@ interface ICollectionBlockChangesBody {
   remove?: string[]
 }
 
-interface IAddCollectionItemBody {
-  itemId: string
-  groupId: string
-
-  note?: string | null
+interface IAddCollectionItemBody extends Pick<
+  IItemCollectionNormalized,
+  'itemId' | 'groupId'
+> {
+  note?: IItemCollectionNormalized['note']
   beforeItemId?: string | null
 }
 
-interface IUpdateCollectionItemBody {
-  itemId: string
-  note: string | null
-}
-
-interface IMoveCollectionItemBody {
-  itemId: string
-  groupId: string
+interface IMoveCollectionItemBody extends Pick<
+  IItemCollectionNormalized,
+  'itemId' | 'groupId'
+> {
   beforeItemId: string | null
 }
 
 interface ICollectionItemChangesBody {
   add?: IAddCollectionItemBody[]
-  update?: IUpdateCollectionItemBody[]
+  update?: Pick<IItemCollectionNormalized, 'itemId' | 'note'>[]
   move?: IMoveCollectionItemBody[]
   remove?: string[]
 }
 
-interface IUpdateCollectionBody {
-  version: number
-
+interface IUpdateCollectionBody extends Pick<ICollectionNormalized, 'version'> {
   title?: ICollectionLanguageTextBody
   description?: ICollectionLanguageTextBody
-  type?: TCollectionType
+  type?: ICollectionNormalized['type']
   media?: ICollectionMediaBody[]
   blocks?: ICollectionBlockChangesBody
   items?: ICollectionItemChangesBody

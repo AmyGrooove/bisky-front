@@ -8,7 +8,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     data: {
-      title: { ru: 'Истории у моря', en: 'Stories by the Sea' },
+      title: 'Истории у моря',
       posterUrl: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21',
       author: { displayName: 'Мира', avatarUrl: null },
       summary: { itemCount: 24, ratingAverage: 8.4 },
@@ -77,7 +77,7 @@ const WithoutPoster: TStory = {
   name: 'Без обложки',
   args: {
     data: {
-      title: { ru: 'Будущие находки', en: null },
+      title: 'Будущие находки',
       posterUrl: null,
       author: null,
       summary: { itemCount: 0, ratingAverage: null },

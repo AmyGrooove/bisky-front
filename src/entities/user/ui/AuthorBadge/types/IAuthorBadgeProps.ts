@@ -1,10 +1,7 @@
-import type { IUserProfileResponse } from '@entities/user/api/useGetUserProfile'
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
 
 interface IAuthorBadgeProps {
-  data: Pick<
-    IUserProfileResponse,
-    'displayName' | 'avatarUrl' | 'userId'
-  > | null
+  data: Pick<IUserNormalized, 'displayName' | 'avatarUrl' | 'userId'> | null
 
   className?: string
   isCurrentUser?: boolean

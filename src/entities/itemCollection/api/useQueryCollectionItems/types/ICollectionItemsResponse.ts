@@ -1,32 +1,25 @@
-import type { TItemType } from '@entities/item/types/TItemType'
-import type { TUserItemStatus } from '@entities/userItem/types/TUserItemStatus'
+import type {
+  ICollectionGroupBlockNormalized,
+  ICollectionTextBlockNormalized,
+} from '@entities/collection/types/ICollectionNormalized'
+import type { IItemNormalized } from '@entities/item/types/IItemNormalized'
+import type { IItemCollectionNormalized } from '@entities/itemCollection/types/IItemCollectionNormalized'
+import type { IItemStatsNormalized } from '@entities/itemStats/types/IItemStatsNormalized'
+import type { IUserItemNormalized } from '@entities/userItem/types/IUserItemNormalized'
 
-interface ICollectionItemViewer {
-  status: TUserItemStatus
-  rating: number | null
+interface ICollectionItem
+  extends
+    Pick<IItemNormalized, 'itemId' | 'type' | 'title' | 'posterUrl'>,
+    Pick<IItemCollectionNormalized, 'note'>,
+    Pick<IItemStatsNormalized, 'ratingAverage'> {
+  viewer: Pick<IUserItemNormalized, 'status' | 'rating'> | null
 }
 
-interface ICollectionItem {
-  itemId: string
-  type: TItemType
-  title: string
-  posterUrl: string | null
-  note: string | null
-  ratingAverage: number | null
-  viewer: ICollectionItemViewer | null
-}
-
-interface ICollectionItemsGroupBlock {
-  type: 'group'
-  blockId: string
-  title: string | null
-  description: string | null
+interface ICollectionItemsGroupBlock extends Pick<
+  ICollectionGroupBlockNormalized,
+  'type' | 'blockId' | 'title' | 'description'
+> {
   items: ICollectionItem[]
-}
-
-interface ICollectionItemsTextBlock {
-  type: 'text'
-  content: string
 }
 
 interface ICollectionItemsMetadata {
@@ -41,7 +34,10 @@ interface ICollectionItemsPage {
 }
 
 interface IGroupedCollectionItemsPage extends ICollectionItemsPage {
-  blocks: (ICollectionItemsGroupBlock | ICollectionItemsTextBlock)[]
+  blocks: (
+    | ICollectionItemsGroupBlock
+    | Pick<ICollectionTextBlockNormalized, 'type' | 'content'>
+  )[]
 
   items?: never
 }

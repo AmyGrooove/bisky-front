@@ -1,10 +1,11 @@
 import type { TCollectionType } from '@entities/collection/types/TCollectionType'
 import type { TItemType } from '@entities/item/types/TItemType'
 import type { IValueFilter } from '@entities/shared/types/IValueFilter'
+import type { ITagNormalized } from '@entities/tag/types/ITagNormalized'
 
 interface ISearchItemFilters {
   types?: IValueFilter<TItemType>
-  tags?: IValueFilter<string>
+  tags?: IValueFilter<ITagNormalized['tagId']>
   rating?: {
     min?: number
     max?: number

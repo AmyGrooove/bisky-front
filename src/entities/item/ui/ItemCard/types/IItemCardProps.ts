@@ -1,22 +1,15 @@
-import type { ILanguageText } from '@entities/shared/types/ILanguageText'
-import type { IItemResponse } from '@entities/item/api/useGetItem'
-import type { IRecommendationsResponse } from '@entities/item/api/useQueryRecommendations'
+import type { IItemNormalized } from '@entities/item/types/IItemNormalized'
+import type { IItemStatsNormalized } from '@entities/itemStats/types/IItemStatsNormalized'
+import type { IUserItemNormalized } from '@entities/userItem/types/IUserItemNormalized'
 import type { Route } from 'next'
-
-type TItemPreview = IRecommendationsResponse['items'][number]
 
 interface IItemCardData
   extends
-    Pick<TItemPreview, 'itemId' | 'posterUrl'>,
-    Partial<Pick<TItemPreview, 'ratingAverage'>> {
-  title: TItemPreview['title'] | ILanguageText
-
-  viewer?:
-    | Pick<NonNullable<IItemResponse['viewer']>, 'status'>
-    | Pick<TItemPreview['viewer'], 'status'>
-    | null
+    Pick<IItemNormalized, 'itemId' | 'posterUrl' | 'title'>,
+    Partial<Pick<IItemStatsNormalized, 'ratingAverage'>> {
+  viewer?: { status: IUserItemNormalized['status'] | null } | null
   series?: Pick<
-    NonNullable<IItemResponse['details']['series']>,
+    NonNullable<IItemNormalized['details']['series']>,
     'releasedEpisodeCount' | 'episodeCount'
   > | null
   relation?: string

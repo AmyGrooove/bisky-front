@@ -1,17 +1,16 @@
-import type { TItemType } from '@entities/item/types/TItemType'
+import type { IItemNormalized } from '@entities/item/types/IItemNormalized'
+import type { IItemStatsNormalized } from '@entities/itemStats/types/IItemStatsNormalized'
+import type { IUserItemNormalized } from '@entities/userItem/types/IUserItemNormalized'
 import type { TLibraryStatus } from '@entities/userItem/types/TLibraryStatus'
 
-interface IRecommendationViewer {
+interface IRecommendationViewer extends Pick<IUserItemNormalized, 'rating'> {
   status: TLibraryStatus | null
-  rating: number | null
 }
 
-interface IRecommendationCard {
-  itemId: string
-  type: TItemType
-  title: string
-  posterUrl: string | null
-  ratingAverage: number | null
+interface IRecommendationCard
+  extends
+    Pick<IItemNormalized, 'itemId' | 'type' | 'title' | 'posterUrl'>,
+    Pick<IItemStatsNormalized, 'ratingAverage'> {
   viewer: IRecommendationViewer
 }
 

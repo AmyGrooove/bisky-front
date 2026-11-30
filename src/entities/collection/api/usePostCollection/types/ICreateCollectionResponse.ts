@@ -1,5 +1,5 @@
-interface ICreateCollectionResponse {
-  collectionId: string
-}
+import type { ICollectionNormalized } from '@entities/collection/types/ICollectionNormalized'
 
-export type { ICreateCollectionResponse }
+type TCreateCollectionResponse = Pick<ICollectionNormalized, 'collectionId'>
+
+export type { TCreateCollectionResponse as ICreateCollectionResponse }

@@ -1,43 +1,48 @@
-import type { TItemType } from '@entities/item/types/TItemType'
-import type { TAttemptUnit } from '@entities/userItem/types/TAttemptUnit'
+import type {
+  IItemDetailsNormalized,
+  IItemNormalized,
+} from '@entities/item/types/IItemNormalized'
+import type {
+  IItemAttemptNormalized,
+  IUserItemNormalized,
+} from '@entities/userItem/types/IUserItemNormalized'
 import type { TLibraryStatus } from '@entities/userItem/types/TLibraryStatus'
-import type { TUserItemStatus } from '@entities/userItem/types/TUserItemStatus'
 
-interface IUserLibraryItemProgress {
-  value: number
-  unit: TAttemptUnit
+interface IUserLibraryItemProgress extends Pick<
+  IItemAttemptNormalized,
+  'unit'
+> {
+  value: NonNullable<IItemAttemptNormalized['progress']>
 }
 
-interface IUserLibraryItemOwner {
+interface IUserLibraryItemOwner extends Pick<
+  IUserItemNormalized,
+  'isFavorite' | 'rating' | 'userItemId'
+> {
   status: TLibraryStatus
-  isFavorite: boolean
-  rating: number | null
-  userItemId: string
   progress: IUserLibraryItemProgress | null
 }
 
-interface IUserLibraryItemViewer {
-  status: TUserItemStatus
-  rating: number | null
-}
-
-interface IUserLibraryItemDetails {
-  movie: { duration: number } | null
-  series: { episodeCount: number } | null
-  game: {
-    mainStoryDuration: number | null
-    fullCompletionDuration: number | null
+interface IUserLibraryItemDetails extends Pick<IItemDetailsNormalized, 'game'> {
+  movie: {
+    duration: NonNullable<
+      NonNullable<IItemDetailsNormalized['movie']>['duration']
+    >
+  } | null
+  series: {
+    episodeCount: NonNullable<
+      NonNullable<IItemDetailsNormalized['series']>['episodeCount']
+    >
   } | null
 }
 
-interface IUserLibraryItem {
-  itemId: string
-  type: TItemType
-  title: string
-  posterUrl: string | null
+interface IUserLibraryItem extends Pick<
+  IItemNormalized,
+  'itemId' | 'type' | 'title' | 'posterUrl'
+> {
   owner: IUserLibraryItemOwner
   details: IUserLibraryItemDetails
-  viewer: IUserLibraryItemViewer | null
+  viewer: Pick<IUserItemNormalized, 'status' | 'rating'> | null
 }
 
 interface IUserLibraryItemsResponse {

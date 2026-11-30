@@ -1,25 +1,21 @@
-import type {
-  ICollectionResponse,
-  TCollectionEditorResponse,
-} from '@entities/collection/api/useGetCollection'
+import type { ICollectionNormalized } from '@entities/collection/types/ICollectionNormalized'
+import type { IUserCollectionNormalized } from '@entities/userCollection/types/IUserCollectionNormalized'
 import type { Route } from 'next'
 
 interface ICollectionCardData extends Pick<
-  ICollectionResponse<
-    ICollectionResponse['title'] | TCollectionEditorResponse['title']
-  >,
+  ICollectionNormalized,
   'title' | 'posterUrl'
 > {
   author:
     | (Pick<
-        NonNullable<ICollectionResponse['author']>,
+        NonNullable<ICollectionNormalized['author']>,
         'displayName' | 'avatarUrl'
       > &
-        Partial<Pick<NonNullable<ICollectionResponse['author']>, 'userId'>>)
+        Partial<Pick<NonNullable<ICollectionNormalized['author']>, 'userId'>>)
     | null
-  summary: Pick<ICollectionResponse['summary'], 'itemCount' | 'ratingAverage'>
+  summary: Pick<ICollectionNormalized['summary'], 'itemCount' | 'ratingAverage'>
 
-  viewer?: Pick<NonNullable<ICollectionResponse['viewer']>, 'rating'>
+  viewer?: Pick<IUserCollectionNormalized, 'rating'>
 }
 
 interface ICollectionCardProps {

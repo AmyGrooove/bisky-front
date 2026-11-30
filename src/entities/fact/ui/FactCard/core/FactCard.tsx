@@ -1,42 +1,40 @@
 'use client'
 
+import { PUBLIC_IMAGES } from '@entities/shared/static/PUBLIC_IMAGES'
 import { AuthorBadge } from '@entities/user/ui/AuthorBadge'
 import { cn } from '@shared/functions/utility/cn'
-import { Icon } from '@shared/ui/Icon'
+import { Attachment } from '@shared/ui/Attachment'
 import { Text } from '@shared/ui/Text'
 import { useFactCard } from './useFactCard'
 import st from './FactCard.module.scss'
 import type { IFactCardProps } from '../types/IFactCardProps'
+import { isNil } from '@shared/functions/checks/isNil'
 
 const FactCard = (props: IFactCardProps) => {
-  const {
-    author,
-    authorVariant,
-    className,
-    content,
-    isBig,
-    isTextMissing,
-    language,
-  } = useFactCard(props)
+  const { data, className, variant } = useFactCard(props)
 
-  if (isTextMissing) {
+  if (isNil(data)) {
     return null
   }
 
   return (
-    <article className={cn(st.root, className, { [st.root_big]: isBig })}>
+    <div className={cn(st.root, st[`root_${variant}`], className)}>
       <div className={st.content}>
-        {isBig && (
-          <span className={st.illustration}>
-            <Icon name="info" size={24} />
-          </span>
+        {variant === 'big' && (
+          <Attachment
+            className={st.image}
+            src={PUBLIC_IMAGES.images.biskyLook}
+          />
         )}
-        <Text className={st.text} render={<p lang={language} />}>
-          {content}
-        </Text>
+        <Text className={st.text}>{data.text}</Text>
       </div>
-      <AuthorBadge data={author} variant={authorVariant} />
-    </article>
+      <div className={st.description}>
+        <AuthorBadge
+          data={data.author}
+          variant={variant === 'big' ? 'medium' : 'small'}
+        />
+      </div>
+    </div>
   )
 }
 

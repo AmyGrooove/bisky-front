@@ -1,14 +1,5 @@
-interface IRandomFactAuthor {
-  userId: string
-  username: string
-  displayName: string
-  avatarUrl: string | null
-}
+import type { IFactNormalized } from '@entities/fact/types/IFactNormalized'
 
-interface IRandomFactResponse {
-  factId: string
-  text: string
-  author: IRandomFactAuthor | null
-}
+type TRandomFactResponse = Pick<IFactNormalized, 'factId' | 'text' | 'author'>
 
-export type { IRandomFactResponse }
+export type { TRandomFactResponse as IRandomFactResponse }

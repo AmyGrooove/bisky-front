@@ -1,20 +1,20 @@
 import type { ICollectionLanguageTextBody } from '@entities/collection/types/ICollectionLanguageTextBody'
+import type { ICollectionNormalized } from '@entities/collection/types/ICollectionNormalized'
 import type { TCollectionBlockBody } from '@entities/collection/types/TCollectionBlockBody'
-import type { TCollectionType } from '@entities/collection/types/TCollectionType'
+import type { IItemCollectionNormalized } from '@entities/itemCollection/types/IItemCollectionNormalized'
 
-interface ICreateCollectionItemBody {
-  itemId: string
-  groupId: string
-  position: number
-
-  note?: string | null
+interface ICreateCollectionItemBody extends Pick<
+  IItemCollectionNormalized,
+  'itemId' | 'groupId' | 'position'
+> {
+  note?: IItemCollectionNormalized['note']
 }
 
 interface ICreateCollectionBody {
   title: ICollectionLanguageTextBody
 
   description?: ICollectionLanguageTextBody
-  type?: TCollectionType
+  type?: ICollectionNormalized['type']
   blocks?: TCollectionBlockBody[]
   items?: ICreateCollectionItemBody[]
 }

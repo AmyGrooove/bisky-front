@@ -6,6 +6,7 @@ import { usePatchPasswordReset } from '@entities/user/api/usePatchPasswordReset'
 import { usePostPasswordReset } from '@entities/user/api/usePostPasswordReset'
 import { usePostLoginCode } from '@entities/userSession/api/usePostLoginCode'
 import { usePostLoginPassword } from '@entities/userSession/api/usePostLoginPassword'
+import { isNil } from '@shared/functions/checks/isNil'
 import { ApiError } from '@shared/static/ApiError'
 
 import type { IAuthModalFields } from '../types/IAuthModalFields'
@@ -47,7 +48,7 @@ const useAuthModal = (props: IAuthModalProps) => {
     loginCode.isPending ||
     requestReset.isPending ||
     confirmReset.isPending
-  const isResendCoolingDown = resendUntil !== undefined
+  const isResendCoolingDown = !isNil(resendUntil)
   const isResendDisabled = isSubmitting || isResendCoolingDown
 
   const steps: Record<
@@ -278,7 +279,7 @@ const useAuthModal = (props: IAuthModalProps) => {
   }, [step])
 
   useEffect(() => {
-    if (resendUntil === undefined) {
+    if (isNil(resendUntil)) {
       return
     }
 

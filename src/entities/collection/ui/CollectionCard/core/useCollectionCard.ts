@@ -14,13 +14,9 @@ const useCollectionCard = (props: ICollectionCardProps) => {
       : null
   const authorName = author?.displayName
 
-  const titleOptions =
-    typeof collectionTitle === 'string'
-      ? [collectionTitle.trim()]
-      : [collectionTitle.ru?.trim(), collectionTitle.en?.trim()]
-  const title = titleOptions.find(
-    (value) => !isNil(value) && !isEmptyString(value),
-  )
+  const title = isEmptyString(collectionTitle)
+    ? undefined
+    : collectionTitle.trim()
 
   const badgeSize: TBadgeSize = variant === 'big' ? 'medium' : 'small'
 

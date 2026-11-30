@@ -1,13 +1,13 @@
-import type { IRandomFactResponse } from '@entities/fact/api/useGetRandomFact'
-import type { IFact } from '@entities/fact/types/IFact'
+import type { IFactNormalized } from '@entities/fact/types/IFactNormalized'
 
 interface IFactCardProps {
-  data: Pick<IRandomFactResponse | IFact, 'text'> & {
+  data: {
+    text: IFactNormalized['text']
     author: Pick<
-      NonNullable<IRandomFactResponse['author']>,
+      NonNullable<IFactNormalized['author']>,
       'displayName' | 'avatarUrl' | 'userId'
     > | null
-  }
+  } | null
 
   className?: string
   variant?: 'big' | 'small'

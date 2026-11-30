@@ -1,5 +1,7 @@
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
+
 interface IAvatarResponse {
-  avatarUrl: string
+  avatarUrl: NonNullable<IUserNormalized['avatarUrl']>
 }
 
 export type { IAvatarResponse }

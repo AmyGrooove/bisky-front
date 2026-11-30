@@ -1,8 +1,10 @@
-interface ICollectionReactionBody {
-  isFavorite?: boolean
-  isFollowed?: boolean
-  rating?: number | null
-  isHidden?: boolean
-}
+import type { IUserCollectionNormalized } from '@entities/userCollection/types/IUserCollectionNormalized'
 
-export type { ICollectionReactionBody }
+type TCollectionReactionBody = Partial<
+  Pick<
+    IUserCollectionNormalized,
+    'isFavorite' | 'isFollowed' | 'rating' | 'isHidden'
+  >
+>
+
+export type { TCollectionReactionBody as ICollectionReactionBody }

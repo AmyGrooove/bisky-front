@@ -1,12 +1,12 @@
-import type { IRecommendationsResponse } from '@entities/item/api/useQueryRecommendations'
-import type { IUserItem } from '@entities/userItem/types/IUserItem'
+import type { IItemNormalized } from '@entities/item/types/IItemNormalized'
+import type { IUserItemNormalized } from '@entities/userItem/types/IUserItemNormalized'
 import type { TLibraryStatus } from '@entities/userItem/types/TLibraryStatus'
 
 interface IOpenAddInListModalProps {
-  data: Pick<IRecommendationsResponse['items'][number], 'itemId'>
+  data: Pick<IItemNormalized, 'itemId'>
 
   excludedStatuses?: readonly TLibraryStatus[]
-  onStatusChange?: (status: IUserItem['status'] | null) => void
+  onStatusChange?: (status: IUserItemNormalized['status'] | null) => void
 }
 
 interface IAddInListModalProps extends IOpenAddInListModalProps {

@@ -1,48 +1,38 @@
-import type { TCollectionType } from '@entities/collection/types/TCollectionType'
-import type { TItemType } from '@entities/item/types/TItemType'
-import type { TUserItemStatus } from '@entities/userItem/types/TUserItemStatus'
+import type { ICollectionNormalized } from '@entities/collection/types/ICollectionNormalized'
+import type { IItemNormalized } from '@entities/item/types/IItemNormalized'
+import type { IItemStatsNormalized } from '@entities/itemStats/types/IItemStatsNormalized'
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
+import type { IUserItemNormalized } from '@entities/userItem/types/IUserItemNormalized'
 
-interface ISearchItemViewer {
-  status: TUserItemStatus
-  rating: number | null
+interface ISearchItem
+  extends
+    Pick<IItemNormalized, 'itemId' | 'type' | 'title' | 'posterUrl'>,
+    Pick<IItemStatsNormalized, 'ratingAverage'> {
+  viewer: Pick<IUserItemNormalized, 'status' | 'rating'> | null
 }
 
-interface ISearchItem {
-  itemId: string
-  type: TItemType
-  title: string
-  posterUrl: string | null
-  ratingAverage: number | null
-  viewer: ISearchItemViewer | null
-}
-
-interface ISearchUser {
-  userId: string
-  username: string
-  displayName: string
-  avatarUrl: string | null
-}
-
-interface ISearchCollectionSummary {
-  itemCount: number
-  ratingAverage: number | null
-  ratingsCount: number
-}
-
-interface ISearchCollection {
-  collectionId: string
-  type: TCollectionType
-  title: string
-  posterUrl: string | null
-  author: ISearchUser | null
-  isSiteCollection: boolean
-  summary: ISearchCollectionSummary
+interface ISearchCollection extends Pick<
+  ICollectionNormalized,
+  | 'collectionId'
+  | 'type'
+  | 'title'
+  | 'posterUrl'
+  | 'author'
+  | 'isSiteCollection'
+> {
+  summary: Pick<
+    ICollectionNormalized['summary'],
+    'itemCount' | 'ratingAverage' | 'ratingsCount'
+  >
 }
 
 interface ISearchResponse {
   items: ISearchItem[]
   collections: ISearchCollection[]
-  users: ISearchUser[]
+  users: Pick<
+    IUserNormalized,
+    'userId' | 'username' | 'displayName' | 'avatarUrl'
+  >[]
   nextCursor: string | null
 }
 

@@ -1,43 +1,15 @@
-type TCountry =
-  | 'unknown'
-  | 'ru'
-  | 'ua'
-  | 'by'
-  | 'kz'
-  | 'uz'
-  | 'ge'
-  | 'am'
-  | 'az'
-  | 'md'
-  | 'us'
-  | 'ca'
-  | 'gb'
-  | 'de'
-  | 'fr'
-  | 'es'
-  | 'it'
-  | 'nl'
-  | 'pl'
-  | 'cz'
-  | 'fi'
-  | 'se'
-  | 'tr'
-  | 'il'
-  | 'ae'
-  | 'cn'
-  | 'jp'
-  | 'kr'
-  | 'in'
-  | 'br'
-  | 'au'
+import type { TCountry } from '@entities/shared/types/TCountry'
+import type { IUserSessionNormalized } from '@entities/userSession/types/IUserSessionNormalized'
 
-interface ISessionResponse {
-  sessionId: string
-  userAgent: string | null
-  country: TCountry
-  createdAt: string
-  expiresAt: string
-  lastRefreshedAt: string | null
+interface ISessionResponse extends Pick<
+  IUserSessionNormalized,
+  | 'sessionId'
+  | 'userAgent'
+  | 'country'
+  | 'createdAt'
+  | 'expiresAt'
+  | 'lastRefreshedAt'
+> {
   isCurrent: boolean
 }
 

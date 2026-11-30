@@ -6,19 +6,22 @@ const meta = {
   title: 'Entities/Fact/FactCard',
   component: FactCard,
   tags: ['autodocs'],
+  parameters: { nextjs: { appDirectory: true } },
   args: {
     data: {
       text: 'Свет от Солнца доходит до Земли примерно за восемь минут.',
       author: {
         userId: '507f1f77bcf86cd799439011',
-        displayName: 'Анна Орлова',
-        avatarUrl: null,
+        displayName: 'lunar_fox',
+        avatarUrl:
+          'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
       },
     },
     variant: 'big',
   },
   argTypes: {
     data: {
+      description: 'Текст факта и данные автора. При null карточка скрыта.',
       control: { type: 'object' },
       table: {
         type: { summary: 'IFactCardProps["data"]' },
@@ -31,10 +34,11 @@ const meta = {
       },
     },
     variant: {
+      description: 'Большая карточка показывает иллюстрацию факта.',
       control: { type: 'radio' },
-      options: ['big', 'small'],
+      options: ['small', 'big'],
       table: {
-        type: { summary: '"big" | "small"' },
+        type: { summary: '"small" | "big"' },
         defaultValue: { summary: 'big' },
       },
     },
@@ -51,14 +55,7 @@ const Variants: TStory = {
   name: 'Сравнение размеров',
   render: (args) => {
     return (
-      <Box
-        gap={12}
-        style={{
-          display: 'grid',
-          gridTemplateColumns:
-            'repeat(auto-fit, minmax(min(100%, 20rem), 1fr))',
-        }}
-      >
+      <Box flexDirection="column" gap={12}>
         <FactCard {...args} variant="big" />
         <FactCard {...args} variant="small" />
       </Box>
@@ -66,15 +63,28 @@ const Variants: TStory = {
   },
 }
 
+const WithoutAvatar: TStory = {
+  name: 'Автор без аватарки',
+  args: {
+    data: {
+      ...meta.args.data,
+      author: {
+        ...meta.args.data.author,
+        avatarUrl: null,
+      },
+    },
+  },
+}
+
 const WithoutAuthor: TStory = {
   name: 'Английский текст без автора',
   args: {
     data: {
-      text: { ru: null, en: 'The Moon reflects sunlight.' },
+      text: 'The Moon reflects sunlight.',
       author: null,
     },
   },
 }
 
-export { DocsPreview, Variants, WithoutAuthor }
+export { DocsPreview, Variants, WithoutAvatar, WithoutAuthor }
 export default meta

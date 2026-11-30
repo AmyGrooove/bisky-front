@@ -1,11 +1,10 @@
-import type { TAttemptUnit } from '@entities/userItem/types/TAttemptUnit'
+import type { IItemAttemptNormalized } from '@entities/userItem/types/IUserItemNormalized'
 
-interface IUpdateAttemptBody {
-  isCompleted?: boolean
-  progress?: number | null
-  unit?: TAttemptUnit
-  startedAt?: string | null
-  completedAt?: string | null
-}
+type TUpdateAttemptBody = Partial<
+  Pick<
+    IItemAttemptNormalized,
+    'isCompleted' | 'progress' | 'unit' | 'startedAt' | 'completedAt'
+  >
+>
 
-export type { IUpdateAttemptBody }
+export type { TUpdateAttemptBody as IUpdateAttemptBody }

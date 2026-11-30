@@ -1,4 +1,6 @@
 import { createTranslator } from 'next-intl'
+import { isNil } from '@shared/functions/checks/isNil'
+import { isString } from '@shared/functions/checks/isString'
 import type {
   ILocalizedText,
   ITextCatalog,
@@ -23,7 +25,7 @@ const localizeCatalog = (
       Object.entries(branch).map(([key, message]) => {
         const path = `${prefix}${key}`
 
-        if (typeof message !== 'string') {
+        if (!isString(message)) {
           return [key, bindMessages(message, `${path}.`)]
         }
 
@@ -51,7 +53,7 @@ const getText = <
   const cache = LOCALIZED_CATALOGS[locale]
   let text = cache.get(catalogs)
 
-  if (text === undefined) {
+  if (isNil(text)) {
     text = localizeCatalog(catalogs, locale)
     cache.set(catalogs, text)
   }

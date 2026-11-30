@@ -1,7 +1,7 @@
-import type { IWhoamiResponse } from '@entities/user/api/useGetWhoami'
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
 
 interface IProfileMenuProps {
-  data: Pick<IWhoamiResponse['user'], 'avatarUrl' | 'displayName' | 'username'>
+  data: Pick<IUserNormalized, 'avatarUrl' | 'displayName' | 'username'>
 }
 
 export type { IProfileMenuProps }

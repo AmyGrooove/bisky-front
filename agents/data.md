@@ -11,7 +11,7 @@ Reuse [fetchData](../src/shared/functions/api/fetchData/index.ts) for API reques
 - Pass `readResponse` when an endpoint needs to read a successful `Response` directly, such as to combine a response header with the JSON body. The default reader returns `undefined` for status 204 and parses JSON for other successful statuses. The generic supplies compile-time typing.
 - Omitting `credentials` uses the fetch default (`same-origin`). Browser requests that use cookies with a different API origin need `credentials: 'include'` and compatible CORS and cookie settings.
 
-[ENV](../src/shared/static/ENV.ts) reads `API_URL` for server requests and `NEXT_PUBLIC_API_URL` for browser requests. Set `NEXT_PUBLIC_API_URL` before building the web app so Next.js can inline the browser-reachable URL. When the API uses a different origin, configure API `CORS_ORIGINS` with the web app's origin for cross-origin requests and the CSRF check on writes.
+[ENV](../src/shared/static/ENV.ts) reads `API_URL` for server requests and `NEXT_PUBLIC_API_URL` for browser requests. Both default to `http://localhost:3000` when unset. Set `NEXT_PUBLIC_API_URL` before building the web app so Next.js can inline the browser-reachable URL. When the API uses a different origin, configure API `CORS_ORIGINS` with the web app's origin for cross-origin requests and the CSRF check on writes.
 
 Localized query hooks send the interface locale as `Accept-Language` and include it in their query keys. Raw requests accept an optional language. Use `getCollectionForEditor` or `useGetCollectionForEditor` to read both translations with a verified author session. Public and editor query keys share a collection detail prefix so invalidation covers both views.
 

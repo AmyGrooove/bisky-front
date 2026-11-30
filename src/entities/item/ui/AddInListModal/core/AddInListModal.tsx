@@ -1,6 +1,7 @@
 'use client'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+import { isEmptyArray } from '@shared/functions/checks/isEmptyArray'
 import { isNil } from '@shared/functions/checks/isNil'
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
@@ -59,7 +60,7 @@ const AddInListModal = (props: IAddInListModalProps) => {
           <Text weight={700}>{currentStatusLabel}</Text>
         </Box>
       )}
-      {statusOptions.length > 0 ? (
+      {!isEmptyArray(statusOptions) ? (
         <Box flexWrap="wrap" gap={8}>
           {statusOptions.map(({ label, status }) => (
             <Button

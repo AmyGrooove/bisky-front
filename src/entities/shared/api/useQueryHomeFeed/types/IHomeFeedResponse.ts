@@ -1,19 +1,17 @@
-interface IHomeFeedFactAuthor {
-  userId: string
-  displayName: string
-  avatarUrl: string | null
-}
+import type { ICollectionNormalized } from '@entities/collection/types/ICollectionNormalized'
+import type { IFactNormalized } from '@entities/fact/types/IFactNormalized'
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
 
-interface IHomeFeedFact {
+interface IHomeFeedFact extends Pick<IFactNormalized, 'factId' | 'text'> {
   type: 'fact'
-  factId: string
-  text: string
-  author: IHomeFeedFactAuthor | null
+  author: Pick<IUserNormalized, 'userId' | 'displayName' | 'avatarUrl'> | null
 }
 
-interface IHomeFeedCollection {
+interface IHomeFeedCollection extends Pick<
+  ICollectionNormalized,
+  'collectionId'
+> {
   type: 'collection'
-  collectionId: string
 }
 
 interface IHomeFeedResponse {

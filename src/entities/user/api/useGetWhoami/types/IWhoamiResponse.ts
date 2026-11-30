@@ -1,23 +1,18 @@
-import type { TCountry } from '@entities/userSession/api/useGetSessions'
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
+import type { IUserSessionNormalized } from '@entities/userSession/types/IUserSessionNormalized'
+import type { IUserSettingsNormalized } from '@entities/userSettings/types/IUserSettingsNormalized'
 
-interface IWhoamiUserResponse {
-  userId: string
-  username: string
-  displayName: string
-  avatarUrl: string | null
-  role: 'user' | 'admin'
-  language: 'ru' | 'en'
-}
-
-interface IWhoamiSessionResponse {
-  sessionId: string
-  country: TCountry
-  expiresAt: string
-}
+interface IWhoamiUserResponse
+  extends
+    Pick<
+      IUserNormalized,
+      'userId' | 'username' | 'displayName' | 'avatarUrl' | 'role'
+    >,
+    Pick<IUserSettingsNormalized, 'language'> {}
 
 interface IWhoamiResponse {
   user: IWhoamiUserResponse
-  session: IWhoamiSessionResponse
+  session: Pick<IUserSessionNormalized, 'sessionId' | 'country' | 'expiresAt'>
 }
 
 export type { IWhoamiResponse }

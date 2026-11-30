@@ -1,5 +1,6 @@
-interface IRecommendationPreference {
-  tagId: string
+import type { ITagNormalized } from '@entities/tag/types/ITagNormalized'
+
+interface IRecommendationPreference extends Pick<ITagNormalized, 'tagId'> {
   weight: number
 }
 

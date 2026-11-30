@@ -1,14 +1,7 @@
-import type { TTagGroup } from '@entities/tag/types/TTagGroup'
-
-interface ITagResult {
-  tagId: string
-  key: string
-  group: TTagGroup | null
-  name: string | null
-}
+import type { ITagNormalized } from '@entities/tag/types/ITagNormalized'
 
 interface ITagsResponse {
-  items: ITagResult[]
+  items: Pick<ITagNormalized, 'tagId' | 'key' | 'group' | 'name'>[]
   nextCursor: string | null
 }
 

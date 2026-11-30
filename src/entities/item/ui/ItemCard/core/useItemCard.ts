@@ -27,13 +27,7 @@ const useItemCard = (props: IItemCardProps) => {
     status: NonNullable<typeof viewerStatus> | null
   }>()
 
-  const titleOptions =
-    typeof itemTitle === 'string'
-      ? [itemTitle.trim()]
-      : [itemTitle.ru?.trim(), itemTitle.en?.trim()]
-  const title = titleOptions.find(
-    (value) => !isNil(value) && !isEmptyString(value),
-  )
+  const title = isEmptyString(itemTitle) ? undefined : itemTitle.trim()
 
   const isBig = variant === 'big'
   const badgeSize: TBadgeSize = isBig ? 'medium' : 'small'

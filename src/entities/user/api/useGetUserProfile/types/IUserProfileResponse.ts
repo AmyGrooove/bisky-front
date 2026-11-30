@@ -1,25 +1,15 @@
-interface IUserProfileStatusCounts {
-  planned: number
-  inProgress: number
-  onHold: number
-  completed: number
-  dropped: number
-}
+import type { IUserNormalized } from '@entities/user/types/IUserNormalized'
 
-interface IUserProfileSummary {
-  statusCounts: IUserProfileStatusCounts
-  favoritesCount: number
-}
+type TUserProfileResponse = Pick<
+  IUserNormalized,
+  | 'userId'
+  | 'username'
+  | 'displayName'
+  | 'avatarUrl'
+  | 'createdAt'
+  | 'lastOnlineAt'
+  | 'role'
+  | 'summary'
+>
 
-interface IUserProfileResponse {
-  userId: string
-  username: string
-  displayName: string
-  avatarUrl: string | null
-  createdAt: string
-  lastOnlineAt: string | null
-  role: 'user' | 'admin'
-  summary: IUserProfileSummary
-}
-
-export type { IUserProfileResponse }
+export type { TUserProfileResponse as IUserProfileResponse }

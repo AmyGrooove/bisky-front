@@ -1,7 +1,7 @@
-import type { IItemResponse } from '@entities/item/api/useGetItem'
+import type { IItemStatsNormalized } from '@entities/itemStats/types/IItemStatsNormalized'
 
 interface ICircleViewsProps {
-  data?: Pick<IItemResponse['summary'], 'statusCounts'>
+  data?: Pick<IItemStatsNormalized, 'statusCounts'>
   className?: string
   isLoading?: boolean
   variant?: 'big' | 'small'

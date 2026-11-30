@@ -1,4 +1,5 @@
 import { ItemCard } from '@entities/item/ui/ItemCard'
+import { isEmptyArray } from '@shared/functions/checks/isEmptyArray'
 import { isNil } from '@shared/functions/checks/isNil'
 import type { TCarouselGap } from '@shared/ui/Carousel'
 import { Icon } from '@shared/ui/Icon'
@@ -15,7 +16,7 @@ const useItemCardCarousel = (props: IItemCardCarouselProps) => {
   const gap: TCarouselGap = isBig ? 24 : 12
   const isHeaderVisible = !isNil(label) || !isNil(link)
 
-  const isShowingSkeletons = isLoading === true && data.length === 0
+  const isShowingSkeletons = isLoading === true && isEmptyArray(data)
   const slides = isShowingSkeletons
     ? Array.from({ length: 8 }, (_, index) => {
         return <Skeleton className={st.skeleton} key={index} />
@@ -36,7 +37,7 @@ const useItemCardCarousel = (props: IItemCardCarouselProps) => {
   }
 
   const isDraggable = !isShowingSkeletons
-  const isEmpty = slides.length === 0
+  const isEmpty = isEmptyArray(slides)
 
   return {
     className,

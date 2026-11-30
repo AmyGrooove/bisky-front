@@ -9,7 +9,7 @@ const data = [
   {
     data: {
       itemId: 'night-train',
-      title: { ru: 'Ночной поезд', en: null },
+      title: 'Ночной поезд',
       posterUrl: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8',
       ratingAverage: 8.2,
       viewer: { status: 'inProgress' },
@@ -20,7 +20,7 @@ const data = [
   {
     data: {
       itemId: 'island-radio',
-      title: { ru: 'Радио с острова', en: null },
+      title: 'Радио с острова',
       posterUrl: null,
       viewer: { status: 'planned' },
     },
@@ -29,7 +29,7 @@ const data = [
   {
     data: {
       itemId: 'paper-city',
-      title: { ru: 'Бумажный город', en: null },
+      title: 'Бумажный город',
       posterUrl: null,
       ratingAverage: 7.6,
     },
