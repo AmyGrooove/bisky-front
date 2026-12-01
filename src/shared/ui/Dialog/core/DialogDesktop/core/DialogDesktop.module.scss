@@ -45,6 +45,13 @@
     transform: scale(0.95);
   }
 
+  &_compact {
+    width: 380px;
+    min-width: 0;
+    max-width: calc(100% - 112px);
+    max-height: calc(100% - 40px);
+  }
+
   &[hidden] {
     display: none;
   }
@@ -54,6 +61,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  &_hidden {
+    display: contents;
+  }
+}
+
+.titleHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .closeButton {

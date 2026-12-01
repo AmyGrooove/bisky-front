@@ -3,12 +3,15 @@ import type { IInputProps } from '../types/IInputProps'
 
 const useInput = (props: IInputProps) => {
   const {
+    autoComplete,
     className,
     errorText,
     hintText,
     icon,
     isDisabled = false,
+    isLabelVisuallyHidden = false,
     label,
+    name,
     onBlur,
     onChange,
     onFocus,
@@ -26,13 +29,16 @@ const useInput = (props: IInputProps) => {
   }
 
   return {
+    autoComplete,
     className,
     handleChange,
     icon,
     isDisabled,
     isError,
+    isLabelVisuallyHidden,
     label,
     messageText,
+    name,
     onBlur,
     onFocus,
     placeholder,

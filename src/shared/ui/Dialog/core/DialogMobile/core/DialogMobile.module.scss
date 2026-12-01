@@ -1,5 +1,33 @@
 @use '@shared/styles/reusable.scss' as *;
 
+@keyframes slideIn {
+  0% {
+    translate: 0 100%;
+  }
+
+  50% {
+    translate: 0 -20px;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -20px;
+  }
+
+  100% {
+    translate: 0 100%;
+  }
+}
+
 .backdrop {
   position: fixed;
   z-index: 1000;
@@ -12,6 +40,10 @@
   &[data-ending-style] {
     opacity: 0;
     backdrop-filter: blur(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
@@ -49,8 +81,8 @@
   }
 
   &[data-starting-style],
-  &[data-ending-style] {
-    transform: translateY(100%);
+  &[data-ending-style]:not([data-swipe-dismiss]) {
+    translate: 0 100%;
   }
 
   &[data-swiping] {
@@ -62,6 +94,31 @@
       transform,
       calc(200ms * var(--drawer-swipe-strength, 1))
     );
+
+    &[data-ending-style] {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-open]:not([data-starting-style]) {
+      animation: slideIn 200ms ease-in-out;
+    }
+
+    &[data-ending-style]:not([data-swipe-dismiss]) {
+      animation: slideOut 200ms ease-in-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &_compact {
+    .content {
+      width: min(100%, 340px);
+      margin-inline: auto;
+    }
   }
 
   &[hidden] {
@@ -81,6 +138,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  &_hidden {
+    display: contents;
+  }
+}
+
+.titleHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .content {

@@ -1,3 +1,3 @@
-type TInputType = 'text' | 'password'
+type TInputType = 'text' | 'password' | 'email'
 
 export type { TInputType }

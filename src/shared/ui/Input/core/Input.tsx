@@ -9,13 +9,16 @@ import type { IInputProps } from '../types/IInputProps'
 
 const Input = (props: IInputProps) => {
   const {
+    autoComplete,
     className,
     handleChange,
     icon,
     isDisabled,
     isError,
+    isLabelVisuallyHidden,
     label,
     messageText,
+    name,
     onBlur,
     onFocus,
     placeholder,
@@ -25,42 +28,53 @@ const Input = (props: IInputProps) => {
   } = useInput(props)
 
   return (
-    <label
+    <div
       className={cn(st.root, className, {
         [st.root_disabled]: isDisabled,
         [st.root_error]: isError,
       })}
     >
-      {!isNil(label) && (
-        <Text maxLines={2} weight={700} render={<span />}>
-          {label}
-        </Text>
-      )}
-      <span className={st.control}>
-        {!isNil(icon) && <Icon name={icon} className={st.icon} />}
-        <InputPrimitive
-          className={st.input}
-          disabled={isDisabled}
-          onBlur={onBlur}
-          onFocus={onFocus}
-          onValueChange={handleChange}
-          placeholder={placeholder}
-          ref={ref}
-          type={type}
-          value={value}
-        />
-      </span>
+      <label className={st.field}>
+        {!isNil(label) && (
+          <Text
+            className={
+              isLabelVisuallyHidden ? st.labelVisuallyHidden : undefined
+            }
+            maxLines={2}
+            weight={700}
+            render={<span />}
+          >
+            {label}
+          </Text>
+        )}
+        <span className={st.control}>
+          {!isNil(icon) && <Icon name={icon} className={st.icon} />}
+          <InputPrimitive
+            autoComplete={autoComplete}
+            className={st.input}
+            disabled={isDisabled}
+            name={name}
+            onBlur={onBlur}
+            onFocus={onFocus}
+            onValueChange={handleChange}
+            placeholder={placeholder}
+            ref={ref}
+            type={type}
+            value={value}
+          />
+        </span>
+      </label>
       {!isNil(messageText) && (
         <Text
           className={st.hintText}
           fontSize={12}
           maxLines={2}
-          render={<span />}
+          render={<span role={isError ? 'alert' : undefined} />}
         >
           {messageText}
         </Text>
       )}
-    </label>
+    </div>
   )
 }
 

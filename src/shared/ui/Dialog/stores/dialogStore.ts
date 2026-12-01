@@ -10,16 +10,14 @@ const clearDialogEvent = createEvent()
 const $dialog = createStore<IDialogState>(INITIAL_DIALOG_STATE)
   .on(setDialogEvent, (_, dialog) => {
     return {
-      content: dialog.content,
+      ...dialog,
       isOpen: true,
-      title: dialog.title,
     }
   })
   .on(closeDialogEvent, (dialog) => {
     return {
-      content: dialog.content,
+      ...dialog,
       isOpen: false,
-      title: dialog.title,
     }
   })
   .on(clearDialogEvent, (dialog) => {

@@ -6,12 +6,15 @@ interface IInputProps {
   onChange: (value: string) => void
   value: string
 
+  autoComplete?: string
   className?: string
   errorText?: string
   hintText?: string
   icon?: TIconName
   isDisabled?: boolean
+  isLabelVisuallyHidden?: boolean
   label?: string
+  name?: string
   onBlur?: FocusEventHandler<HTMLInputElement>
   onFocus?: FocusEventHandler<HTMLInputElement>
   placeholder?: string

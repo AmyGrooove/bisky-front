@@ -24,12 +24,15 @@ const CircleViews = (props: ICircleViewsProps) => {
   return (
     <figure className={cn(st.root, st[`root_${variant}`], className)}>
       <Text className={st.caption} render={<figcaption />} weight={700}>
-        <Text className={st.visuallyHidden} render={<span />}>
-          {isLoading
-            ? text.item.circleViews.loading
-            : text.item.circleViews.total({ count: total })}
-        </Text>
-        {!isLoading && <span aria-hidden="true">{total}</span>}
+        {isLoading ? (
+          <Text className={st.visuallyHidden} render={<span />}>
+            {text.item.circleViews.loading}
+          </Text>
+        ) : (
+          <span title={text.item.circleViews.total({ count: total })}>
+            {total}
+          </span>
+        )}
       </Text>
       {isLoading ? (
         <Skeleton className={st.circle} />

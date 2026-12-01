@@ -1,13 +1,23 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { Icon } from '@shared/ui/Icon'
+import { cn } from '@shared/functions/utility/cn'
+import { isNil } from '@shared/functions/checks/isNil'
 import { Text } from '@shared/ui/Text'
 import { useDialogDesktop } from './useDialogDesktop'
 import st from './DialogDesktop.module.scss'
 import type { IDialogViewProps } from '../../../types/IDialogViewProps'
 
 const DialogDesktop = (props: IDialogViewProps) => {
-  const { content, isOpen, title, onOpenChange, onOpenChangeComplete, text } =
-    useDialogDesktop(props)
+  const {
+    content,
+    isOpen,
+    isTitleHidden,
+    size,
+    title,
+    onOpenChange,
+    onOpenChangeComplete,
+    text,
+  } = useDialogDesktop(props)
 
   return (
     <DialogPrimitive.Root
@@ -18,16 +28,25 @@ const DialogDesktop = (props: IDialogViewProps) => {
       <DialogPrimitive.Portal keepMounted>
         <DialogPrimitive.Backdrop className={st.backdrop} />
         <DialogPrimitive.Viewport className={st.viewport}>
-          <DialogPrimitive.Popup className={st.root}>
-            <header className={st.header}>
-              <Text
-                maxLines={2}
-                fontSize={20}
-                render={<DialogPrimitive.Title />}
-                weight={700}
-              >
-                {title}
-              </Text>
+          <DialogPrimitive.Popup
+            className={cn(st.root, { [st.root_compact]: size === 'compact' })}
+          >
+            <header
+              className={cn(st.header, {
+                [st.header_hidden]: isTitleHidden || isNil(title),
+              })}
+            >
+              {!isNil(title) && (
+                <Text
+                  className={isTitleHidden ? st.titleHidden : undefined}
+                  maxLines={2}
+                  fontSize={20}
+                  render={<DialogPrimitive.Title />}
+                  weight={700}
+                >
+                  {title}
+                </Text>
+              )}
               <DialogPrimitive.Close
                 render={
                   <button className={st.closeButton}>
