@@ -1,6 +1,6 @@
 import type { IMenuProps } from '../../../types/IMenuProps'
 
-interface IUseMenuKeyboardProps extends Pick<IMenuProps, 'children' | 'items'> {
+interface IUseMenuKeyboardProps extends Pick<IMenuProps, 'items'> {
   isOpen: boolean
   onOpen: () => void
 }

@@ -1,17 +1,12 @@
 import { isNil } from '@shared/functions/checks/isNil'
-import { cloneElement, isValidElement, useState } from 'react'
-import type { ComponentProps, KeyboardEvent } from 'react'
+import { useState } from 'react'
+import type { KeyboardEvent } from 'react'
 import type { IUseMenuKeyboardProps } from '../types/IUseMenuKeyboardProps'
 
 const useMenuKeyboard = (props: IUseMenuKeyboardProps) => {
-  const { children, isOpen, items, onOpen } = props
+  const { isOpen, items, onOpen } = props
   const [activeIndex, setActiveIndex] = useState<number>()
 
-  const trigger =
-    isValidElement<ComponentProps<'button'>>(children) &&
-    children.type === 'button'
-      ? cloneElement(children, { tabIndex: -1 })
-      : children
   const enabledIndexes = items.flatMap((item, index) =>
     item.isDisabled === true ? [] : [index],
   )
@@ -80,7 +75,6 @@ const useMenuKeyboard = (props: IUseMenuKeyboardProps) => {
     handleTriggerKeyDown,
     resetItemFocus,
     tabIndexItem,
-    trigger,
   }
 }
 

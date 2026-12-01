@@ -1,5 +1,3 @@
-'use client'
-
 import { PUBLIC_IMAGES } from '@entities/shared/static/PUBLIC_IMAGES'
 import { AuthorBadge } from '@entities/user/ui/AuthorBadge'
 import { cn } from '@shared/functions/utility/cn'

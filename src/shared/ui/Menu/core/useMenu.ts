@@ -30,7 +30,6 @@ const useMenu = (props: IMenuProps) => {
   }
 
   const { resetItemFocus, ...keyboard } = useMenuKeyboard({
-    children,
     isOpen,
     items,
     onOpen: () => handleOpenChange(true),
@@ -56,6 +55,7 @@ const useMenu = (props: IMenuProps) => {
 
   return {
     align,
+    children,
     className,
     handleDropdownOpenChange,
     handleItemSelect,

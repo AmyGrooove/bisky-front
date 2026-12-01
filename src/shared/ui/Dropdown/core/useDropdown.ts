@@ -12,6 +12,8 @@ const useDropdown = (props: IDropdownProps) => {
     side = 'bottom',
   } = props
 
+  const isButtonTrigger = children.type === 'button'
+
   const handleOpenChange = (isNextOpen: boolean) => {
     onOpenChange?.(isNextOpen)
   }
@@ -22,6 +24,7 @@ const useDropdown = (props: IDropdownProps) => {
     className,
     content,
     handleOpenChange,
+    isButtonTrigger,
     isDisabled,
     isOpen,
     side,

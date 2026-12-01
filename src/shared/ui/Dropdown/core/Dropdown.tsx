@@ -11,6 +11,7 @@ const Dropdown = (props: IDropdownProps) => {
     className,
     content,
     handleOpenChange,
+    isButtonTrigger,
     isDisabled,
     isOpen,
     side,
@@ -20,8 +21,8 @@ const Dropdown = (props: IDropdownProps) => {
     <PopoverPrimitive.Root onOpenChange={handleOpenChange} open={isOpen}>
       <PopoverPrimitive.Trigger
         disabled={isDisabled}
-        nativeButton={false}
-        render={<span className={st.trigger}>{children}</span>}
+        nativeButton={isButtonTrigger}
+        render={children}
       />
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Positioner

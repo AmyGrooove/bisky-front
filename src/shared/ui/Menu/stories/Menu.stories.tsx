@@ -1,4 +1,3 @@
-import { Button } from '@shared/ui/Button'
 import { useState } from 'react'
 import { fn } from 'storybook/test'
 import { Menu } from '../core/Menu'
@@ -17,7 +16,7 @@ const meta = {
   parameters: { layout: 'centered' },
   args: {
     align: 'start',
-    children: <Button>Открыть меню</Button>,
+    children: <button type="button">Открыть меню</button>,
     iconPosition: 'start',
     items: MENU_ITEMS,
     onOpenChange: fn(),
@@ -64,10 +63,6 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-}
-
-const Default: TStory = {
-  name: 'По умолчанию',
 }
 
 const ActiveItem: TStory = {
@@ -117,7 +112,6 @@ const InitiallyOpen: TStory = {
 
 export {
   ActiveItem,
-  Default,
   DisabledItem,
   DocsPreview,
   InitiallyOpen,

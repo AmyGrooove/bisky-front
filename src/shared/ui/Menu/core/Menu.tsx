@@ -1,5 +1,3 @@
-'use client'
-
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Dropdown } from '@shared/ui/Dropdown'
@@ -12,6 +10,7 @@ import type { IMenuProps } from '../types/IMenuProps'
 const Menu = (props: IMenuProps) => {
   const {
     align,
+    children,
     className,
     handleDropdownOpenChange,
     handleItemSelect,
@@ -65,7 +64,7 @@ const Menu = (props: IMenuProps) => {
         onOpenChange={handleDropdownOpenChange}
         side={side}
       >
-        {keyboard.trigger}
+        {children}
       </Dropdown>
     </span>
   )

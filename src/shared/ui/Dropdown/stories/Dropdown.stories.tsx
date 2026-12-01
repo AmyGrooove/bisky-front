@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
-import { Icon } from '@shared/ui/Icon'
 import { Dropdown } from '../core/Dropdown'
 
 const meta = {
@@ -11,11 +10,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     align: 'center',
-    children: (
-      <Button>
-        <Icon name="plus" />
-      </Button>
-    ),
+    children: <button type="button">Открыть список</button>,
     content: 'Содержимое выпадающего списка',
     isDisabled: false,
     isOpen: undefined,

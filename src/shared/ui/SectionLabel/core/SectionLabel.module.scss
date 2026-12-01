@@ -1,0 +1,48 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 4px;
+}
+
+button.back {
+  padding-inline: 0;
+}
+
+.control {
+  position: relative;
+  display: grid;
+  inline-size: 32px;
+  block-size: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-12);
+  background-color: transparent;
+  color: var(--color-light-lightest);
+  @include interactive;
+}
+
+.labelHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
