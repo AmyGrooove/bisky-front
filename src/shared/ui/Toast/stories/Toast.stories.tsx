@@ -42,7 +42,6 @@ const Types: TStory = {
   render: () => {
     const handleShowSuccessToast = () => {
       showToast({
-        description: 'Операция завершена',
         title: 'Успешно',
         type: 'success',
       })

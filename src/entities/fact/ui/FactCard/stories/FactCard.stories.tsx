@@ -21,7 +21,6 @@ const meta = {
   },
   argTypes: {
     data: {
-      description: 'Текст факта и данные автора. При null карточка скрыта.',
       control: { type: 'object' },
       table: {
         type: { summary: 'IFactCardProps["data"]' },
@@ -34,7 +33,6 @@ const meta = {
       },
     },
     variant: {
-      description: 'Большая карточка показывает иллюстрацию факта.',
       control: { type: 'radio' },
       options: ['small', 'big'],
       table: {

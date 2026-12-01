@@ -23,7 +23,6 @@ const meta = {
       },
     },
     fallbackIcon: {
-      description: 'Иконка при ошибке загрузки изображения.',
       control: { type: 'select' },
       options: ['imageOff', 'image', 'alertCircle'],
       table: {

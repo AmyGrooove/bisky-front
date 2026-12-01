@@ -56,5 +56,10 @@ const Disabled: TStory = {
   args: { isDisabled: true },
 }
 
-export { DocsPreview, Header, Footer, Disabled }
+const OnlyIcon: TStory = {
+  name: 'С флагом isOnlyIcon',
+  args: { isOnlyIcon: true },
+}
+
+export { DocsPreview, Header, Footer, Disabled, OnlyIcon }
 export default meta

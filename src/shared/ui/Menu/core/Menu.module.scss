@@ -1,0 +1,67 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: contents;
+}
+
+.popup {
+  max-block-size: min(320px, var(--available-height));
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+
+  &_iconEnd {
+    .icon {
+      order: 1;
+      margin-inline-start: auto;
+    }
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 36px;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--border-radius-8);
+  background-color: transparent;
+  color: var(--color-light-lightest);
+  text-align: start;
+  text-decoration: none;
+  @include interactive((background-color, color));
+  outline-offset: -2px;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+
+  &[data-active] {
+    color: var(--color-accent-lightest);
+  }
+
+  &:not(:disabled):hover,
+  &:focus-visible {
+    background-color: var(--color-dark-lightest);
+  }
+
+  &:disabled {
+    color: var(--color-system-disabled);
+    cursor: default;
+    filter: none;
+    transform: none;
+  }
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
