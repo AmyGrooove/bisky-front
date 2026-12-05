@@ -33,11 +33,7 @@ const Forbidden = () => {
             403
           </Text>
         </Box>
-        <Button
-          className={st.button}
-          onClick={handleGoToMainClick}
-          size="large"
-        >
+        <Button className={st.button} onClick={handleGoToMainClick} size="big">
           {text.pages.forbidden.goToMain}
         </Button>
       </Box>

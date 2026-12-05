@@ -12,7 +12,7 @@ const DialogDesktop = (props: IDialogViewProps) => {
     content,
     isOpen,
     isTitleHidden,
-    size,
+    variant,
     title,
     onOpenChange,
     onOpenChangeComplete,
@@ -29,7 +29,9 @@ const DialogDesktop = (props: IDialogViewProps) => {
         <DialogPrimitive.Backdrop className={st.backdrop} />
         <DialogPrimitive.Viewport className={st.viewport}>
           <DialogPrimitive.Popup
-            className={cn(st.root, { [st.root_compact]: size === 'compact' })}
+            className={cn(st.root, {
+              [st.root_compact]: variant === 'compact',
+            })}
           >
             <header
               className={cn(st.header, {

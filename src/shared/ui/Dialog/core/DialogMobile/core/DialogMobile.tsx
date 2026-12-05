@@ -11,7 +11,7 @@ const DialogMobile = (props: IDialogViewProps) => {
     content,
     isOpen,
     isTitleHidden,
-    size,
+    variant,
     title,
     onOpenChange,
     onOpenChangeComplete,
@@ -28,7 +28,9 @@ const DialogMobile = (props: IDialogViewProps) => {
         <DrawerPrimitive.Backdrop className={st.backdrop} />
         <DrawerPrimitive.Viewport className={st.viewport}>
           <DrawerPrimitive.Popup
-            className={cn(st.root, { [st.root_compact]: size === 'compact' })}
+            className={cn(st.root, {
+              [st.root_compact]: variant === 'compact',
+            })}
           >
             <span className={st.dragHandle} />
             {!isNil(title) && (

@@ -6,7 +6,7 @@ import type { TViewportType } from '@shared/hooks/useViewportType'
 import { clearDialog, closeDialog, $dialog } from '../stores/dialogStore'
 
 const useDialog = () => {
-  const { content, isOpen, isTitleHidden, size, title } = useUnit($dialog)
+  const { content, isOpen, isTitleHidden, title, variant } = useUnit($dialog)
 
   const viewportType = useViewportType()
   const [dialogViewportType, setDialogViewportType] = useState<TViewportType>()
@@ -38,7 +38,7 @@ const useDialog = () => {
     isMobile,
     isOpen,
     isTitleHidden,
-    size,
+    variant,
     title,
     handleOpenChange,
     handleOpenChangeComplete,

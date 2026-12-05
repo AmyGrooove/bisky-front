@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { TDialogVariant } from './TDialogVariant'
 
 interface IDialogViewProps {
   content: ReactNode
@@ -8,7 +9,7 @@ interface IDialogViewProps {
   onOpenChangeComplete: (isOpen: boolean) => void
 
   isTitleHidden?: boolean
-  size?: 'compact' | 'default'
+  variant?: TDialogVariant
 }
 
 export type { IDialogViewProps }

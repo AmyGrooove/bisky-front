@@ -1,3 +1,3 @@
-type TBadgeSize = 'small' | 'medium' | 'large'
+type TBadgeSize = 'small' | 'medium' | 'big'
 
 export type { TBadgeSize }

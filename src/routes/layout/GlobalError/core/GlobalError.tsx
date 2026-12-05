@@ -41,14 +41,14 @@ const GlobalError = (props: IGlobalErrorProps) => {
             <Button
               className={st.button}
               onClick={handleReloadPageClick}
-              size="large"
+              size="big"
             >
               {text.pages.serverError.reload}
             </Button>
             <Button
               className={st.button}
               onClick={handleGoToMainClick}
-              size="large"
+              size="big"
             >
               {text.pages.serverError.goToMain}
             </Button>

@@ -41,7 +41,7 @@ const NotFound = () => {
         <Button
           className={st.button}
           onClick={handleGoToDefaultClick}
-          size="large"
+          size="big"
         >
           {text.pages.notFound.goToMain}
         </Button>

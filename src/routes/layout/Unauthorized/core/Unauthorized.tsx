@@ -33,18 +33,10 @@ const Unauthorized = () => {
             401
           </Text>
         </Box>
-        <Button
-          className={st.button}
-          onClick={handleAuthorizeClick}
-          size="large"
-        >
+        <Button className={st.button} onClick={handleAuthorizeClick} size="big">
           {text.pages.unauthorized.authorize}
         </Button>
-        <Button
-          className={st.button}
-          onClick={handleGoToMainClick}
-          size="large"
-        >
+        <Button className={st.button} onClick={handleGoToMainClick} size="big">
           {text.pages.unauthorized.goToMain}
         </Button>
       </Box>

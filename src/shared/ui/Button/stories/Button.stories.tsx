@@ -37,7 +37,7 @@ const meta = {
     },
     size: {
       control: { type: 'radio' },
-      options: ['small', 'medium', 'large'],
+      options: ['small', 'medium', 'big'],
       table: {
         type: { summary: 'TButtonSize' },
         defaultValue: { summary: 'medium' },
@@ -77,7 +77,7 @@ const Sizes: TStory = {
         <Button {...args} size="medium">
           {args.children}
         </Button>
-        <Button {...args} size="large">
+        <Button {...args} size="big">
           {args.children}
         </Button>
       </Box>

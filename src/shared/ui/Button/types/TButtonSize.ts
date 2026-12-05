@@ -1,3 +1,3 @@
-type TButtonSize = 'small' | 'medium' | 'large'
+type TButtonSize = 'small' | 'medium' | 'big'
 
 export type { TButtonSize }

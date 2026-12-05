@@ -37,7 +37,7 @@ const meta = {
     },
     size: {
       control: { type: 'radio' },
-      options: ['small', 'medium', 'large'],
+      options: ['small', 'medium', 'big'],
       table: {
         type: { summary: 'TBadgeSize' },
         defaultValue: { summary: 'medium' },
@@ -63,7 +63,7 @@ const Sizes: TStory = {
         <Badge {...args} size="medium">
           {args.children}
         </Badge>
-        <Badge {...args} size="large">
+        <Badge {...args} size="big">
           {args.children}
         </Badge>
       </Box>

@@ -30,7 +30,7 @@ const Pagination = (props: IPaginationProps) => {
           <Button
             isDisabled={isPreviousButtonDisabled}
             onClick={handlePreviousPageClick}
-            size="large"
+            size="big"
             variant="secondary"
           >
             <Icon name="chevronLeft" />
@@ -54,7 +54,7 @@ const Pagination = (props: IPaginationProps) => {
                 onClick={() => {
                   handlePageChange(paginationItem)
                 }}
-                size="large"
+                size="big"
                 variant={isCurrentPage ? 'primary' : 'ghost'}
               >
                 {paginationItem}
@@ -66,7 +66,7 @@ const Pagination = (props: IPaginationProps) => {
           <Button
             isDisabled={isNextButtonDisabled}
             onClick={handleNextPageClick}
-            size="large"
+            size="big"
             variant="secondary"
           >
             <Icon name="chevronRight" />

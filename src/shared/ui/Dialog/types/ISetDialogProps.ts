@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
+import type { TDialogVariant } from './TDialogVariant'
 
 interface ISetDialogProps {
   content: ReactNode
 
   isTitleHidden?: boolean
-  size?: 'compact' | 'default'
+  variant?: TDialogVariant
   title?: ReactNode
 }
 
