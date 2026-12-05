@@ -21,18 +21,22 @@ const CircleViews = (props: ICircleViewsProps) => {
     total,
   } = useCircleViews(props)
 
+  const caption = isLoading
+    ? text.item.circleViews.loading
+    : text.item.circleViews.total({ count: total })
+
   return (
     <figure className={cn(st.root, st[`root_${variant}`], className)}>
-      <Text className={st.caption} render={<figcaption />} weight={700}>
-        {isLoading ? (
-          <Text className={st.visuallyHidden} render={<span />}>
-            {text.item.circleViews.loading}
-          </Text>
-        ) : (
-          <span title={text.item.circleViews.total({ count: total })}>
-            {total}
-          </span>
-        )}
+      <Text
+        className={st.caption}
+        fontSize={variant === 'small' ? 24 : 40}
+        render={<figcaption />}
+        weight={700}
+      >
+        <Text className={st.visuallyHidden} render={<span />}>
+          {caption}
+        </Text>
+        {!isLoading && <span title={caption}>{total}</span>}
       </Text>
       {isLoading ? (
         <Skeleton className={st.circle} />
@@ -44,12 +48,16 @@ const CircleViews = (props: ICircleViewsProps) => {
       )}
       {isDistributionVisible && (
         <dl className={st.visuallyHidden}>
-          {segments.map(({ status, count }) => (
-            <Fragment key={status}>
-              <Text render={<dt />}>{text.userItem.status[status]}</Text>
-              <Text render={<dd />}>{count}</Text>
-            </Fragment>
-          ))}
+          {segments.map((segment) => {
+            const { status, count } = segment
+
+            return (
+              <Fragment key={status}>
+                <Text render={<dt />}>{text.userItem.status[status]}</Text>
+                <Text render={<dd />}>{count}</Text>
+              </Fragment>
+            )
+          })}
         </dl>
       )}
     </figure>

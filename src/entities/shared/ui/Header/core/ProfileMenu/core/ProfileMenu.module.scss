@@ -8,10 +8,6 @@
   border-radius: var(--border-radius-16);
   background-color: var(--color-dark-lightest);
   @include interactive;
-
-  :focus-visible > & {
-    outline-color: var(--color-accent-lightest);
-  }
 }
 
 .avatar {

@@ -4,9 +4,15 @@
   display: flex;
   align-items: center;
   padding: 8px 16px;
+}
 
-  @media (width >= 768px) {
+@media (width >= 768px) {
+  .root {
     display: none;
+  }
+
+  .menu {
+    visibility: hidden;
   }
 }
 
@@ -20,7 +26,7 @@
   background-color: var(--color-dark-light);
   cursor: pointer;
 
-  :focus-visible > & {
+  &:focus-visible {
     outline: 2px solid var(--color-accent-lightest);
     outline-offset: 2px;
   }

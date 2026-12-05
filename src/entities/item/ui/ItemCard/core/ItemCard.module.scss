@@ -156,3 +156,12 @@
 .root_big .edit {
   @include transition(opacity);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .root_big .frame::after,
+  .root_big .title,
+  .root_big .edit {
+    transition: none;
+  }
+}

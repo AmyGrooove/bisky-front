@@ -24,4 +24,8 @@
 
 .error {
   color: var(--color-system-error);
+
+  &:empty {
+    position: absolute;
+  }
 }

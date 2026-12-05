@@ -41,7 +41,7 @@ const CollectionCard = (props: ICollectionCardProps) => {
               <Icon name="star" size={12} />
               <Text fontSize={12} render={<span />}>
                 <Text className={st.accessibleLabel} render={<span />}>
-                  {text.collection.card.averageRating}{' '}
+                  {text.collection.card.averageRating}
                 </Text>
                 {averageRating}
               </Text>

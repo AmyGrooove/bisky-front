@@ -40,11 +40,9 @@ const NoAuthorizeModal = (props: TNoAuthorizeModalProps) => {
               {text.noAuthorizeModal.actions.register}
             </Text>
           </Button>
-          {!isNil(errorMessage) && (
-            <Text className={st.error} render={<p role="alert" />}>
-              {errorMessage}
-            </Text>
-          )}
+          <Text className={st.error} render={<p role="alert" />}>
+            {errorMessage}
+          </Text>
         </>
       ) : (
         <>

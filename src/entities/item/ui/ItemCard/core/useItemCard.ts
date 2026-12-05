@@ -1,9 +1,10 @@
 import { openAddInListModal } from '@entities/item/ui/AddInListModal'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
+import { TEXT_LOCALE_CONTEXT } from '@shared/hooks/useText'
 import type { TBadgeSize } from '@shared/ui/Badge'
 import type { TIconName } from '@shared/ui/Icon'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import type { IItemCardProps } from '../types/IItemCardProps'
 
 const useItemCard = (props: IItemCardProps) => {
@@ -21,6 +22,7 @@ const useItemCard = (props: IItemCardProps) => {
 
   const viewerStatus = viewer?.status
 
+  const locale = useContext(TEXT_LOCALE_CONTEXT)
   const [statusUpdate, setStatusUpdate] = useState<{
     itemId: typeof itemId
     previousStatus: typeof viewerStatus
@@ -53,7 +55,7 @@ const useItemCard = (props: IItemCardProps) => {
 
   const badges = {
     size: badgeSize,
-    rating: ratingAverage?.toLocaleString('ru-RU', {
+    rating: ratingAverage?.toLocaleString(locale, {
       maximumFractionDigits: 1,
     }),
     status,

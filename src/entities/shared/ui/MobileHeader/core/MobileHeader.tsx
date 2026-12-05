@@ -17,6 +17,7 @@ const MobileHeader = () => {
     <header className={st.root}>
       <Dropdown
         align="start"
+        className={st.menu}
         content={
           <nav>
             <Text
@@ -30,15 +31,12 @@ const MobileHeader = () => {
         isOpen={isMenuOpen}
         onOpenChange={handleMenuOpenChange}
       >
-        <Text
-          className={st.trigger}
-          fontSize={20}
-          render={<span />}
-          weight={700}
-        >
-          {text.mobileHeader.home}
+        <span className={st.trigger}>
+          <Text fontSize={20} render={<span />} weight={700}>
+            {text.mobileHeader.home}
+          </Text>
           <Icon name={chevron} size={20} />
-        </Text>
+        </span>
       </Dropdown>
     </header>
   )

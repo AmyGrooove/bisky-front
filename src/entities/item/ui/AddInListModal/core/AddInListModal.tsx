@@ -1,5 +1,3 @@
-'use client'
-
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isEmptyArray } from '@shared/functions/checks/isEmptyArray'
 import { isNil } from '@shared/functions/checks/isNil'
@@ -17,6 +15,7 @@ const AddInListModal = (props: IAddInListModalProps) => {
     isAuthRequired,
     isLoadError,
     isRetrying,
+    retryFocusRef,
     currentStatusLabel,
     statusOptions,
     handleAuthorize,
@@ -34,7 +33,11 @@ const AddInListModal = (props: IAddInListModalProps) => {
         <Text render={<p role="alert" />}>
           {text.item.addInListModal.loadError}
         </Text>
-        <Button isLoading={isRetrying} onClick={handleRetry}>
+        <Button
+          isLoading={isRetrying}
+          onClick={handleRetry}
+          ref={retryFocusRef}
+        >
           <Text render={<span />}>{text.item.addInListModal.retry}</Text>
         </Button>
       </Box>
@@ -45,7 +48,7 @@ const AddInListModal = (props: IAddInListModalProps) => {
     return (
       <Box alignItems="start" flexDirection="column" gap={12}>
         <Text>{text.item.addInListModal.authorizationRequired}</Text>
-        <Button onClick={handleAuthorize}>
+        <Button onClick={handleAuthorize} ref={retryFocusRef}>
           <Text render={<span />}>{text.item.addInListModal.authorize}</Text>
         </Button>
       </Box>
@@ -53,7 +56,13 @@ const AddInListModal = (props: IAddInListModalProps) => {
   }
 
   return (
-    <Box alignItems="start" flexDirection="column" gap={16}>
+    <Box
+      alignItems="start"
+      flexDirection="column"
+      gap={16}
+      ref={retryFocusRef}
+      render={<div tabIndex={-1} />}
+    >
       {!isNil(currentStatusLabel) && (
         <Box alignItems="baseline" flexWrap="wrap" gap={8}>
           <Text>{text.item.addInListModal.currentStatus}</Text>

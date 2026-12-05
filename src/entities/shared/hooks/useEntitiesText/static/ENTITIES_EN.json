@@ -3,19 +3,23 @@
     "name": "Bisky"
   },
   "authModal": {
-    "title": "Sign in to your account",
+    "title": "Sign in",
+    "resetTitle": "Reset password",
     "fields": {
       "username": "Username",
       "password": "Password",
       "accessCode": "Secret code",
       "email": "Email address",
       "code": "Code from email",
-      "newPassword": "New password"
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password"
     },
     "actions": {
       "signIn": "Sign in",
       "signInWithCode": "Sign in with a secret code",
       "signInWithPassword": "Sign in with a password",
+      "back": "Back",
+      "continue": "Continue",
       "forgotPassword": "Forgot your password?",
       "sendCode": "Send code",
       "resendCode": "Send code again",
@@ -30,6 +34,7 @@
       "passwordReset": "Your password has changed. Sign in with your new password."
     },
     "errors": {
+      "passwordMismatch": "Passwords do not match.",
       "username": "Enter a username using Latin letters, numbers, or underscores.",
       "password": "Enter a password with at least 8 characters and no more than 72 bytes.",
       "accessCode": "Enter your 32-character secret code.",

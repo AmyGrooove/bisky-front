@@ -46,7 +46,10 @@ const useCircleViews = (props: ICircleViewsProps) => {
   if (isDistributionVisible) {
     let countBefore = 0
     const stops = segments
-      .filter(({ count }) => count > 0)
+      .filter((segment) => {
+        const { count } = segment
+        return count > 0
+      })
       .map((segment) => {
         const { color, count } = segment
         const start = (countBefore / total) * 100

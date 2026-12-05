@@ -1,3 +1,4 @@
+import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { Attachment } from '@shared/ui/Attachment'
 import { Button } from '@shared/ui/Button'
@@ -25,7 +26,11 @@ const ProfileMenu = (props: IProfileMenuProps) => {
       align="end"
       content={
         <div className={st.panel}>
-          <Text className={st.username} render={<span />} weight={700}>
+          <Text
+            className={st.username}
+            render={<PopoverPrimitive.Title />}
+            weight={700}
+          >
             {username}
           </Text>
           <Button onClick={() => void handleCopyUsername()} variant="ghost">

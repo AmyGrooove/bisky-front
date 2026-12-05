@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+
 import { useGetItem } from '@entities/item/api/useGetItem'
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { useDeleteUserItem } from '@entities/userItem/api/useDeleteUserItem'
@@ -15,23 +17,21 @@ const useAddInListModal = (props: IAddInListModalProps) => {
   const { data, excludedStatuses, onAuthorize, onStatusChange } = props
   const { itemId } = data
 
-  const {
-    data: item,
-    error,
-    isFetching,
-    isPending,
-    refetch,
-  } = useGetItem(itemId)
+  const { data: item, error, isPending, refetch } = useGetItem(itemId)
   const patchEntry = usePatchUserItem()
   const removeEntry = useDeleteUserItem()
+  const [isRetrying, setIsRetrying] = useState(false)
+  const retryFocusRef = useRef<HTMLElement>(null)
+  const shouldRestoreRetryFocusRef = useRef(false)
 
   const text = useEntitiesText()
 
   const isUnauthorized = error instanceof ApiError && error.status === 401
   const isAuthRequired =
     isUnauthorized || (!isNil(item) && item.viewer === undefined)
-  const isLoadError = !isNil(error) && !isUnauthorized && isNil(item)
-  const isRetrying = isLoadError && isFetching
+  const isLoading = isPending && !isRetrying
+  const isLoadError =
+    isRetrying || (!isNil(error) && !isUnauthorized && isNil(item))
 
   const isSaving = patchEntry.isPending || removeEntry.isPending
 
@@ -45,7 +45,13 @@ const useAddInListModal = (props: IAddInListModalProps) => {
   ).map((status) => ({ status, label: text.userItem.status[status] }))
 
   const handleRetry = () => {
-    void refetch()
+    shouldRestoreRetryFocusRef.current =
+      document.activeElement === retryFocusRef.current
+    setIsRetrying(true)
+
+    void refetch().finally(() => {
+      setIsRetrying(false)
+    })
   }
 
   const saveStatus = async (status: TLibraryStatus | null) => {
@@ -98,11 +104,24 @@ const useAddInListModal = (props: IAddInListModalProps) => {
     void saveStatus(status)
   }
 
+  useEffect(() => {
+    if (isRetrying || isLoading || !shouldRestoreRetryFocusRef.current) {
+      return
+    }
+
+    shouldRestoreRetryFocusRef.current = false
+
+    if (document.activeElement === document.body) {
+      retryFocusRef.current?.focus()
+    }
+  }, [isLoading, isRetrying])
+
   return {
-    isLoading: isPending,
+    isLoading,
     isAuthRequired,
     isLoadError,
     isRetrying,
+    retryFocusRef,
     currentStatusLabel,
     statusOptions,
     handleAuthorize: onAuthorize,

@@ -69,15 +69,14 @@ const DocsPreview: TStory = {
 
 const ClampedContent: TStory = {
   args: {
+    children:
+      'The quick brown fox jumps over the lazy dog. The dog lifts its head and watches the fox disappear into the trees. A moment later, the garden is quiet again.',
     maxLines: 2,
   },
   render: (args) => {
     return (
       <Box style={{ maxWidth: 320 }}>
-        <Text {...args} render={<p />}>
-          {args.children} {args.children} {args.children} {args.children}{' '}
-          {args.children}
-        </Text>
+        <Text {...args} render={<p />} />
       </Box>
     )
   },

@@ -3,24 +3,28 @@
     "name": "Bisky"
   },
   "authModal": {
-    "title": "Вход в аккаунт",
+    "title": "Авторизация",
+    "resetTitle": "Сброс пароля",
     "fields": {
       "username": "Имя аккаунта",
       "password": "Пароль",
       "accessCode": "Секретный код",
-      "email": "Электронная почта",
+      "email": "Почта",
       "code": "Код из письма",
-      "newPassword": "Новый пароль"
+      "newPassword": "Новый пароль",
+      "confirmPassword": "Подтвердите новый пароль"
     },
     "actions": {
       "signIn": "Войти",
       "signInWithCode": "Войти по секретному коду",
-      "signInWithPassword": "Войти по паролю",
+      "signInWithPassword": "Войти через пароль",
+      "back": "Назад",
+      "continue": "Далее",
       "forgotPassword": "Забыли пароль?",
       "sendCode": "Отправить код",
       "resendCode": "Отправить код ещё раз",
       "changeEmail": "Изменить почту",
-      "resetPassword": "Сохранить новый пароль"
+      "resetPassword": "Поменять пароль"
     },
     "messages": {
       "accessCode": "Введите секретный код, который вы получили при регистрации.",
@@ -30,6 +34,7 @@
       "passwordReset": "Пароль изменён. Войдите с новым паролем."
     },
     "errors": {
+      "passwordMismatch": "Пароли не совпадают.",
       "username": "Введите имя аккаунта. Допустимы латинские буквы, цифры и «_».",
       "password": "Введите пароль длиной от 8 символов и не более 72 байт.",
       "accessCode": "Введите 32 символа секретного кода.",
