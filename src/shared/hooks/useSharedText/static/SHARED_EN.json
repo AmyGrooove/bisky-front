@@ -3,6 +3,11 @@
     "close": "Close",
     "dateNotSpecified": "Not specified"
   },
+  "uploadField": {
+    "choose": "Choose",
+    "dropHere": "or drag a file here",
+    "file": "a file"
+  },
   "apiErrors": {
     "urlNotConfigured": "{key} is not configured",
     "networkError": "Network error: {status}"

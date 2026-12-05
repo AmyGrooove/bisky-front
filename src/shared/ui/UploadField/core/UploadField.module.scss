@@ -1,0 +1,110 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  position: relative;
+
+  &_big {
+    .control {
+      padding: 20px 12px;
+    }
+
+    .file {
+      display: none;
+    }
+
+    .hint {
+      display: inline;
+    }
+  }
+
+  &_small {
+    .control {
+      padding: 12px;
+    }
+
+    .label {
+      @include text-style(12, $weight: null);
+    }
+  }
+
+  &_mini {
+    inline-size: fit-content;
+
+    .control {
+      inline-size: 32px;
+      block-size: 32px;
+      padding: 0;
+    }
+
+    .icon {
+      font-size: 16px;
+    }
+
+    .label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  &_dragging {
+    .control {
+      background-color: var(--color-accent-deepest);
+    }
+  }
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  gap: 4px;
+  border: 1px dashed var(--color-accent-lightest);
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-dark-light);
+  color: var(--color-light-lightest);
+  @include interactive((background-color));
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.icon,
+.label {
+  pointer-events: none;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 4px;
+}
+
+.icon,
+.action {
+  color: var(--color-accent-lightest);
+}
+
+.icon {
+  font-size: 24px;
+}
+
+.action {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hint {
+  display: none;
+}

@@ -3,6 +3,11 @@
     "close": "Закрыть",
     "dateNotSpecified": "Не указана"
   },
+  "uploadField": {
+    "choose": "Выберите",
+    "dropHere": "или перетащите файл сюда",
+    "file": "файл"
+  },
   "apiErrors": {
     "urlNotConfigured": "Параметр {key} не настроен",
     "networkError": "Ошибка сети: {status}"
