@@ -58,7 +58,6 @@
   color: var(--color-light-lightest);
   border-radius: var(--border-radius-12);
 
-  @include text-style(16);
   @include transition((border-color, outline-color, background-color));
 
   &:focus-visible {
@@ -169,7 +168,6 @@
   border-radius: var(--border-radius-12);
   cursor: pointer;
 
-  @include text-style(16);
   @include transition((background-color, color));
 
   &[data-highlighted] {

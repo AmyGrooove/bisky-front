@@ -1,3 +1,4 @@
+import { Box } from '@shared/ui/Box'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { MiniLogo } from '../core/MiniLogo'
 
@@ -5,10 +6,10 @@ const meta = {
   title: 'Entities/Shared/MiniLogo',
   component: MiniLogo,
   tags: ['autodocs'],
-  parameters: { nextjs: { appDirectory: true } },
   args: {
-    variant: 'big',
+    size: 'medium',
     isDisabled: false,
+    isOnlyIcon: false,
   },
   argTypes: {
     className: {
@@ -17,15 +18,22 @@ const meta = {
         type: { summary: 'string' },
       },
     },
-    variant: {
+    size: {
       control: { type: 'radio' },
-      options: ['small', 'big'],
+      options: ['small', 'medium', 'big'],
       table: {
-        type: { summary: '"small" | "big"' },
-        defaultValue: { summary: 'big' },
+        type: { summary: '"small" | "medium" | "big"' },
+        defaultValue: { summary: 'medium' },
       },
     },
     isDisabled: {
+      control: { type: 'boolean' },
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    isOnlyIcon: {
       control: { type: 'boolean' },
       table: {
         type: { summary: 'boolean' },
@@ -41,25 +49,25 @@ const DocsPreview: TStory = {
   tags: ['!dev'],
 }
 
-const Header: TStory = {
-  name: 'Для шапки',
-  args: { variant: 'big' },
-}
-
-const Footer: TStory = {
-  name: 'Для подвала',
-  args: { variant: 'small' },
+const Sizes: TStory = {
+  render: (args) => {
+    return (
+      <Box alignItems="center" flexWrap="wrap" gap={12}>
+        <MiniLogo {...args} size="small" />
+        <MiniLogo {...args} size="medium" />
+        <MiniLogo {...args} size="big" />
+      </Box>
+    )
+  },
 }
 
 const Disabled: TStory = {
-  name: 'С флагом isDisabled',
   args: { isDisabled: true },
 }
 
 const OnlyIcon: TStory = {
-  name: 'С флагом isOnlyIcon',
   args: { isOnlyIcon: true },
 }
 
-export { DocsPreview, Header, Footer, Disabled, OnlyIcon }
+export { DocsPreview, Sizes, Disabled, OnlyIcon }
 export default meta

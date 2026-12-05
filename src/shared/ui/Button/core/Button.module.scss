@@ -29,7 +29,6 @@ $size-variants: (
   justify-content: center;
   min-width: max-content;
   border: 2px solid transparent;
-  font-weight: 600;
   outline: 2px solid transparent;
   outline-offset: 2px;
   color: var(--color-light-lightest);
@@ -42,7 +41,7 @@ $size-variants: (
         padding: map.get($variantValues, padding);
         border-radius: map.get($variantValues, borderRadius);
 
-        @include text-style(map.get($variantValues, textStyle), $weight: null);
+        @include text-style(map.get($variantValues, textStyle), 700);
 
         &.root_iconOnly {
           width: map.get($variantValues, height);

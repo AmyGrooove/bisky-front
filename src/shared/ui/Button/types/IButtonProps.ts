@@ -1,4 +1,4 @@
-import type { ComponentProps, MouseEventHandler, ReactNode, Ref } from 'react'
+import type { MouseEventHandler, ReactNode, Ref } from 'react'
 import type { TButtonSize } from './TButtonSize'
 import type { TButtonVariant } from './TButtonVariant'
 
@@ -11,7 +11,6 @@ interface IButtonProps {
   onClick?: MouseEventHandler<HTMLButtonElement>
   ref?: Ref<HTMLElement>
   size?: TButtonSize
-  type?: ComponentProps<'button'>['type']
   variant?: TButtonVariant
 }
 

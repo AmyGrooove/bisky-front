@@ -36,15 +36,14 @@ const UploadField = (props: IUploadFieldProps) => {
         className={cn(st.control, { [st.control_disabled]: isDisabled })}
         disabled={isDisabled}
         onClick={handleClick}
-        type="button"
       >
         <Icon className={st.icon} name="cloudUpload" />
-        <Text className={st.label} render={<span />}>
-          <strong className={st.action}>{text.uploadField.choose}</strong>
-          <span>
-            <span className={st.file}>{text.uploadField.file}</span>
-            <span className={st.hint}>{text.uploadField.dropHere}</span>
-          </span>
+        <Text className={st.label}>
+          <div className={st.action}>{text.uploadField.choose}</div>
+          <div>
+            <div className={st.file}>{text.uploadField.file}</div>
+            <div className={st.hint}>{text.uploadField.dropHere}</div>
+          </div>
         </Text>
       </ButtonPrimitive>
       <input

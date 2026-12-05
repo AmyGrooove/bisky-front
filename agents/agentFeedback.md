@@ -7,6 +7,7 @@
 - When a component hook returns a named group, keep the group intact at the call site and access its members through the group, for example `keyboard.handleTriggerKeyDown`.
 - Access entries in [PUBLIC_IMAGES](../src/entities/shared/static/PUBLIC_IMAGES.ts) through the full property path, such as `PUBLIC_IMAGES.images.openGraph`. Keep the registry groups on the imported object at the call site.
 - Render visible component text with [Text](../src/shared/ui/Text/index.ts).
+- Keep the base `16/400` style in `Text`. Omit redundant size `16` and weight `400` at call sites that use the defaults. In component SCSS, use `text-style` for typography overrides, with no weight argument for size-only styles and an explicit `null` size for weight-only styles.
 - Apply the variant class to the component root as in [AuthorBadge](../src/entities/user/ui/AuthorBadge/core/AuthorBadge.tsx). Use the root modifier in SCSS for variant-specific layout, icon sizes, and typography. Keep derived size values out of the component hook.
 - In Storybook, use each story to isolate a component state, prop, or interaction. Render the component on its own when it can demonstrate the state without surrounding UI.
 - Use localized strings in UI props when the endpoint resolves the locale through `Accept-Language`. Reserve `ILanguageText` for contracts that actually return both translations, such as [collection GET with `view=editor`](../src/entities/collection/api/useGetCollection/core/useGetCollection.ts).

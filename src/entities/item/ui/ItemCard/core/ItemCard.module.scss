@@ -23,7 +23,6 @@
 
     .title {
       padding: 8px;
-      @include text-style(16, $weight: null);
       border-radius: 0 0 var(--border-radius-20) var(--border-radius-20);
       background-color: color-mix(
         in srgb,
@@ -102,7 +101,7 @@
   flex: 1;
   min-inline-size: 0;
   overflow-wrap: anywhere;
-  @include text-style(12, $weight: null);
+  @include text-style(12);
 }
 
 .edit {

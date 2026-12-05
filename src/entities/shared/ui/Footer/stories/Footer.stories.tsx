@@ -32,12 +32,10 @@ const DocsPreview: TStory = {
 }
 
 const WithApiDocs: TStory = {
-  name: 'Со ссылкой на документацию API',
   beforeEach: () => mockApiUrl(LOCAL_API_URL),
 }
 
 const WithoutApiDocs: TStory = {
-  name: 'Без ссылки на документацию API',
   beforeEach: () => mockApiUrl(undefined),
 }
 

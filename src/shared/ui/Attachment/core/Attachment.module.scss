@@ -50,6 +50,6 @@
   top: 50%;
   left: 50%;
   color: var(--color-light-lightest);
-  font-size: 32px;
+  @include text-style(32);
   transform: translate(-50%, -50%);
 }

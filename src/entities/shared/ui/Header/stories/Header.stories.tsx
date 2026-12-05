@@ -27,7 +27,9 @@ const ACCOUNT = {
   },
 } satisfies IWhoamiResponse
 
-const withAccount = (account?: IWhoamiResponse): Decorator => {
+const withAccount = (
+  account?: IWhoamiResponse | Promise<IWhoamiResponse> | Error,
+): Decorator => {
   const AccountDecorator: Decorator = (Story) => {
     const [queryClient] = useState(
       () =>
@@ -43,6 +45,10 @@ const withAccount = (account?: IWhoamiResponse): Decorator => {
                     message: 'Вход не выполнен.',
                     status: 401,
                   })
+                }
+
+                if (account instanceof Error) {
+                  throw account
                 }
 
                 return account
@@ -86,14 +92,20 @@ const DocsPreview: TStory = {
 }
 
 const Guest: TStory = {
-  name: 'Гость',
   decorators: [withAccount()],
 }
 
 const SignedIn: TStory = {
-  name: 'Пользователь вошёл',
   decorators: [withAccount(ACCOUNT)],
 }
 
-export { DocsPreview, Guest, SignedIn }
+const Loading: TStory = {
+  decorators: [withAccount(new Promise<IWhoamiResponse>(() => {}))],
+}
+
+const AccountUnavailable: TStory = {
+  decorators: [withAccount(new Error('Не удалось загрузить аккаунт.'))],
+}
+
+export { DocsPreview, Guest, SignedIn, Loading, AccountUnavailable }
 export default meta

@@ -5,7 +5,7 @@ import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 const useMiniLogo = (props: IMiniLogoProps) => {
   const {
     className,
-    variant = 'big',
+    size = 'medium',
     isDisabled = false,
     isOnlyIcon = false,
   } = props
@@ -25,7 +25,7 @@ const useMiniLogo = (props: IMiniLogoProps) => {
   return {
     className,
     text,
-    variant,
+    size,
     href,
     isDisabled,
     isOnlyIcon,

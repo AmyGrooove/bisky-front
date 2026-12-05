@@ -16,10 +16,6 @@
       gap: 24px;
     }
 
-    .text {
-      @include text-style(16);
-    }
-
     .description {
       align-items: flex-end;
     }

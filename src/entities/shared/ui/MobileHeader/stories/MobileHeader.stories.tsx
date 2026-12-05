@@ -12,7 +12,6 @@ const meta = {
   },
   parameters: {
     layout: 'fullscreen',
-    nextjs: { appDirectory: true },
     docs: {
       story: { inline: false, iframeHeight: '160px' },
       page: () => (
@@ -34,7 +33,6 @@ const DocsPreview: TStory = {
 }
 
 const OpenMenu: TStory = {
-  name: 'Открытое меню',
   play: async (context) => {
     const { canvas, userEvent } = context
 

@@ -77,7 +77,6 @@
   background-color: transparent;
   color: var(--color-light-lightest);
   width: 100%;
-  @include text-style(16);
 
   &::placeholder {
     color: var(--color-light-deepest);

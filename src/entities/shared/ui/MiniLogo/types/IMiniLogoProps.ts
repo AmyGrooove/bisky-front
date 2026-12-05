@@ -1,6 +1,6 @@
 interface IMiniLogoProps {
   className?: string
-  variant?: 'small' | 'big'
+  size?: 'small' | 'medium' | 'big'
   isDisabled?: boolean
   isOnlyIcon?: boolean
 }

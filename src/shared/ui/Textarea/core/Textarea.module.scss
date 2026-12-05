@@ -60,7 +60,6 @@
   overflow-y: hidden;
   background-color: transparent;
   color: var(--color-light-lightest);
-  @include text-style(16);
   @include transition((height));
 
   &::placeholder {

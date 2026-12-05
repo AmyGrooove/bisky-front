@@ -8,7 +8,7 @@ import type { IMiniLogoProps } from '../types/IMiniLogoProps'
 const MiniLogo = (props: IMiniLogoProps) => {
   const {
     className,
-    variant,
+    size,
     text,
     href,
     isOnlyIcon,
@@ -20,7 +20,7 @@ const MiniLogo = (props: IMiniLogoProps) => {
     <Link
       href={href}
       onNavigate={handleNavigate}
-      className={cn(st.root, st[`root_${variant}`], className, {
+      className={cn(st.root, st[`root_${size}`], className, {
         [st.root_disabled]: isDisabled,
       })}
     >

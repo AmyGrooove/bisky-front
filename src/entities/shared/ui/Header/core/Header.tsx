@@ -23,7 +23,7 @@ const Header = () => {
 
   return (
     <header className={st.root}>
-      <MiniLogo variant="big" />
+      <MiniLogo size="medium" />
       {isPending ? (
         <Skeleton className={st.skeleton} />
       ) : !isNil(user) ? (

@@ -97,8 +97,7 @@ $type-colors: (
 }
 
 .title {
-  font-weight: 600;
-  @include text-style(16, $weight: null);
+  @include text-style(16, 700);
 }
 
 .description {

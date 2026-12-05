@@ -11,6 +11,17 @@
 
   &_big {
     .icon {
+      width: 64px;
+      height: 64px;
+    }
+
+    .name {
+      @include text-style(52, 700);
+    }
+  }
+
+  &_medium {
+    .icon {
       width: 48px;
       height: 48px;
     }

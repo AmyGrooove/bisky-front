@@ -11,7 +11,6 @@ const useButton = (props: IButtonProps) => {
     onClick,
     ref,
     size = 'medium',
-    type = 'button',
     variant = 'primary',
   } = props
 
@@ -26,7 +25,6 @@ const useButton = (props: IButtonProps) => {
     onClick,
     ref,
     size,
-    type,
     variant,
   }
 }

@@ -23,21 +23,45 @@ const preview: Preview = {
     colorTheme: 'default',
   },
   beforeAll: () => {
-    const channel = addons.getChannel()
-    const applyColorTheme = (event: { globals: { colorTheme?: unknown } }) => {
-      if (event.globals.colorTheme === 'bisky') {
+    const applyColorTheme = (colorTheme: unknown) => {
+      if (colorTheme === 'bisky') {
         document.body.dataset.colorTheme = 'bisky'
       } else {
         delete document.body.dataset.colorTheme
       }
     }
 
-    channel.on(SET_GLOBALS, applyColorTheme)
-    channel.on(GLOBALS_UPDATED, applyColorTheme)
+    const docsBody =
+      window.frameElement?.closest('[data-story-block]')?.ownerDocument.body
+
+    if (docsBody) {
+      const syncColorTheme = () => {
+        applyColorTheme(docsBody.dataset.colorTheme)
+      }
+      const observer = new MutationObserver(syncColorTheme)
+
+      syncColorTheme()
+      observer.observe(docsBody, { attributeFilter: ['data-color-theme'] })
+
+      return () => observer.disconnect()
+    }
+
+    const channel = addons.getChannel()
+    const handleLocalGlobals = function (
+      this: { source?: string },
+      event: { globals: { colorTheme?: unknown } },
+    ) {
+      if (this.source === undefined) {
+        applyColorTheme(event.globals.colorTheme)
+      }
+    }
+
+    channel.on(SET_GLOBALS, handleLocalGlobals)
+    channel.on(GLOBALS_UPDATED, handleLocalGlobals)
 
     return () => {
-      channel.off(SET_GLOBALS, applyColorTheme)
-      channel.off(GLOBALS_UPDATED, applyColorTheme)
+      channel.off(SET_GLOBALS, handleLocalGlobals)
+      channel.off(GLOBALS_UPDATED, handleLocalGlobals)
     }
   },
   decorators: [
@@ -109,6 +133,7 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    nextjs: { appDirectory: true },
     backgrounds: {
       default: 'dark',
       values: [

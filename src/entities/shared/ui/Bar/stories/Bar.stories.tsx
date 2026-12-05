@@ -12,7 +12,6 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
     nextjs: {
-      appDirectory: true,
       navigation: { pathname: '/' },
     },
     docs: {
@@ -37,20 +36,14 @@ const meta = {
 type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
-  name: 'Активная ссылка',
   tags: ['!dev'],
 }
 
-const OnHome: TStory = {
-  name: 'Активная ссылка',
-}
-
 const AwayFromHome: TStory = {
-  name: 'Неактивная ссылка',
   parameters: {
     nextjs: { navigation: { pathname: '/preview' } },
   },
 }
 
-export { DocsPreview, OnHome, AwayFromHome }
+export { DocsPreview, AwayFromHome }
 export default meta

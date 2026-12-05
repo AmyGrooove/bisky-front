@@ -8,14 +8,15 @@ $text-line-heights: (
   28: 36px,
   32: 40px,
   40: 48px,
+  52: 64px,
 );
 $text-font-weights: (
   400: 400,
   700: 700,
 );
 
-@mixin text-style($size, $weight: 400) {
-  @if not map.has-key($text-line-heights, $size) {
+@mixin text-style($size, $weight: null) {
+  @if $size != null and not map.has-key($text-line-heights, $size) {
     @error 'Unknown text style size: #{$size}. Expected one of #{map.keys($text-line-heights)}.';
   }
 
@@ -23,7 +24,10 @@ $text-font-weights: (
     @error 'Unknown text style weight: #{$weight}. Expected one of #{map.keys($text-font-weights)}.';
   }
 
-  font-size: #{$size}px;
-  line-height: map.get($text-line-heights, $size);
+  @if $size {
+    font-size: #{$size}px;
+    line-height: map.get($text-line-heights, $size);
+  }
+
   font-weight: map.get($text-font-weights, $weight);
 }
