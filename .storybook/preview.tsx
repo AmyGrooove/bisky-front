@@ -1,3 +1,11 @@
+import {
+  ArgTypes,
+  Description,
+  Primary,
+  Stories,
+  Subtitle,
+  Title,
+} from '@storybook/addon-docs/blocks'
 import type { Preview } from '@storybook/nextjs-vite'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { addons } from 'storybook/preview-api'
@@ -133,6 +141,18 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    docs: {
+      page: () => (
+        <>
+          <Title />
+          <Subtitle />
+          <Description of="meta" />
+          <Primary />
+          <ArgTypes />
+          <Stories includePrimary={false} />
+        </>
+      ),
+    },
     nextjs: { appDirectory: true },
     backgrounds: {
       default: 'dark',

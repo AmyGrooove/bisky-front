@@ -27,15 +27,13 @@ const DEMO_VIEWER = {
   attempts: [],
 } satisfies NonNullable<IItemResponse['viewer']>
 
-interface IStoryPreviewProps {
-  args: IAddInListModalProps
+interface IStoryPreviewProps extends IAddInListModalProps {
   viewer: IItemResponse['viewer']
 }
 
 const StoryPreview = (props: IStoryPreviewProps) => {
-  const { args, viewer } = props
-  const { data } = args
-  const { itemId } = data
+  const { viewer, ...modalProps } = props
+  const { itemId } = modalProps.data
 
   const client = useMemo(() => {
     const queryKey = QUERY_KEYS.item.detail(itemId)
@@ -70,17 +68,19 @@ const StoryPreview = (props: IStoryPreviewProps) => {
 
   return (
     <QueryClientProvider client={client}>
-      <AddInListModal {...args} />
+      <AddInListModal {...modalProps} />
     </QueryClientProvider>
   )
 }
+
+const DEMO_ITEM = { itemId: '000000000000000000000001' }
 
 const meta = {
   title: 'Entities/Item/AddInListModal',
   component: AddInListModal,
   tags: ['autodocs'],
   args: {
-    data: { itemId: '000000000000000000000001' },
+    data: DEMO_ITEM,
     excludedStatuses: [],
     onAuthorize: fn(),
     onStatusChange: fn(),
@@ -112,17 +112,18 @@ const meta = {
       },
     },
   },
-  render: (args) => <StoryPreview args={args} viewer={null} />,
 } satisfies Meta<typeof AddInListModal>
 
 type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <StoryPreview data={DEMO_ITEM} onAuthorize={() => {}} viewer={null} />
+  ),
 }
 
 const LibraryStates: TStory = {
-  name: 'Добавление и редактирование записи',
   render: (args) => (
     <Box alignItems="start" flexWrap="wrap" gap={24}>
       <Box
@@ -134,7 +135,7 @@ const LibraryStates: TStory = {
         <Text render={<h3 />} weight={700}>
           Нет записи
         </Text>
-        <StoryPreview args={args} viewer={null} />
+        <StoryPreview {...args} viewer={null} />
       </Box>
       <Box
         flexDirection="column"
@@ -145,15 +146,14 @@ const LibraryStates: TStory = {
         <Text render={<h3 />} weight={700}>
           Есть запись
         </Text>
-        <StoryPreview args={args} viewer={DEMO_VIEWER} />
+        <StoryPreview {...args} viewer={DEMO_VIEWER} />
       </Box>
     </Box>
   ),
 }
 
 const Guest: TStory = {
-  name: 'Без авторизации',
-  render: (args) => <StoryPreview args={args} viewer={undefined} />,
+  render: (args) => <StoryPreview {...args} viewer={undefined} />,
 }
 
 export { DocsPreview, LibraryStates, Guest }

@@ -47,6 +47,9 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Skeleton render={<div style={{ height: 24, width: 240 }} />} />
+  ),
 }
 
 const Layout: TStory = {
@@ -96,9 +99,8 @@ const FlexShrinkDisabled: TStory = {
 
 const FlexShrinkAllowed: TStory = {
   ...FlexShrinkDisabled,
-  name: 'Сжатие разрешено',
   args: { isFlexShrinkDisabled: false },
 }
 
-export { DocsPreview, FlexShrinkAllowed, FlexShrinkDisabled, Layout }
+export { DocsPreview, Layout, FlexShrinkDisabled, FlexShrinkAllowed }
 export default meta

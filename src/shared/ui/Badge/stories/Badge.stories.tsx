@@ -13,6 +13,14 @@ const meta = {
     variant: 'primary',
   },
   argTypes: {
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
+    render: {
+      control: false,
+      table: {
+        type: { summary: 'useRender.ComponentProps<"span">["render"]' },
+      },
+    },
     children: {
       control: { type: 'text' },
       table: {
@@ -42,6 +50,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Badge>Метка</Badge>,
 }
 
 const Sizes: TStory = {
@@ -107,5 +116,5 @@ const IconOnly: TStory = {
   },
 }
 
-export { DocsPreview, IconOnly, Sizes, Variants, WithIcons }
+export { DocsPreview, Sizes, Variants, WithIcons, IconOnly }
 export default meta

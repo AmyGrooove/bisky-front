@@ -2,6 +2,12 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Select } from '../core/Select'
 
+const DENSITY_OPTIONS = [
+  { value: 'default', label: 'Стандартная' },
+  { value: 'comfortable', label: 'Комфортная' },
+  { value: 'compact', label: 'Компактная' },
+]
+
 const meta = {
   title: 'Shared/Select',
   component: Select,
@@ -10,11 +16,7 @@ const meta = {
     isDisabled: false,
     onChange: () => {},
     value: null,
-    options: [
-      { value: 'default', label: 'Стандартная' },
-      { value: 'comfortable', label: 'Комфортная' },
-      { value: 'compact', label: 'Компактная' },
-    ],
+    options: DENSITY_OPTIONS,
   },
   argTypes: {
     className: { control: 'text' },
@@ -79,29 +81,41 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState<string | null>(null)
+
+    return (
+      <Select
+        value={value}
+        onChange={setValue}
+        label="Плотность"
+        options={DENSITY_OPTIONS}
+      />
+    )
+  },
 }
 
 const WithLabel: TStory = {
   args: {
-    label: 'Email',
+    label: 'Плотность',
   },
 }
 
 const WithHint: TStory = {
   args: {
-    hintText: 'Мы не отправляем спам.',
+    hintText: 'Настройка меняет расстояние между строками.',
   },
 }
 
 const WithPlaceholder: TStory = {
   args: {
-    placeholder: 'Найти аниме',
+    placeholder: 'Выберите плотность',
   },
 }
 
 const WithError: TStory = {
   args: {
-    errorText: 'Введите корректный email.',
+    errorText: 'Выберите один из вариантов.',
   },
 }
 
@@ -118,7 +132,6 @@ const Disabled: TStory = {
 }
 
 const DisabledWithValue: TStory = {
-  name: 'Отключённое поле с выбранным значением',
   args: {
     hintText: 'Выбор и очистка недоступны.',
     isDisabled: true,

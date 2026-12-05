@@ -80,6 +80,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Tooltip content="Добавить в библиотеку">
+      <Button>Добавить</Button>
+    </Tooltip>
+  ),
 }
 
 const Disabled: TStory = {

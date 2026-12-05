@@ -2,17 +2,19 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Box } from '@shared/ui/Box'
 import { AuthorBadge } from '../core/AuthorBadge'
 
+const DEMO_AUTHOR = {
+  userId: '507f1f77bcf86cd799439011',
+  displayName: 'lunar_fox',
+  avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
+}
+
 const meta = {
   title: 'Entities/User/AuthorBadge',
   component: AuthorBadge,
   tags: ['autodocs'],
   parameters: { nextjs: { appDirectory: true } },
   args: {
-    data: {
-      userId: '507f1f77bcf86cd799439011',
-      displayName: 'lunar_fox',
-      avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
-    },
+    data: DEMO_AUTHOR,
     isCurrentUser: false,
     variant: 'big',
   },
@@ -51,10 +53,10 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <AuthorBadge data={DEMO_AUTHOR} />,
 }
 
 const Sizes: TStory = {
-  name: 'Размеры',
   render: (args) => {
     return (
       <Box alignItems="center" gap={12}>
@@ -67,17 +69,15 @@ const Sizes: TStory = {
 }
 
 const WithoutAvatar: TStory = {
-  name: 'Без аватарки',
   args: {
     data: {
-      ...meta.args.data,
+      ...DEMO_AUTHOR,
       avatarUrl: null,
     },
   },
 }
 
 const CurrentUser: TStory = {
-  name: 'Текущий пользователь',
   args: { isCurrentUser: true, variant: 'medium' },
 }
 

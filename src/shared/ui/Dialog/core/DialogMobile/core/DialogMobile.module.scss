@@ -41,10 +41,6 @@
     opacity: 0;
     backdrop-filter: blur(0);
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 .viewport {
@@ -67,7 +63,7 @@
   background-color: var(--color-dark-light);
   box-shadow: 0 0 32px color-alpha(var(--color-dark-deepest), medium);
   transform: translateY(var(--drawer-swipe-movement-y, 0));
-  @include transition((transform), (320ms));
+  @include transition(transform, 320ms);
 
   &::after {
     content: '';
@@ -100,18 +96,12 @@
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    &[data-open]:not([data-starting-style]) {
-      animation: slideIn 200ms ease-in-out;
-    }
-
-    &[data-ending-style]:not([data-swipe-dismiss]) {
-      animation: slideOut 200ms ease-in-out;
-    }
+  &[data-open]:not([data-starting-style]) {
+    animation: slideIn 200ms ease-in-out;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+  &[data-ending-style]:not([data-swipe-dismiss]) {
+    animation: slideOut 200ms ease-in-out;
   }
 
   &_compact {

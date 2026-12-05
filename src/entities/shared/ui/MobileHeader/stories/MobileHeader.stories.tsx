@@ -30,6 +30,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <MobileHeader />,
 }
 
 const OpenMenu: TStory = {

@@ -49,6 +49,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Icon name="alertCircle" />,
 }
 
 const Sizes: TStory = {
@@ -87,5 +88,5 @@ const AllIcons: TStory = {
   },
 }
 
-export { DocsPreview, AllIcons, Sizes }
+export { DocsPreview, Sizes, AllIcons }
 export default meta

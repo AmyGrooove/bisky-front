@@ -87,7 +87,7 @@
   height: 48px;
   color: var(--color-light-deepest);
   border-radius: var(--border-radius-12);
-  @include interactive;
+  @include interactive();
 }
 
 .closeLabel {

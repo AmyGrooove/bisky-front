@@ -2,6 +2,16 @@ import { CircleViews } from '@entities/item/ui/CircleViews'
 import { Box } from '@shared/ui/Box'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
+const DEMO_STATS = {
+  statusCounts: {
+    planned: 24,
+    inProgress: 17,
+    onHold: 6,
+    completed: 48,
+    dropped: 5,
+  },
+}
+
 const meta = {
   title: 'Entities/Item/CircleViews',
   component: CircleViews,
@@ -9,15 +19,7 @@ const meta = {
   args: {
     isLoading: false,
     variant: 'big',
-    data: {
-      statusCounts: {
-        planned: 24,
-        inProgress: 17,
-        onHold: 6,
-        completed: 48,
-        dropped: 5,
-      },
-    },
+    data: DEMO_STATS,
   },
   argTypes: {
     className: {
@@ -54,10 +56,10 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <CircleViews data={DEMO_STATS} />,
 }
 
 const Sizes: TStory = {
-  name: 'Размеры кольца',
   render: (args) => {
     return (
       <Box alignItems="center" gap={16}>
@@ -69,7 +71,6 @@ const Sizes: TStory = {
 }
 
 const Empty: TStory = {
-  name: 'Пустое распределение',
   args: {
     data: {
       statusCounts: {
@@ -84,7 +85,6 @@ const Empty: TStory = {
 }
 
 const Loading: TStory = {
-  name: 'Загрузка',
   args: { isLoading: true },
 }
 

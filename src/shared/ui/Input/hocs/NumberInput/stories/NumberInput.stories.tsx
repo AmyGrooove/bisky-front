@@ -14,6 +14,12 @@ const meta = {
     value: 14235324,
   },
   argTypes: {
+    autoComplete: { control: 'text', table: { type: { summary: 'string' } } },
+    isLabelVisuallyHidden: {
+      control: 'boolean',
+      table: { type: { summary: 'boolean' } },
+    },
+    name: { control: 'text', table: { type: { summary: 'string' } } },
     className: { control: 'text' },
     errorText: { control: 'text' },
     hintText: { control: 'text' },
@@ -50,10 +56,14 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState<number | null>(null)
+
+    return <NumberInput value={value} onChange={setValue} label="Количество" />
+  },
 }
 
 const MaximumSafeInteger: TStory = {
-  name: 'Максимальное безопасное целое',
   args: {
     hintText: 'Попробуйте дописать цифру: значение должно остаться прежним.',
     value: Number.MAX_SAFE_INTEGER,
@@ -61,14 +71,12 @@ const MaximumSafeInteger: TStory = {
 }
 
 const Empty: TStory = {
-  name: 'Пустое значение',
   args: { value: null },
 }
 
 const Zero: TStory = {
-  name: 'Ноль',
   args: { value: 0 },
 }
 
-export { DocsPreview, Empty, MaximumSafeInteger, Zero }
+export { DocsPreview, MaximumSafeInteger, Empty, Zero }
 export default meta

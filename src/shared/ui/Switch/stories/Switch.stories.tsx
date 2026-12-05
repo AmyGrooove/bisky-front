@@ -14,6 +14,12 @@ const meta = {
     isChecked: false,
   },
   argTypes: {
+    onChange: {
+      control: false,
+      table: { type: { summary: '(isChecked: boolean) => void' } },
+    },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
     isChecked: {
       control: { type: 'boolean' },
       table: {
@@ -51,6 +57,13 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [isChecked, setIsChecked] = useState(false)
+
+    return (
+      <Switch isChecked={isChecked} onChange={setIsChecked} label="Настройка" />
+    )
+  },
 }
 
 const Disabled: TStory = {

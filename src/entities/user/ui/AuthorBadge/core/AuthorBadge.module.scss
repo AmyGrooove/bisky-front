@@ -7,13 +7,10 @@
   border-radius: var(--border-radius-100);
   color: var(--color-light-lightest);
   text-decoration: none;
-  background-color: transparent;
   width: fit-content;
-  cursor: pointer;
   @include interactive((background-color));
 
   &_small {
-    gap: 4px;
     padding-right: 4px;
     max-width: 100px;
     height: 12px;
@@ -29,7 +26,6 @@
   }
 
   &_medium {
-    gap: 4px;
     padding-right: 8px;
     max-width: 160px;
     height: 24px;
@@ -37,10 +33,6 @@
     .avatar {
       width: 24px;
       height: 24px;
-    }
-
-    .name {
-      @include text-style(16);
     }
   }
 

@@ -49,6 +49,7 @@ const meta = {
     items: [],
   },
   argTypes: {
+    className: { control: 'text', table: { type: { summary: 'string' } } },
     items: {
       control: false,
       table: {
@@ -111,6 +112,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Carousel items={items} />,
 }
 
 const DisabledDragging: TStory = {
@@ -163,10 +165,10 @@ const Gaps: TStory = {
 
 export {
   DocsPreview,
-  Gaps,
+  DisabledDragging,
   AutomaticMovement,
   Centered,
   CenteredLooping,
-  DisabledDragging,
+  Gaps,
 }
 export default meta

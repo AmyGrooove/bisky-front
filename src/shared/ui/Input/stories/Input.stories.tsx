@@ -13,6 +13,28 @@ const meta = {
     value: '',
   },
   argTypes: {
+    onChange: {
+      control: false,
+      table: { type: { summary: '(value: string) => void' } },
+    },
+    value: { control: 'text', table: { type: { summary: 'string' } } },
+    autoComplete: { control: 'text', table: { type: { summary: 'string' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    isLabelVisuallyHidden: {
+      control: 'boolean',
+      table: { type: { summary: 'boolean' } },
+    },
+    name: { control: 'text', table: { type: { summary: 'string' } } },
+    onBlur: {
+      control: false,
+      table: { type: { summary: 'FocusEventHandler<HTMLInputElement>' } },
+    },
+    onFocus: {
+      control: false,
+      table: { type: { summary: 'FocusEventHandler<HTMLInputElement>' } },
+    },
+    placeholder: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
     label: {
       control: { type: 'text' },
       table: {
@@ -65,6 +87,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState('')
+
+    return <Input value={value} onChange={setValue} label="Текст" />
+  },
 }
 
 const WithLabel: TStory = {
@@ -114,9 +141,9 @@ export {
   WithLabel,
   WithHint,
   WithPlaceholder,
-  Disabled,
-  Password,
-  WithError,
   WithIcon,
+  WithError,
+  Password,
+  Disabled,
 }
 export default meta

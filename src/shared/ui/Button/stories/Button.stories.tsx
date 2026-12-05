@@ -15,6 +15,12 @@ const meta = {
     variant: 'primary',
   },
   argTypes: {
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    onClick: {
+      control: false,
+      table: { type: { summary: 'MouseEventHandler<HTMLButtonElement>' } },
+    },
+    ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
     children: {
       control: { type: 'text' },
       table: {
@@ -58,6 +64,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Button>Кнопка</Button>,
 }
 
 const Sizes: TStory = {
@@ -138,5 +145,5 @@ const IconOnly: TStory = {
   },
 }
 
-export { DocsPreview, Disabled, IconOnly, Loading, Sizes, Variants, WithIcons }
+export { DocsPreview, Sizes, Variants, Disabled, Loading, WithIcons, IconOnly }
 export default meta

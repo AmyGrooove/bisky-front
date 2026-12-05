@@ -92,6 +92,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Dropdown content="Содержимое выпадающего списка">
+      <button type="button">Открыть список</button>
+    </Dropdown>
+  ),
 }
 
 const Disabled: TStory = {

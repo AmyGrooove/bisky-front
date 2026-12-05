@@ -10,6 +10,7 @@ const stylelintConfig = {
     'keyframes-name-pattern': null,
     'value-keyword-case': null,
     'scss/at-function-pattern': null,
+    'scss/at-mixin-argumentless-call-parentheses': 'always',
     'scss/at-mixin-pattern': null,
     'scss/dollar-variable-pattern': null,
     'scss/operator-no-newline-after': null,

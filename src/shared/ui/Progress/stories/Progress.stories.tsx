@@ -57,6 +57,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Progress value={50} />,
 }
 
 const Animated: TStory = {
@@ -97,7 +98,6 @@ const Error: TStory = {
 }
 
 const ErrorWithHint: TStory = {
-  name: 'Ошибка вместо подсказки',
   args: {
     errorText: 'Загрузка прервана. Повторите попытку.',
     hintText: 'Этот текст не должен отображаться при ошибке.',
@@ -120,9 +120,9 @@ const WithHint: TStory = {
 export {
   DocsPreview,
   Animated,
+  Indeterminate,
   Error,
   ErrorWithHint,
-  Indeterminate,
   WithLabel,
   WithHint,
 }

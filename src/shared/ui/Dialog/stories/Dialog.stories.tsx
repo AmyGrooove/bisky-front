@@ -1,15 +1,34 @@
+import { Text } from '@shared/ui/Text'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Button } from '@shared/ui/Button'
 import { Dialog } from '../core/Dialog'
-import { setDialog } from '../stores/dialogStore'
+import { closeDialog, setDialog } from '../stores/dialogStore'
 
 const meta = {
   title: 'Shared/Dialog',
   component: Dialog,
   tags: ['autodocs'],
+  parameters: { docs: { story: { inline: false, iframeHeight: 320 } } },
+  beforeEach: () => closeDialog,
 } satisfies Meta<typeof Dialog>
 
 type TStory = StoryObj<typeof meta>
+
+const DocsPreview: TStory = {
+  tags: ['!dev'],
+  render: () => {
+    const handleOpenDialog = () => {
+      setDialog({ title: 'Диалог', content: <Text>Содержимое диалога</Text> })
+    }
+
+    return (
+      <>
+        <Dialog />
+        <Button onClick={handleOpenDialog}>Открыть диалог</Button>
+      </>
+    )
+  },
+}
 
 const ShortContent: TStory = {
   render: () => {
@@ -59,5 +78,5 @@ const ScrollableContent: TStory = {
   },
 }
 
-export { ScrollableContent, ShortContent }
+export { DocsPreview, ShortContent, ScrollableContent }
 export default meta

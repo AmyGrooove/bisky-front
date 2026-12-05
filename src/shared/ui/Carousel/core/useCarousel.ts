@@ -3,7 +3,6 @@ import type { FocusEvent } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { isNil } from '@shared/functions/checks/isNil'
 import { useCarouselAutoScroll } from '../hooks/useCarouselAutoScroll'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import type { ICarouselProps } from '../types/ICarouselProps'
 
 const useCarousel = (props: ICarouselProps) => {
@@ -41,7 +40,6 @@ const useCarousel = (props: ICarouselProps) => {
 
   const [emblaViewportRef, emblaApi] = useEmblaCarousel(emblaOptions)
 
-  const { isReducedMotion } = usePrefersReducedMotion()
   const { restartAutoScroll } = useCarouselAutoScroll({
     autoScrollInterval,
     emblaApi,
@@ -50,7 +48,6 @@ const useCarousel = (props: ICarouselProps) => {
     isHovered,
     isNextDisabled,
     isPreviousDisabled,
-    isReducedMotion,
   })
 
   const isCarouselScrollable = !isPreviousDisabled || !isNextDisabled

@@ -13,6 +13,7 @@ const meta = {
   title: 'Shared/Toast',
   component: Toast,
   tags: ['autodocs'],
+  parameters: { docs: { story: { inline: false, iframeHeight: 180 } } },
   decorators: [
     (Story) => {
       return (
@@ -34,7 +35,11 @@ type TStory = StoryObj<typeof meta>
 const DocsPreview: TStory = {
   tags: ['!dev'],
   render: () => {
-    return <></>
+    const handleShowToast = () => {
+      showToast({ title: 'Изменения сохранены', type: 'success' })
+    }
+
+    return <Button onClick={handleShowToast}>Показать уведомление</Button>
   },
 }
 
@@ -81,11 +86,11 @@ const Types: TStory = {
 
     return (
       <Box flexWrap="wrap" gap={12}>
-        <Button onClick={handleShowSuccessToast}>Success</Button>
-        <Button onClick={handleShowInfoToast}>Info</Button>
-        <Button onClick={handleShowWarningToast}>Warning</Button>
-        <Button onClick={handleShowErrorToast}>Error</Button>
-        <Button onClick={handleShowLoadingToast}>Loading</Button>
+        <Button onClick={handleShowSuccessToast}>Успех</Button>
+        <Button onClick={handleShowInfoToast}>Информация</Button>
+        <Button onClick={handleShowWarningToast}>Внимание</Button>
+        <Button onClick={handleShowErrorToast}>Ошибка</Button>
+        <Button onClick={handleShowLoadingToast}>Загрузка</Button>
       </Box>
     )
   },
@@ -111,7 +116,6 @@ const WithAction: TStory = {
 }
 
 const PromiseToast: TStory = {
-  name: 'Promise',
   render: () => {
     const handleRunPromise = () => {
       const request = new Promise<string>((resolve) => {
@@ -198,11 +202,11 @@ const LongContent: TStory = {
 
 export {
   DocsPreview,
-  LongContent,
+  Types,
+  WithAction,
   PromiseToast,
   Stack,
-  Types,
   Update,
-  WithAction,
+  LongContent,
 }
 export default meta

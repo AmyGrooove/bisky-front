@@ -19,6 +19,20 @@ const meta = {
     value: ['email'],
   },
   argTypes: {
+    onChange: {
+      control: false,
+      table: { type: { summary: '(value: string[]) => void' } },
+    },
+    options: {
+      control: 'object',
+      table: { type: { summary: 'ICheckboxGroupOption[]' } },
+    },
+    value: { control: 'object', table: { type: { summary: 'string[]' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: {
+      control: false,
+      table: { type: { summary: 'Ref<HTMLDivElement>' } },
+    },
     hintText: {
       control: { type: 'text' },
       table: {
@@ -50,6 +64,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState(['email'])
+
+    return <CheckboxGroup value={value} onChange={setValue} options={options} />
+  },
 }
 
 const Disabled: TStory = {
@@ -84,5 +103,5 @@ const WithHint: TStory = {
   },
 }
 
-export { DocsPreview, Disabled, DisabledOption, WithHint, WithLabel }
+export { DocsPreview, Disabled, DisabledOption, WithLabel, WithHint }
 export default meta

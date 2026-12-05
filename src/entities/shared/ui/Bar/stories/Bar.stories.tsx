@@ -37,6 +37,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Bar />,
 }
 
 const AwayFromHome: TStory = {

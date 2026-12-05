@@ -47,6 +47,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <MiniLogo />,
 }
 
 const Sizes: TStory = {

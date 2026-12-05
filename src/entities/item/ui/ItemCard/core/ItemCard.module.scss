@@ -11,6 +11,10 @@
 
     .frame {
       aspect-ratio: 5 / 8;
+
+      &::after {
+        @include transition(opacity);
+      }
     }
 
     .caption {
@@ -29,6 +33,7 @@
         var(--color-dark-deepest) 88%,
         transparent
       );
+      @include transition(opacity);
     }
 
     .edit {
@@ -36,6 +41,7 @@
       inset-block-start: 8px;
       inset-inline-start: 8px;
       pointer-events: auto;
+      @include transition(opacity);
     }
   }
 
@@ -62,11 +68,11 @@
   overflow: hidden;
   border-radius: var(--border-radius-20);
   background-color: var(--color-dark-light);
-}
 
-.frame > .poster {
-  position: absolute;
-  inset: 0;
+  .poster {
+    position: absolute;
+    inset: 0;
+  }
 }
 
 .link {
@@ -138,7 +144,10 @@
     }
 
     &:not(:hover, :focus-within) {
-      .frame::after,
+      .frame::after {
+        opacity: 0;
+      }
+
       .edit {
         opacity: 0;
       }
@@ -147,20 +156,5 @@
         opacity: 0;
       }
     }
-  }
-}
-
-.root_big .frame::after,
-.root_big .title,
-.root_big .edit {
-  @include transition(opacity);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .link,
-  .root_big .frame::after,
-  .root_big .title,
-  .root_big .edit {
-    transition: none;
   }
 }

@@ -97,14 +97,16 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Button onClick={() => openNoAuthorizeModal()}>
+      <Text render={<span />}>{triggerLabel}</Text>
+    </Button>
+  ),
 }
 
-const SignInRequired: TStory = {
-  name: 'Запрос на вход',
-}
+const SignInRequired: TStory = {}
 
 const Registered: TStory = {
-  name: 'Аккаунт создан',
   play: async ({ canvas, canvasElement, userEvent }) => {
     const { actions, title } = DICTIONARY.noAuthorizeModal
     await userEvent.click(canvas.getByRole('button', { name: triggerLabel }))
@@ -119,5 +121,5 @@ const Registered: TStory = {
   },
 }
 
-export { DocsPreview, Registered, SignInRequired }
+export { DocsPreview, SignInRequired, Registered }
 export default meta

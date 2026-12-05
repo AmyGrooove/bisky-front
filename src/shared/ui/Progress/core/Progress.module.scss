@@ -31,24 +31,26 @@
   height: 8px;
   border-radius: var(--border-radius-100);
   background-color: var(--color-dark-light);
+
+  &[data-indeterminate] {
+    .indicator {
+      position: absolute;
+      inset-block: 0;
+      width: 40%;
+      animation: progress-indeterminate 1000ms ease-in-out infinite;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
 }
 
 .indicator {
   border-radius: var(--border-radius-100);
   background-color: var(--color-accent-deep);
-  @include transition((width));
+  @include transition(width);
   @include shimmer(var(--color-accent-lightest));
-
-  .track[data-indeterminate] & {
-    position: absolute;
-    inset-block: 0;
-    width: 40%;
-    animation: progress-indeterminate 1000ms ease-in-out infinite;
-
-    &::after {
-      display: none;
-    }
-  }
 }
 
 @keyframes progress-indeterminate {

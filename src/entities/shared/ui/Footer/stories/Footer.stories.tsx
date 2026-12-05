@@ -29,6 +29,7 @@ type TStory = StoryObj<typeof meta>
 const DocsPreview: TStory = {
   tags: ['!dev'],
   beforeEach: () => mockApiUrl(LOCAL_API_URL),
+  render: () => <Footer />,
 }
 
 const WithApiDocs: TStory = {

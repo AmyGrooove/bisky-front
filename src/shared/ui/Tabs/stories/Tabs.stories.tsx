@@ -2,29 +2,40 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Tabs } from '../core/Tabs'
 
+const TAB_ITEMS = [
+  {
+    value: 'overview',
+    label: 'Обзор',
+  },
+  {
+    value: 'activity',
+    label: 'Активность',
+  },
+  {
+    value: 'settings',
+    label: 'Настройки',
+  },
+]
+
 const meta = {
   title: 'Shared/Tabs',
   component: Tabs,
   tags: ['autodocs'],
   args: {
-    items: [
-      {
-        value: 'overview',
-        label: 'Обзор',
-      },
-      {
-        value: 'activity',
-        label: 'Активность',
-      },
-      {
-        value: 'settings',
-        label: 'Настройки',
-      },
-    ],
+    items: TAB_ITEMS,
     onChange: () => {},
     value: 'overview',
   },
   argTypes: {
+    onChange: {
+      control: false,
+      table: { type: { summary: '(value: string) => void' } },
+    },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: {
+      control: false,
+      table: { type: { summary: 'Ref<HTMLDivElement>' } },
+    },
     items: {
       control: { type: 'object' },
       table: {
@@ -49,6 +60,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState('overview')
+
+    return <Tabs value={value} onChange={setValue} items={TAB_ITEMS} />
+  },
 }
 
 const Disabled: TStory = {

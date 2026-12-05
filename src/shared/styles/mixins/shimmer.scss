@@ -15,10 +15,12 @@
     transform: translateX(-100%);
     animation: shimmer 1.4s ease-in-out infinite;
   }
-}
 
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
+  @at-root {
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
   }
 }

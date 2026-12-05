@@ -61,6 +61,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Separator />,
 }
 
 const Horizontal: TStory = {

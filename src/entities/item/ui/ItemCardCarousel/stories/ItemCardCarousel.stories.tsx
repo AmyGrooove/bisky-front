@@ -94,10 +94,10 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <ItemCardCarousel data={data} />,
 }
 
 const Variants: TStory = {
-  name: 'Большие и компактные карточки',
   args: {
     link: { href: '/', label: 'На главную', isSlideVisible: true },
   },
@@ -120,12 +120,11 @@ const Variants: TStory = {
 }
 
 const Loading: TStory = {
-  name: 'Первая загрузка',
   args: {
     data: [],
     isLoading: true,
   },
 }
 
-export { DocsPreview, Loading, Variants }
+export { DocsPreview, Variants, Loading }
 export default meta

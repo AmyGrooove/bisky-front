@@ -47,6 +47,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <UploadField onChange={fn()} />,
 }
 
 const Variants: TStory = {
@@ -62,7 +63,6 @@ const Variants: TStory = {
 }
 
 const ImagesOnly: TStory = {
-  name: 'Только изображения',
   args: {
     accept: 'image/*',
   },
@@ -74,5 +74,5 @@ const Disabled: TStory = {
   },
 }
 
-export { DocsPreview, Disabled, ImagesOnly, Variants }
+export { DocsPreview, Variants, ImagesOnly, Disabled }
 export default meta

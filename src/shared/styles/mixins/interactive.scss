@@ -10,7 +10,6 @@
     #{$target} {
       outline: 2px solid transparent;
       outline-offset: 2px;
-
       @include transition(
         list.join(
           (filter, transform, outline-color, box-shadow, opacity),
@@ -34,7 +33,6 @@
   } @else {
     outline: 2px solid transparent;
     outline-offset: 2px;
-
     @include transition(
       list.join(
         (filter, transform, outline-color, box-shadow, opacity),

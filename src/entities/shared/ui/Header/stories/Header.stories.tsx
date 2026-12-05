@@ -89,6 +89,7 @@ type TStory = StoryObj<typeof meta>
 const DocsPreview: TStory = {
   tags: ['!dev'],
   decorators: [withAccount()],
+  render: () => <Header />,
 }
 
 const Guest: TStory = {

@@ -32,6 +32,6 @@ Import `showToast`, `updateToast`, `closeToast` and `showPromiseToast` from [Toa
 - [Icon](../src/shared/ui/Icon/index.ts) resolves names through [ICON_COMPONENTS](../src/shared/ui/Icon/static/ICON_COMPONENTS.ts), including Lucide icons and the custom LoadingIcon. Extend this existing map and its derived types when adding names.
 - [useViewportType](../src/shared/hooks/useViewportType/index.ts) uses `useSyncExternalStore`, a `(max-width: 767px)` media query and a desktop server snapshot. Dialog presentation consumes this helper.
 - [useMergeRefs](../src/shared/hooks/useMergeRefs/index.ts) wraps Floating UI ref composition.
-- [useCarousel](../src/shared/ui/Carousel/core/useCarousel.ts) owns Embla setup, navigation state and event cleanup. Its owned hooks coordinate auto-scroll with hover, focus, dragging and reduced-motion state. Reuse the carousel before adding another slider implementation.
+- [useCarousel](../src/shared/ui/Carousel/core/useCarousel.ts) owns Embla setup, navigation state and event cleanup. Its owned hooks coordinate auto-scroll with hover, focus and dragging. Reuse the carousel before adding another slider implementation.
 
 Component-owned stories exist under `stories/`; running or editing them requires explicit authorization. Their presence alone is not runtime verification.

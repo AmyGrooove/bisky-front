@@ -12,6 +12,11 @@ const meta = {
     totalPages: 1,
   },
   argTypes: {
+    onPageChange: {
+      control: false,
+      table: { type: { summary: '(page: number) => void' } },
+    },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
     page: {
       control: { type: 'number' },
       table: {
@@ -36,6 +41,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [page, setPage] = useState(1)
+
+    return <Pagination onPageChange={setPage} page={page} totalPages={10} />
+  },
 }
 
 const Middle: TStory = {
@@ -66,5 +76,5 @@ const FewPages: TStory = {
   },
 }
 
-export { DocsPreview, FewPages, FirstPage, LastPage, Middle }
+export { DocsPreview, Middle, FirstPage, LastPage, FewPages }
 export default meta

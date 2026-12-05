@@ -11,7 +11,6 @@ const useCarouselAutoScroll = (props: IUseCarouselAutoScrollProps) => {
     isHovered,
     isNextDisabled,
     isPreviousDisabled,
-    isReducedMotion,
   } = props
 
   const [autoScrollVersion, setAutoScrollVersion] = useState(0)
@@ -23,7 +22,6 @@ const useCarouselAutoScroll = (props: IUseCarouselAutoScrollProps) => {
     autoScrollInterval > 0 &&
     isCarouselScrollable &&
     !isAutoScrollPaused &&
-    !isReducedMotion &&
     !isNextDisabled
 
   const restartAutoScroll = useCallback(() => {

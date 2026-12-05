@@ -39,8 +39,10 @@ const Menu = (props: IMenuProps) => {
               return (
                 <li key={`${label}:${index}`}>
                   <Item
-                    className={st.item}
-                    data-active={isActive ? '' : undefined}
+                    className={cn(st.item, {
+                      [st.item_active]: isActive,
+                      [st.item_unavailable]: !isLink && isDisabled,
+                    })}
                     disabled={isDisabled}
                     href={href}
                     onClick={() => handleItemSelect(item)}

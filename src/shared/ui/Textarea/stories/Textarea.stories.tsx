@@ -56,6 +56,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState('')
+
+    return <Textarea value={value} onChange={setValue} label="Описание" />
+  },
 }
 
 const WithLabel: TStory = {
@@ -89,7 +94,6 @@ const Disabled: TStory = {
 }
 
 const ResizableWidth: TStory = {
-  name: 'Переносы при изменении ширины',
   args: {
     label: 'Автоматическая высота',
     hintText:

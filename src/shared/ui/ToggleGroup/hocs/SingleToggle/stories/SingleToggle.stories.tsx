@@ -13,6 +13,22 @@ const meta = {
     onChange: () => {},
     isPressed: false,
   },
+  argTypes: {
+    onChange: {
+      control: false,
+      table: { type: { summary: '(isPressed: boolean) => void' } },
+    },
+    isPressed: { control: 'boolean', table: { type: { summary: 'boolean' } } },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
+    icon: { control: 'select', options: ['filter', 'search', 'check'] },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
+    isDisabled: { control: 'boolean', table: { type: { summary: 'boolean' } } },
+    ref: {
+      control: false,
+      table: { type: { summary: 'Ref<HTMLDivElement>' } },
+    },
+  },
   render: (args) => {
     const [isPressed, setIsPressed] = useState(args.isPressed)
 
@@ -35,7 +51,22 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [isPressed, setIsPressed] = useState(false)
+
+    return (
+      <SingleToggle
+        isPressed={isPressed}
+        onChange={setIsPressed}
+        label="Показывать фильтры"
+      />
+    )
+  },
 }
 
-export { DocsPreview }
+const Disabled: TStory = {
+  args: { isDisabled: true },
+}
+
+export { DocsPreview, Disabled }
 export default meta

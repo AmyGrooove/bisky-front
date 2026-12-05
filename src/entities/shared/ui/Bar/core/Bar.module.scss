@@ -29,7 +29,7 @@
   border-radius: var(--border-radius-12);
   color: var(--color-light-deep);
   text-decoration: none;
-  @include interactive;
+  @include interactive();
 
   &_selected {
     background-color: var(--color-dark-lightest);

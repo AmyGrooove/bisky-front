@@ -65,6 +65,9 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Text>Съешь ещё этих мягких французских булок, да выпей чаю.</Text>
+  ),
 }
 
 const ClampedContent: TStory = {

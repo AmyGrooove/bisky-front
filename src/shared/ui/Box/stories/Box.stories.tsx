@@ -1,3 +1,4 @@
+import { Text } from '@shared/ui/Text'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import type { CSSProperties } from 'react'
 import { Box } from '../core/Box'
@@ -16,6 +17,14 @@ const meta = {
     justifyContent: 'normal',
   },
   argTypes: {
+    children: { control: false, table: { type: { summary: 'ReactNode' } } },
+    ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    render: {
+      control: false,
+      table: { type: { summary: 'useRender.ComponentProps<"div">["render"]' } },
+    },
+    style: { control: 'object', table: { type: { summary: 'CSSProperties' } } },
     alignItems: {
       control: { type: 'select' },
       options: ['normal', 'start', 'center', 'end', 'stretch', 'baseline'],
@@ -109,6 +118,12 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Box gap={8}>
+      <Text>Первый элемент</Text>
+      <Text>Второй элемент</Text>
+    </Box>
+  ),
 }
 
 const AlignItems: TStory = {
@@ -158,7 +173,7 @@ export {
   FlexDirection,
   FlexWrap,
   Gap,
-  IsFocusable,
   JustifyContent,
+  IsFocusable,
 }
 export default meta

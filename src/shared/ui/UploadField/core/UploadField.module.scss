@@ -30,11 +30,11 @@
       inline-size: 32px;
       block-size: 32px;
       padding: 0;
+    }
 
-      .icon {
-        width: 16px;
-        height: 16px;
-      }
+    .icon {
+      width: 16px;
+      height: 16px;
     }
 
     .label {
@@ -66,19 +66,6 @@
   background-color: var(--color-dark-light);
   color: var(--color-light-lightest);
   @include interactive((background-color));
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    &:active {
-      transform: none;
-    }
-  }
-}
-
-.icon,
-.label {
-  pointer-events: none;
 }
 
 .label {
@@ -86,12 +73,14 @@
   flex-wrap: wrap;
   justify-content: center;
   column-gap: 4px;
+  pointer-events: none;
 }
 
 .icon {
   width: 24px;
   height: 24px;
   color: var(--color-accent-lightest);
+  pointer-events: none;
 }
 
 .action {

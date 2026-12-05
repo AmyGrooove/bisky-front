@@ -32,15 +32,16 @@ const meta = {
 
 type TStory = StoryObj<typeof meta>
 
-const DocsPreview: TStory = { tags: ['!dev'] }
+const DocsPreview: TStory = {
+  tags: ['!dev'],
+  render: () => <SectionLabel>Раздел</SectionLabel>,
+}
 
 const WithIcon: TStory = {
-  name: 'С иконкой',
   args: { icon: 'home' },
 }
 
 const WithMenu: TStory = {
-  name: 'С меню действий',
   args: {
     items: [
       { label: 'Просмотреть', icon: 'eye', onSelect: fn() },

@@ -5,10 +5,10 @@
   grid-template-columns: 32px minmax(0, 1fr) 32px;
   align-items: center;
   gap: 4px;
-}
 
-button.back {
-  padding-inline: 0;
+  .back {
+    padding-inline: 0;
+  }
 }
 
 .control {
@@ -22,7 +22,7 @@ button.back {
   border-radius: var(--border-radius-12);
   background-color: transparent;
   color: var(--color-light-lightest);
-  @include interactive;
+  @include interactive();
 }
 
 .labelHidden {

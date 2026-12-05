@@ -5,13 +5,16 @@ import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
 import { Attachment } from '../core/Attachment'
 
+const PREVIEW_SRC =
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee'
+
 const meta = {
   title: 'Shared/Attachment',
   component: Attachment,
   tags: ['autodocs'],
   args: {
     alt: 'Предпросмотр вложения',
-    src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee',
+    src: PREVIEW_SRC,
   },
   argTypes: {
     className: { control: 'text' },
@@ -50,6 +53,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Box style={{ display: 'grid', height: 160, width: 240 }}>
+      <Attachment src={PREVIEW_SRC} alt="Предпросмотр вложения" />
+    </Box>
+  ),
 }
 
 const Error: TStory = {
@@ -59,7 +67,6 @@ const Error: TStory = {
 }
 
 const FallbackIcon: TStory = {
-  name: 'Своя иконка при ошибке загрузки',
   args: {
     fallbackIcon: 'image',
     src: 'data:image/png;base64,broken',
@@ -73,7 +80,6 @@ const NullSrc: TStory = {
 }
 
 const BelowViewport: TStory = {
-  name: 'Ленивая загрузка ниже экрана',
   render: (args) => {
     return (
       <Box flexDirection="column" gap={16}>
@@ -90,7 +96,6 @@ const BelowViewport: TStory = {
 }
 
 const SourceChange: TStory = {
-  name: 'Смена изображения и восстановление после ошибки',
   render: (args) => {
     const [isBroken, setIsBroken] = useState(false)
 
@@ -116,10 +121,10 @@ const SourceChange: TStory = {
 
 export {
   DocsPreview,
-  BelowViewport,
   Error,
   FallbackIcon,
   NullSrc,
+  BelowViewport,
   SourceChange,
 }
 export default meta

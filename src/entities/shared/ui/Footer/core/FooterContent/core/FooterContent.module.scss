@@ -16,10 +16,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-}
 
-.brand > .copyright {
-  color: var(--color-light-deepest);
+  .copyright {
+    color: var(--color-light-deepest);
+  }
 }
 
 .link {

@@ -42,6 +42,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => <Kbd>Ctrl</Kbd>,
 }
 
 const Modifiers: TStory = {
@@ -80,5 +81,5 @@ const InButton: TStory = {
   },
 }
 
-export { DocsPreview, InButton, Modifiers, Shortcut }
+export { DocsPreview, Modifiers, Shortcut, InButton }
 export default meta

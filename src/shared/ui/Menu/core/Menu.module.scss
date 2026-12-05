@@ -36,24 +36,16 @@
   @include interactive((background-color, color));
   outline-offset: -2px;
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    &:active {
-      transform: none;
-    }
-  }
-
-  &[data-active] {
+  &_active {
     color: var(--color-accent-lightest);
   }
 
-  &:not(:disabled):hover,
+  &:not(.item_unavailable):hover,
   &:focus-visible {
     background-color: var(--color-dark-lightest);
   }
 
-  &:disabled {
+  &_unavailable {
     color: var(--color-system-disabled);
     cursor: default;
     filter: none;

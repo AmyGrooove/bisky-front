@@ -63,38 +63,38 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Menu items={MENU_ITEMS}>
+      <button type="button">Открыть меню</button>
+    </Menu>
+  ),
 }
 
 const ActiveItem: TStory = {
-  name: 'Активный пункт',
   args: {
     items: [{ ...MENU_ITEMS[0], isActive: true }, MENU_ITEMS[1]],
   },
 }
 
 const DisabledItem: TStory = {
-  name: 'Отключённый пункт',
   args: {
     items: [MENU_ITEMS[0], { ...MENU_ITEMS[1], isDisabled: true }],
   },
 }
 
 const TrailingIcons: TStory = {
-  name: 'Иконки справа',
   args: {
     iconPosition: 'end',
   },
 }
 
 const KeepOpenOnSelect: TStory = {
-  name: 'Выбор без закрытия',
   args: {
     items: [{ ...MENU_ITEMS[0], isCloseOnSelect: false }, MENU_ITEMS[1]],
   },
 }
 
 const InitiallyOpen: TStory = {
-  name: 'Открыто при загрузке',
   args: {
     isOpen: true,
   },
@@ -111,11 +111,11 @@ const InitiallyOpen: TStory = {
 }
 
 export {
+  DocsPreview,
   ActiveItem,
   DisabledItem,
-  DocsPreview,
-  InitiallyOpen,
-  KeepOpenOnSelect,
   TrailingIcons,
+  KeepOpenOnSelect,
+  InitiallyOpen,
 }
 export default meta

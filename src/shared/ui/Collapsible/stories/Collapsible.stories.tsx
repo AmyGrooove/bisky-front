@@ -5,6 +5,13 @@ import { CheckboxGroup } from '@shared/ui/CheckboxGroup'
 import { Text } from '@shared/ui/Text'
 import { Collapsible } from '../core/Collapsible'
 
+const CONTENT_OPTIONS = [
+  {
+    label: 'Показать скрываемый контент',
+    value: 'content',
+  },
+]
+
 const meta = {
   title: 'Shared/Collapsible',
   component: Collapsible,
@@ -38,12 +45,7 @@ const meta = {
           onChange={(nextValue) => {
             setIsOpen(nextValue.includes('content'))
           }}
-          options={[
-            {
-              label: 'Показать скрываемый контент',
-              value: 'content',
-            },
-          ]}
+          options={CONTENT_OPTIONS}
           value={isOpen ? ['content'] : []}
         />
         <Text>Контент перед раскрывающейся областью</Text>
@@ -63,15 +65,29 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [isOpen, setIsOpen] = useState(false)
+
+    return (
+      <Box flexDirection="column" gap={8}>
+        <CheckboxGroup
+          onChange={(value) => setIsOpen(value.includes('content'))}
+          options={CONTENT_OPTIONS}
+          value={isOpen ? ['content'] : []}
+        />
+        <Collapsible isOpen={isOpen}>
+          <Text>Скрываемый контент</Text>
+        </Collapsible>
+      </Box>
+    )
+  },
 }
 
 const InitiallyOpen: TStory = {
-  name: 'Открыта при первом рендере',
   args: { isOpen: true },
 }
 
 const WithUnmountedContent: TStory = {
-  name: 'Сброс содержимого после закрытия',
   args: { isOpen: true },
   render: (args) => {
     const [isOpen, setIsOpen] = useState(args.isOpen)

@@ -23,12 +23,10 @@
   padding: 8px 12px;
   border: 0;
   border-radius: var(--border-radius-12);
-  outline: 2px solid transparent;
-  outline-offset: 2px;
   background-color: transparent;
   color: var(--color-light-lightest);
   @include text-style(16, 700);
-  @include interactive;
+  @include interactive();
 }
 
 .label {

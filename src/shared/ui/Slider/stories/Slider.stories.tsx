@@ -15,6 +15,18 @@ const meta = {
     onChange: () => {},
   },
   argTypes: {
+    onChange: {
+      control: false,
+      table: { type: { summary: '(value: number) => void' } },
+    },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: {
+      control: false,
+      table: { type: { summary: 'Ref<HTMLDivElement>' } },
+    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
+    errorText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
       control: { type: 'boolean' },
       table: {
@@ -61,6 +73,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => {
+    const [value, setValue] = useState(0)
+
+    return <Slider value={value} onChange={setValue} label="Уровень" />
+  },
 }
 
 const WithLabel: TStory = {
