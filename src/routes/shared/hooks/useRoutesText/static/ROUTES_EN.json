@@ -1,36 +1,27 @@
 {
   "pages": {
-    "library": {
-      "title": "Library"
-    },
     "notFound": {
       "title": "Error",
       "description": "Page not found",
-      "goToMain": "Go to home"
+      "goToMain": "Go to the homepage"
     },
     "serverError": {
-      "title": "Error",
-      "description": "Something went wrong on the server",
+      "title": "Server error",
+      "description": "Try reloading the page",
       "reload": "Reload page",
-      "goToMain": "Go to home"
+      "goToMain": "Go to the homepage"
     },
     "unauthorized": {
-      "title": "Sign-in required",
+      "title": "Sign in to continue",
       "authorize": "Sign in",
-      "goToMain": "Go to home"
+      "goToMain": "Go to the homepage"
     },
     "forbidden": {
       "title": "Access denied",
-      "goToMain": "Go to home"
-    },
-    "settings": {
-      "title": "Settings"
-    },
-    "swipe": {
-      "title": "Swipe"
+      "goToMain": "Go to the homepage"
     }
   },
   "errors": {
-    "unhandledApplication": "Unhandled application error"
+    "unhandledApplication": "An unhandled error occurred in the app"
   }
 }

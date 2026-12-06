@@ -16,11 +16,11 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+}
 
-  .copyright {
-    color: var(--color-light-deepest);
-    @include text-style(12);
-  }
+.copyright {
+  color: var(--color-light-deepest);
+  @include text-style(12);
 }
 
 .link {

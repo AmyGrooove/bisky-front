@@ -56,7 +56,7 @@
     },
     "messages": {
       "signInRequired": "Sign in or create an account to continue",
-      "saveCredentials": "Your account is ready. Save your secret code so you can use it to sign in",
+      "saveCredentials": "Your account is ready. Save your secret code for future sign-ins",
       "registrationError": "We couldn’t create your account. Try again"
     }
   },
@@ -91,17 +91,17 @@
     "addInListModal": {
       "title": "Library status",
       "currentStatus": "Current status",
-      "noStatuses": "No status options are available",
-      "remove": "Remove from library",
+      "noStatuses": "No statuses available",
+      "remove": "Remove from your library",
       "loading": "Loading library status…",
-      "loadError": "We couldn’t load the library status",
+      "loadError": "We couldn’t load your library status",
       "retry": "Try again",
-      "authorizationRequired": "Sign in or create an account to use the library",
+      "authorizationRequired": "Sign in or create an account to manage your library",
       "authorize": "Sign in or create an account",
       "saving": "Updating your library…",
       "saved": "Library status saved",
       "removed": "Removed from your library",
-      "statusUnavailable": "This status is currently unavailable for this title",
+      "statusUnavailable": "This status is unavailable for this title",
       "saveError": "We couldn’t update your library"
     },
     "card": {
@@ -110,7 +110,7 @@
       "addToLibrary": "Add to library"
     },
     "circleViews": {
-      "loading": "Loading status breakdown",
+      "loading": "Loading the breakdown by status",
       "total": "Total library entries: {count}"
     }
   },
@@ -126,32 +126,32 @@
     }
   },
   "apiErrors": {
-    "emptyCollectionItemsResponse": "Collection items response is empty",
-    "emptyCollectionResponse": "Collection response is empty",
-    "emptyHomeFeedResponse": "Home feed response is empty",
-    "emptyItemResponse": "Item response is empty",
-    "emptyJobStatusResponse": "Job status response is empty",
-    "emptyRandomFactResponse": "Random fact response is empty",
-    "emptyRecommendationsResponse": "Recommendations response is empty",
-    "emptyRegistrationResponse": "Registration response is empty",
-    "emptySearchResponse": "Search response is empty",
-    "emptyTagsResponse": "Tags response is empty",
-    "emptyUserActivityResponse": "User activity response is empty",
-    "emptyUserLibraryResponse": "User library response is empty",
-    "emptyUserProfileResponse": "User profile response is empty",
-    "emptyWhoamiResponse": "Whoami response is empty",
-    "invalidAccessCodeResponse": "Invalid access code response",
+    "emptyCollectionItemsResponse": "Empty API response when loading titles in a collection",
+    "emptyCollectionResponse": "Empty API response when loading a collection",
+    "emptyHomeFeedResponse": "Empty API response when loading the home feed",
+    "emptyItemResponse": "Empty API response when loading a title",
+    "emptyJobStatusResponse": "Empty API response when checking job status",
+    "emptyRandomFactResponse": "Empty API response when loading a random fact",
+    "emptyRecommendationsResponse": "Empty API response when loading recommendations",
+    "emptyRegistrationResponse": "Empty API response when creating an account",
+    "emptySearchResponse": "Empty API response to a search request",
+    "emptyTagsResponse": "Empty API response when loading tags",
+    "emptyUserActivityResponse": "Empty API response when loading user activity",
+    "emptyUserLibraryResponse": "Empty API response when loading a user’s library",
+    "emptyUserProfileResponse": "Empty API response when loading a user profile",
+    "emptyWhoamiResponse": "Empty API response to the whoami request",
+    "invalidAccessCodeResponse": "Invalid API response when changing the secret code",
     "invalidAttemptId": "Invalid attempt ID",
-    "invalidAvatarResponse": "Invalid avatar response",
-    "invalidCollectionCreationResponse": "Invalid collection creation response",
+    "invalidAvatarResponse": "Invalid API response when updating an avatar",
+    "invalidCollectionCreationResponse": "Invalid API response when creating a collection",
     "invalidCollectionId": "Invalid collection ID",
-    "invalidCollectionResponse": "Invalid collection response",
+    "invalidCollectionResponse": "Invalid API response when loading a collection",
     "invalidCollectionVersion": "Invalid collection version",
-    "invalidItemId": "Invalid item ID",
-    "invalidRecommendationPreferencesResponse": "Invalid recommendation preferences response",
+    "invalidItemId": "Invalid title ID",
+    "invalidRecommendationPreferencesResponse": "Invalid API response for recommendation preferences",
     "invalidSessionId": "Invalid session ID",
-    "invalidSessionsResponse": "Invalid sessions response",
+    "invalidSessionsResponse": "Invalid API response when loading sessions",
     "invalidUserId": "Invalid user ID",
-    "missingAccountMailJobId": "Account mail response is missing jobId"
+    "missingAccountMailJobId": "The API response for sending the email is missing jobId"
   }
 }

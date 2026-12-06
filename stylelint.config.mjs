@@ -1,5 +1,13 @@
 const stylelintConfig = {
   extends: ['stylelint-config-standard-scss'],
+  overrides: [
+    {
+      files: ['**/*.module.scss'],
+      rules: {
+        'selector-max-type': 0,
+      },
+    },
+  ],
   rules: {
     'at-rule-empty-line-before': null,
     'custom-property-empty-line-before': null,

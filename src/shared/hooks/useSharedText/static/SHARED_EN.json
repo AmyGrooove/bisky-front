@@ -2,7 +2,7 @@
   "common": {
     "back": "Back",
     "close": "Close",
-    "dateNotSpecified": "Not specified",
+    "dateNotSpecified": "No date specified",
     "moreActions": "More actions"
   },
   "uploadField": {
@@ -11,11 +11,11 @@
     "file": "a file"
   },
   "apiErrors": {
-    "urlNotConfigured": "{key} is not configured",
-    "networkError": "Network error: {status}"
+    "urlNotConfigured": "API URL is missing. Set {key}",
+    "networkError": "The request failed (HTTP {status})"
   },
   "queryErrors": {
-    "mutation": "React Query mutation error",
-    "query": "React Query query error"
+    "mutation": "A React Query mutation failed",
+    "query": "A React Query request failed"
   }
 }

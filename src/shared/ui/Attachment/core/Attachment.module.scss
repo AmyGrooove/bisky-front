@@ -5,8 +5,10 @@
   overflow: hidden;
 
   &_error {
-    .skeleton::after {
-      animation: none;
+    .skeleton {
+      &::after {
+        animation: none;
+      }
     }
   }
 

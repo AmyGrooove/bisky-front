@@ -18,20 +18,20 @@
       background-color: var(--color-system-error);
     }
   }
+}
 
-  .label {
-    margin-block-end: 4px;
-    @include text-style(16, 700);
-  }
+.label {
+  margin-block-end: 4px;
+  @include text-style(16, 700);
+}
 
-  .hintText {
-    margin-block-start: 4px;
-    color: var(--color-light-deepest);
-    @include text-style(12);
+.hintText {
+  margin-block-start: 4px;
+  color: var(--color-light-deepest);
+  @include text-style(12);
 
-    &.hintText_error {
-      color: var(--color-system-error);
-    }
+  &_error {
+    color: var(--color-system-error);
   }
 }
 

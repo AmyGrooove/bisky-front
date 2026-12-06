@@ -2,20 +2,20 @@
   "common": {
     "back": "Назад",
     "close": "Закрыть",
-    "dateNotSpecified": "Не указана",
+    "dateNotSpecified": "Дата не указана",
     "moreActions": "Другие действия"
   },
   "uploadField": {
-    "choose": "Выберите",
-    "dropHere": "или перетащите файл сюда",
+    "choose": "Выбрать",
+    "dropHere": "или перетащить файл сюда",
     "file": "файл"
   },
   "apiErrors": {
-    "urlNotConfigured": "Параметр {key} не настроен",
-    "networkError": "Ошибка сети: {status}"
+    "urlNotConfigured": "Не задан адрес API. Укажите {key}",
+    "networkError": "Ошибка запроса (HTTP {status})"
   },
   "queryErrors": {
-    "mutation": "Ошибка мутации React Query",
-    "query": "Ошибка запроса React Query"
+    "mutation": "Не удалось выполнить мутацию React Query",
+    "query": "Не удалось выполнить запрос React Query"
   }
 }

@@ -56,7 +56,7 @@
     },
     "messages": {
       "signInRequired": "Войдите или создайте аккаунт, чтобы продолжить",
-      "saveCredentials": "Аккаунт создан. Сохраните секретный код, чтобы использовать его для входа",
+      "saveCredentials": "Аккаунт создан. Сохраните секретный код для входа",
       "registrationError": "Не удалось создать аккаунт. Попробуйте ещё раз"
     }
   },
@@ -77,12 +77,12 @@
   },
   "header": {
     "accountUnavailable": "Не удалось загрузить аккаунт",
-    "retry": "Повторить",
-    "copyUsername": "Скопировать имя аккаунта",
-    "copyUsernameError": "Не удалось скопировать имя аккаунта",
+    "retry": "Попробовать ещё раз",
+    "copyUsername": "Скопировать имя пользователя",
+    "copyUsernameError": "Не удалось скопировать имя пользователя",
     "signOut": "Выйти",
     "signOutError": "Не удалось выйти из аккаунта",
-    "usernameCopied": "Имя аккаунта скопировано"
+    "usernameCopied": "Имя пользователя скопировано"
   },
   "mobileHeader": {
     "home": "Главная"
@@ -91,17 +91,17 @@
     "addInListModal": {
       "title": "Статус в библиотеке",
       "currentStatus": "Текущий статус",
-      "noStatuses": "Нет доступных вариантов статуса",
-      "remove": "Удалить запись из библиотеки",
+      "noStatuses": "Нет доступных статусов",
+      "remove": "Удалить из библиотеки",
       "loading": "Загружаем статус в библиотеке…",
       "loadError": "Не удалось загрузить статус в библиотеке",
-      "retry": "Повторить",
-      "authorizationRequired": "Войдите или создайте аккаунт для работы с библиотекой",
+      "retry": "Попробовать ещё раз",
+      "authorizationRequired": "Войдите или создайте аккаунт, чтобы управлять библиотекой",
       "authorize": "Вход и регистрация",
       "saving": "Обновляем библиотеку…",
       "saved": "Статус в библиотеке сохранён",
       "removed": "Запись удалена из библиотеки",
-      "statusUnavailable": "Этот статус сейчас недоступен для тайтла",
+      "statusUnavailable": "Этот статус недоступен для данного тайтла",
       "saveError": "Не удалось обновить библиотеку"
     },
     "card": {
@@ -110,7 +110,7 @@
       "addToLibrary": "Добавить в библиотеку"
     },
     "circleViews": {
-      "loading": "Загрузка распределения по статусам",
+      "loading": "Загружаем статистику по статусам",
       "total": "Всего записей в библиотеках: {count}"
     }
   },
@@ -126,32 +126,32 @@
     }
   },
   "apiErrors": {
-    "emptyCollectionItemsResponse": "API вернул пустой ответ для элементов подборки",
-    "emptyCollectionResponse": "API вернул пустой ответ для подборки",
-    "emptyHomeFeedResponse": "API вернул пустой ответ для ленты главной страницы",
-    "emptyItemResponse": "API вернул пустой ответ для тайтла",
-    "emptyJobStatusResponse": "API вернул пустой ответ для статуса задачи",
-    "emptyRandomFactResponse": "API вернул пустой ответ для случайного факта",
-    "emptyRecommendationsResponse": "API вернул пустой ответ для рекомендаций",
-    "emptyRegistrationResponse": "API вернул пустой ответ при регистрации",
-    "emptySearchResponse": "API вернул пустой ответ на поисковый запрос",
-    "emptyTagsResponse": "API вернул пустой ответ для тегов",
-    "emptyUserActivityResponse": "API вернул пустой ответ для активности пользователя",
-    "emptyUserLibraryResponse": "API вернул пустой ответ для библиотеки пользователя",
-    "emptyUserProfileResponse": "API вернул пустой ответ для профиля пользователя",
-    "emptyWhoamiResponse": "API вернул пустой ответ на запрос whoami",
-    "invalidAccessCodeResponse": "API вернул некорректный ответ для секретного кода",
+    "emptyCollectionItemsResponse": "Пустой ответ API при загрузке тайтлов подборки",
+    "emptyCollectionResponse": "Пустой ответ API при загрузке подборки",
+    "emptyHomeFeedResponse": "Пустой ответ API при загрузке ленты на главной",
+    "emptyItemResponse": "Пустой ответ API при загрузке тайтла",
+    "emptyJobStatusResponse": "Пустой ответ API при проверке статуса задачи",
+    "emptyRandomFactResponse": "Пустой ответ API при загрузке случайного факта",
+    "emptyRecommendationsResponse": "Пустой ответ API при загрузке рекомендаций",
+    "emptyRegistrationResponse": "Пустой ответ API при создании аккаунта",
+    "emptySearchResponse": "Пустой ответ API на поисковый запрос",
+    "emptyTagsResponse": "Пустой ответ API при загрузке тегов",
+    "emptyUserActivityResponse": "Пустой ответ API при загрузке активности пользователя",
+    "emptyUserLibraryResponse": "Пустой ответ API при загрузке библиотеки пользователя",
+    "emptyUserProfileResponse": "Пустой ответ API при загрузке профиля пользователя",
+    "emptyWhoamiResponse": "Пустой ответ API на запрос whoami",
+    "invalidAccessCodeResponse": "Некорректный ответ API при смене секретного кода",
     "invalidAttemptId": "Некорректный идентификатор попытки",
-    "invalidAvatarResponse": "API вернул некорректный ответ для аватара",
-    "invalidCollectionCreationResponse": "API вернул некорректный ответ при создании подборки",
+    "invalidAvatarResponse": "Некорректный ответ API при обновлении аватара",
+    "invalidCollectionCreationResponse": "Некорректный ответ API при создании подборки",
     "invalidCollectionId": "Некорректный идентификатор подборки",
-    "invalidCollectionResponse": "API вернул некорректный ответ для подборки",
+    "invalidCollectionResponse": "Некорректный ответ API при загрузке подборки",
     "invalidCollectionVersion": "Некорректная версия подборки",
     "invalidItemId": "Некорректный идентификатор тайтла",
-    "invalidRecommendationPreferencesResponse": "API вернул некорректный ответ для настроек рекомендаций",
+    "invalidRecommendationPreferencesResponse": "Некорректный ответ API при работе с настройками рекомендаций",
     "invalidSessionId": "Некорректный идентификатор сессии",
-    "invalidSessionsResponse": "API вернул некорректный ответ для сессий",
+    "invalidSessionsResponse": "Некорректный ответ API при загрузке сессий",
     "invalidUserId": "Некорректный идентификатор пользователя",
-    "missingAccountMailJobId": "В ответе API на запрос отправки письма отсутствует jobId"
+    "missingAccountMailJobId": "В ответе API на запрос отправки письма нет jobId"
   }
 }

@@ -12,10 +12,8 @@
   &[data-expanded] {
     pointer-events: auto;
   }
-}
 
-@media (width <= 600px) {
-  .root {
+  @media (width <= 600px) {
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
     width: calc(100vw - 32px);

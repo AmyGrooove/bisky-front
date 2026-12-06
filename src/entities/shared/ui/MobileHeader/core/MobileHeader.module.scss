@@ -4,13 +4,13 @@
   display: flex;
   align-items: center;
   padding: 8px 16px;
+
+  @media (width >= 768px) {
+    display: none;
+  }
 }
 
 @media (width >= 768px) {
-  .root {
-    display: none;
-  }
-
   .menu {
     visibility: hidden;
   }

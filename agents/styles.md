@@ -11,13 +11,13 @@
 
 Components use owned `*.module.scss` styles. For an existing example of class variants and shared composition, inspect [Box.module.scss](../src/shared/ui/Box/core/Box.module.scss) with [Box](../src/shared/ui/Box/core/Box.tsx), and reuse [cn](../src/shared/functions/utility/cn/index.ts) for conditional classes.
 
-[stylelint.config.mjs](../stylelint.config.mjs) extends standard SCSS rules with project exceptions. [Prettier configuration](../.prettierrc.json) establishes the package format. Run scoped checks instead of broad fix commands for unrelated styling or documentation changes.
+[stylelint.config.mjs](../stylelint.config.mjs) extends standard SCSS rules with project exceptions and disallows type selectors in SCSS Modules. [Prettier configuration](../.prettierrc.json) establishes the package format. Run scoped checks instead of broad fix commands for unrelated styling or documentation changes.
 
 ## Typography and interface text
 
 [The request configuration](../src/app/i18n/request.ts) chooses Russian or English via the locale cookie and defaults to Russian. [useText](../src/shared/hooks/useText/index.ts) reads that locale and binds each layer's JSON catalog. Plain entries are strings. Parameterized entries are functions that accept named values and use next-intl to format ICU messages.
 
-[ROBOTO_FONT](../src/routes/layout/RootLayout/static/ROBOTO_FONT.ts) configures the root font; [Text](../src/shared/ui/Text/index.ts) is the shared typography entrypoint. Inspect its props and the [textStyle mixin](../src/shared/styles/mixins/textStyle.scss) before introducing a parallel typography API.
+[ROBOTO_FONT](../src/routes/layout/RootLayout/static/ROBOTO_FONT.ts) configures the root font; [Text](../src/shared/ui/Text/index.ts) is the shared typography entrypoint. Its inherited color has zero specificity, so a class passed to `Text` can set its color regardless of stylesheet order. Inspect its props and the [textStyle mixin](../src/shared/styles/mixins/textStyle.scss) before introducing a parallel typography API.
 
 Use [useSharedText](../src/shared/hooks/useSharedText/index.ts), [useEntitiesText](../src/entities/shared/hooks/useEntitiesText/index.ts), or [useRoutesText](../src/routes/shared/hooks/useRoutesText/index.ts) from the owning layer. Each hook keeps its language files under `static`. Components read nested properties from `const text = use…Text()`. The [shared parameters](../src/shared/hooks/useSharedText/static/SHARED_TEXT_PARAMETERS.ts), [entity parameters](../src/entities/shared/hooks/useEntitiesText/static/ENTITIES_TEXT_PARAMETERS.ts), and [route parameters](../src/routes/shared/hooks/useRoutesText/static/ROUTES_TEXT_PARAMETERS.ts) define the arguments for ICU messages.
 

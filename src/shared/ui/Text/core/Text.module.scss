@@ -5,9 +5,9 @@ $font-weight-variants: 400, 700;
 
 .root {
   margin: 0;
-  color: inherit;
 
   :where(&) {
+    color: inherit;
     @include text-style(16, 400);
   }
 
