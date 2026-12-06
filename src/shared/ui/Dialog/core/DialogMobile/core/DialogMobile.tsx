@@ -10,7 +10,6 @@ const DialogMobile = (props: IDialogViewProps) => {
   const {
     content,
     isOpen,
-    isTitleHidden,
     variant,
     title,
     onOpenChange,
@@ -34,13 +33,9 @@ const DialogMobile = (props: IDialogViewProps) => {
           >
             <span className={st.dragHandle} />
             {!isNil(title) && (
-              <header
-                className={cn(st.header, { [st.header_hidden]: isTitleHidden })}
-              >
+              <header className={st.header}>
                 <Text
-                  className={cn(st.title, {
-                    [st.titleHidden]: isTitleHidden,
-                  })}
+                  className={st.title}
                   render={<DrawerPrimitive.Title />}
                   maxLines={2}
                 >

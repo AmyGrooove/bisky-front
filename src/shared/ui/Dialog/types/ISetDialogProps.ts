@@ -4,7 +4,6 @@ import type { TDialogVariant } from './TDialogVariant'
 interface ISetDialogProps {
   content: ReactNode
 
-  isTitleHidden?: boolean
   variant?: TDialogVariant
   title?: ReactNode
 }

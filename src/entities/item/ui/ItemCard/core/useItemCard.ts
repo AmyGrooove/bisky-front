@@ -83,7 +83,6 @@ const useItemCard = (props: IItemCardProps) => {
 
   const edit = {
     icon: editIcon,
-    isInLibrary,
     onClick: handleEdit,
   }
 

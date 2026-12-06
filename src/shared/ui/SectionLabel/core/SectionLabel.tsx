@@ -9,17 +9,15 @@ import st from './SectionLabel.module.scss'
 import type { ISectionLabelProps } from '../types/ISectionLabelProps'
 
 const SectionLabel = (props: ISectionLabelProps) => {
-  const { children, className, handleBack, icon, items, text } =
-    useSectionLabel(props)
+  const { children, className, onBack, icon, items } = useSectionLabel(props)
 
   return (
     <div className={cn(st.root, className)}>
-      <Button className={st.back} onClick={handleBack} variant="ghost">
-        <Icon name="chevronLeft" size={28} />
-        <Text className={st.labelHidden} render={<span />}>
-          {text.common.back}
-        </Text>
-      </Button>
+      {!isNil(onBack) && (
+        <Button className={st.back} onClick={onBack} variant="ghost">
+          <Icon name="chevronLeft" size={28} />
+        </Button>
+      )}
       <div className={st.heading}>
         {!isNil(icon) && <Icon name={icon} size={24} />}
         <Text className={st.title} render={<h2 />}>
@@ -30,9 +28,6 @@ const SectionLabel = (props: ISectionLabelProps) => {
         <Menu align="end" items={items}>
           <button className={st.control} type="button">
             <Icon name="ellipsis" size={28} />
-            <Text className={st.labelHidden} render={<span />}>
-              {text.common.moreActions}
-            </Text>
           </button>
         </Menu>
       )}

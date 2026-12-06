@@ -40,9 +40,6 @@ const CollectionCard = (props: ICollectionCardProps) => {
             <Badge size={badgeSize} variant="secondary">
               <Icon name="star" size={12} />
               <Text className={st.badgeText} render={<span />}>
-                <Text className={st.accessibleLabel} render={<span />}>
-                  {text.collection.card.averageRating}
-                </Text>
                 {averageRating}
               </Text>
             </Badge>

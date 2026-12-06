@@ -8,7 +8,6 @@ interface IDialogViewProps {
   onOpenChange: (isOpen: boolean) => void
   onOpenChangeComplete: (isOpen: boolean) => void
 
-  isTitleHidden?: boolean
   variant?: TDialogVariant
 }
 

@@ -16,7 +16,6 @@ const Input = (props: IInputProps) => {
     icon,
     isDisabled,
     isError,
-    isLabelVisuallyHidden,
     isPlaceholderVisibleOnFocus,
     label,
     messageText,
@@ -38,13 +37,7 @@ const Input = (props: IInputProps) => {
     >
       <label className={st.field}>
         {!isNil(label) && (
-          <Text
-            className={cn(st.label, {
-              [st.labelVisuallyHidden]: isLabelVisuallyHidden,
-            })}
-            maxLines={2}
-            render={<span />}
-          >
+          <Text className={st.label} maxLines={2} render={<span />}>
             {label}
           </Text>
         )}

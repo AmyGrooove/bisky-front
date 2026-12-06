@@ -19,7 +19,7 @@ Many controls adapt Base UI primitives. For example, [Box](../src/shared/ui/Box/
 
 ## Dialog lifecycle
 
-Import `setDialog({ content })` and `closeDialog()` from [Dialog](../src/shared/ui/Dialog/index.ts). [DialogProvider](../src/providers/DialogProvider/core/DialogProvider.tsx) already mounts the shared host. Supply an optional `title` to name the dialog and set `isTitleHidden` to keep that name visually hidden. Set `variant: 'compact'` for the compact dialog layout. The default variant is `'default'`.
+Import `setDialog({ content })` and `closeDialog()` from [Dialog](../src/shared/ui/Dialog/index.ts). [DialogProvider](../src/providers/DialogProvider/core/DialogProvider.tsx) already mounts the shared host. Supply an optional `title` to render a heading in the dialog. Set `variant: 'compact'` for the compact dialog layout. The default variant is `'default'`.
 
 The [Effector store](../src/shared/ui/Dialog/stores/dialogStore.ts) holds one dialog. Closing changes `isOpen` while retaining content for the exit transition; clearing resets content only if the store remains closed. [useDialog](../src/shared/ui/Dialog/core/useDialog.ts) selects mobile or desktop presentation and pins that viewport type during the open/close cycle. Preserve this lifecycle when changing animations or adding consumers.
 

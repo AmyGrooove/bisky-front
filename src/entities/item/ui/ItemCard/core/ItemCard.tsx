@@ -35,13 +35,7 @@ const ItemCard = (props: IItemCardProps) => {
           className={cn(st.frame, { [st.frame_withPoster]: !isNil(posterUrl) })}
         >
           <Attachment className={st.poster} src={posterUrl} />
-          {!isNil(href) && (
-            <Link className={st.link} href={href}>
-              <Text className={st.accessibleLabel} render={<span />}>
-                {title}
-              </Text>
-            </Link>
-          )}
+          {!isNil(href) && <Link className={st.link} href={href} />}
           {!isNil(badges.rating) && (
             <Badge className={st.rating} size={badges.size} variant="secondary">
               <Icon name="star" size={12} />
@@ -62,11 +56,6 @@ const ItemCard = (props: IItemCardProps) => {
             variant={isBig ? 'secondary' : 'ghost'}
           >
             <Icon name={edit.icon} size={16} />
-            <Text className={st.accessibleLabel} render={<span />}>
-              {edit.isInLibrary
-                ? text.item.card.editLibraryEntry
-                : text.item.card.addToLibrary}
-            </Text>
           </Button>
         </div>
       </div>

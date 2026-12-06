@@ -11,12 +11,10 @@ const DialogDesktop = (props: IDialogViewProps) => {
   const {
     content,
     isOpen,
-    isTitleHidden,
     variant,
     title,
     onOpenChange,
     onOpenChangeComplete,
-    text,
   } = useDialogDesktop(props)
 
   return (
@@ -35,14 +33,12 @@ const DialogDesktop = (props: IDialogViewProps) => {
           >
             <header
               className={cn(st.header, {
-                [st.header_hidden]: isTitleHidden || isNil(title),
+                [st.header_hidden]: isNil(title),
               })}
             >
               {!isNil(title) && (
                 <Text
-                  className={cn(st.title, {
-                    [st.titleHidden]: isTitleHidden,
-                  })}
+                  className={st.title}
                   maxLines={2}
                   render={<DialogPrimitive.Title />}
                 >
@@ -53,9 +49,6 @@ const DialogDesktop = (props: IDialogViewProps) => {
                 render={
                   <button className={st.closeButton}>
                     <Icon name="x" size={40} />
-                    <Text className={st.closeLabel} render={<span />}>
-                      {text.common.close}
-                    </Text>
                   </button>
                 }
               />

@@ -1,9 +1,6 @@
 {
   "common": {
-    "back": "Назад",
-    "close": "Закрыть",
-    "dateNotSpecified": "Дата не указана",
-    "moreActions": "Другие действия"
+    "dateNotSpecified": "Дата не указана"
   },
   "uploadField": {
     "choose": "Выбрать",

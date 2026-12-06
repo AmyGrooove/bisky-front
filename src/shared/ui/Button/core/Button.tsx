@@ -15,6 +15,7 @@ const Button = (props: IButtonProps) => {
     onClick,
     ref,
     size,
+    type,
     variant,
   } = useButton(props)
 
@@ -34,7 +35,7 @@ const Button = (props: IButtonProps) => {
       disabled={isDisabled || isLoading}
       onClick={onClick}
       ref={ref}
-      render={<button />}
+      render={<button type={type} />}
     >
       <span className={st.content}>{children}</span>
       {isLoading && (

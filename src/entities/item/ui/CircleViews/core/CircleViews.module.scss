@@ -39,12 +39,3 @@
     linear-gradient(currentcolor 0 0);
   mask-composite: exclude;
 }
-
-.visuallyHidden {
-  position: absolute;
-  overflow: hidden;
-  inline-size: 1px;
-  block-size: 1px;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}

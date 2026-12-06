@@ -13,27 +13,22 @@ const useCircleViews = (props: ICircleViewsProps) => {
 
   const segments = [
     {
-      status: 'planned' as const,
       count: planned,
       color: '--color-accent-light',
     },
     {
-      status: 'inProgress' as const,
       count: inProgress,
       color: '--color-specific-alpha',
     },
     {
-      status: 'onHold' as const,
       count: onHold,
       color: '--color-system-warning',
     },
     {
-      status: 'completed' as const,
       count: completed,
       color: '--color-system-success',
     },
     {
-      status: 'dropped' as const,
       count: dropped,
       color: '--color-system-error',
     },
@@ -66,9 +61,7 @@ const useCircleViews = (props: ICircleViewsProps) => {
     className,
     variant,
     isLoading,
-    isDistributionVisible,
     circleGradient,
-    segments,
     total,
   }
 }

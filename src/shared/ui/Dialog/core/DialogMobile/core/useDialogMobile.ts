@@ -4,7 +4,6 @@ const useDialogMobile = (props: IDialogViewProps) => {
   const {
     content,
     isOpen,
-    isTitleHidden = false,
     variant,
     title,
     onOpenChange,
@@ -14,7 +13,6 @@ const useDialogMobile = (props: IDialogViewProps) => {
   return {
     content,
     isOpen,
-    isTitleHidden,
     variant,
     title,
     onOpenChange,

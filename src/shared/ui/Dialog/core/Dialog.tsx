@@ -8,7 +8,6 @@ const Dialog = () => {
     content,
     isMobile,
     isOpen,
-    isTitleHidden,
     variant,
     title,
     handleOpenChange,
@@ -21,7 +20,6 @@ const Dialog = () => {
         <DialogMobile
           content={content}
           isOpen={isOpen}
-          isTitleHidden={isTitleHidden}
           onOpenChange={handleOpenChange}
           onOpenChangeComplete={handleOpenChangeComplete}
           title={title}
@@ -31,7 +29,6 @@ const Dialog = () => {
         <DialogDesktop
           content={content}
           isOpen={isOpen}
-          isTitleHidden={isTitleHidden}
           onOpenChange={handleOpenChange}
           onOpenChangeComplete={handleOpenChangeComplete}
           title={title}

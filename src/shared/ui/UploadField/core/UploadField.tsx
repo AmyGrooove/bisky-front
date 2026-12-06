@@ -38,13 +38,15 @@ const UploadField = (props: IUploadFieldProps) => {
         onClick={handleClick}
       >
         <Icon className={st.icon} name="cloudUpload" />
-        <Text className={st.label}>
-          <div className={st.action}>{text.uploadField.choose}</div>
-          <div>
-            <div className={st.file}>{text.uploadField.file}</div>
-            <div className={st.hint}>{text.uploadField.dropHere}</div>
-          </div>
-        </Text>
+        {variant !== 'mini' && (
+          <Text className={st.label}>
+            <div className={st.action}>{text.uploadField.choose}</div>
+            <div>
+              <div className={st.file}>{text.uploadField.file}</div>
+              <div className={st.hint}>{text.uploadField.dropHere}</div>
+            </div>
+          </Text>
+        )}
       </ButtonPrimitive>
       <input
         accept={accept}

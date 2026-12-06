@@ -3,7 +3,7 @@ import type { ClipboardEvent } from 'react'
 import type { IOtpInputProps } from '../types/IOtpInputProps'
 
 const useOtpInput = (props: IOtpInputProps) => {
-  const { className, isDisabled = false, onChange, value } = props
+  const { className, isDisabled = false, onChange, ref, value } = props
 
   const slotIndexes = Array.from({ length: OTP_LENGTH }, (_, index) => index)
 
@@ -32,6 +32,7 @@ const useOtpInput = (props: IOtpInputProps) => {
     handleChange,
     handlePaste,
     isDisabled,
+    ref,
     slotIndexes,
     value,
   }

@@ -12,7 +12,6 @@ interface IInputProps {
   hintText?: string
   icon?: TIconName
   isDisabled?: boolean
-  isLabelVisuallyHidden?: boolean
   isPlaceholderVisibleOnFocus?: boolean
   label?: string
   name?: string

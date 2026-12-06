@@ -1,9 +1,6 @@
 {
   "common": {
-    "back": "Back",
-    "close": "Close",
-    "dateNotSpecified": "No date specified",
-    "moreActions": "More actions"
+    "dateNotSpecified": "No date specified"
   },
   "uploadField": {
     "choose": "Choose",

@@ -10,6 +10,7 @@ const OtpInput = (props: IOtpInputProps) => {
     handleChange,
     handlePaste,
     isDisabled,
+    ref,
     slotIndexes,
     value,
   } = useOtpInput(props)
@@ -28,6 +29,7 @@ const OtpInput = (props: IOtpInputProps) => {
           className={st.input}
           key={index}
           onPasteCapture={index === 0 ? undefined : handlePaste}
+          ref={index === 0 ? ref : undefined}
         />
       ))}
     </OtpFieldPrimitive.Root>

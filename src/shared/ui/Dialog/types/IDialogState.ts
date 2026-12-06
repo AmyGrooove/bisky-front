@@ -5,7 +5,6 @@ interface IDialogState {
   content: ReactNode | null
   isOpen: boolean
 
-  isTitleHidden?: boolean
   variant?: TDialogVariant
   title?: ReactNode
 }

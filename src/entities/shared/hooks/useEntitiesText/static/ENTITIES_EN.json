@@ -10,41 +10,32 @@
       "password": "Password",
       "accessCode": "Secret code",
       "email": "Email address",
-      "code": "Code from email",
       "newPassword": "New password",
       "confirmPassword": "Confirm new password"
     },
     "actions": {
+      "soon": "Coming soon",
       "signIn": "Sign in",
-      "signInWithCode": "Sign in with a secret code",
       "signInWithPassword": "Sign in with a password",
-      "back": "Back",
-      "continue": "Continue",
-      "forgotPassword": "Forgot your password?",
-      "sendCode": "Send code",
-      "resendCode": "Send code again",
-      "changeEmail": "Change email address",
-      "resetPassword": "Save new password"
+      "signInWithEmail": "Forgot your password?",
+      "continue": "Send reset code",
+      "verifyCode": "Verify",
+      "resetPassword": "Change password"
     },
     "messages": {
-      "accessCode": "Enter the secret code you received when you created your account.",
-      "recover": "Enter the email address linked to your account.",
-      "confirmation": "If an account is linked to this email address, you’ll receive a code.",
-      "resend": "You can request another code one minute after your last request.",
-      "passwordReset": "Your password has changed. Sign in with your new password."
+      "confirmation": "If this email address is linked to an account, you’ll receive a password reset code",
+      "passwordReset": "Your password has changed. Sign in with your new password"
     },
     "errors": {
-      "passwordMismatch": "Passwords do not match.",
-      "username": "Enter a username using Latin letters, numbers, or underscores.",
-      "password": "Enter a password with at least 8 characters and no more than 72 bytes.",
-      "accessCode": "Enter your 32-character secret code.",
-      "email": "Enter a valid email address.",
-      "code": "Enter the 6 digits from the email.",
-      "loginPassword": "Incorrect username or password.",
-      "loginCode": "The secret code is invalid.",
-      "resetCode": "The code from your email is incorrect or has expired.",
-      "rateLimit": "Too many requests. Try again later.",
-      "request": "The request failed. Try again."
+      "username": "Use only letters A–Z, digits, and underscores in your username",
+      "password": "Your password must be at least 8 characters and at most 72 bytes",
+      "email": "Enter a valid email address",
+      "code": "Enter the 6 digits from the email",
+      "resetCode": "The code is incorrect or has expired",
+      "passwordMismatch": "The passwords don’t match",
+      "loginPassword": "Incorrect username or password",
+      "rateLimit": "Too many attempts. Try again later",
+      "request": "The request failed. Try again"
     }
   },
   "noAuthorizeModal": {
@@ -67,7 +58,6 @@
     "card": {
       "untitled": "Untitled collection",
       "itemCount": "{count, plural, one {# title} other {# titles}}",
-      "averageRating": "Average rating",
       "viewerRating": "My rating"
     }
   },
@@ -105,12 +95,9 @@
       "saveError": "We couldn’t update your library"
     },
     "card": {
-      "untitled": "Untitled",
-      "editLibraryEntry": "Edit library entry",
-      "addToLibrary": "Add to library"
+      "untitled": "Untitled"
     },
     "circleViews": {
-      "loading": "Loading the breakdown by status",
       "total": "Total library entries: {count}"
     }
   },

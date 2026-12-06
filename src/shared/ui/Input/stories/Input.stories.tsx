@@ -20,10 +20,6 @@ const meta = {
     value: { control: 'text', table: { type: { summary: 'string' } } },
     autoComplete: { control: 'text', table: { type: { summary: 'string' } } },
     className: { control: 'text', table: { type: { summary: 'string' } } },
-    isLabelVisuallyHidden: {
-      control: 'boolean',
-      table: { type: { summary: 'boolean' } },
-    },
     name: { control: 'text', table: { type: { summary: 'string' } } },
     onBlur: {
       control: false,

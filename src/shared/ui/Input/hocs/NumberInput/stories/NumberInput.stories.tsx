@@ -15,10 +15,6 @@ const meta = {
   },
   argTypes: {
     autoComplete: { control: 'text', table: { type: { summary: 'string' } } },
-    isLabelVisuallyHidden: {
-      control: 'boolean',
-      table: { type: { summary: 'boolean' } },
-    },
     name: { control: 'text', table: { type: { summary: 'string' } } },
     className: { control: 'text' },
     errorText: { control: 'text' },
