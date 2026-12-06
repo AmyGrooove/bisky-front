@@ -44,4 +44,9 @@
 
 .hintText {
   color: var(--color-light-deepest);
+  @include text-style(12);
+}
+
+.label {
+  @include text-style(16, 700);
 }

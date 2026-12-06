@@ -28,14 +28,12 @@ const GlobalError = (props: IGlobalErrorProps) => {
             gap={16}
           >
             <Box alignItems="center" gap={12}>
-              <Text fontSize={32} render={<h1 />} weight={700}>
+              <Text className={st.title} render={<h1 />}>
                 {text.pages.serverError.title}
               </Text>
-              <Text className={st.code} fontSize={32} weight={700}>
-                500
-              </Text>
+              <Text className={st.code}>500</Text>
             </Box>
-            <Text fontSize={20} render={<p />}>
+            <Text className={st.description} render={<p />}>
               {text.pages.serverError.description}
             </Text>
             <Button

@@ -26,12 +26,10 @@ const Forbidden = () => {
         gap={16}
       >
         <Box alignItems="center" gap={12}>
-          <Text fontSize={32} render={<h1 />} weight={700}>
+          <Text className={st.title} render={<h1 />}>
             {text.pages.forbidden.title}
           </Text>
-          <Text className={st.code} fontSize={32} weight={700}>
-            403
-          </Text>
+          <Text className={st.code}>403</Text>
         </Box>
         <Button className={st.button} onClick={handleGoToMainClick} size="big">
           {text.pages.forbidden.goToMain}

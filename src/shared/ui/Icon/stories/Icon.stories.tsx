@@ -4,6 +4,7 @@ import { Text } from '@shared/ui/Text'
 import { Icon } from '../core/Icon'
 import { ICON_COMPONENTS } from '../static/ICON_COMPONENTS'
 import type { TIconName } from '../types/TIconName'
+import st from './IconStories.module.scss'
 
 const iconNames = Object.keys(ICON_COMPONENTS) as TIconName[]
 
@@ -79,7 +80,7 @@ const AllIcons: TStory = {
               style={{ width: 80 }}
             >
               <Icon name={iconName} size={args.size} />
-              <Text fontSize={12}>{iconName}</Text>
+              <Text className={st.iconName}>{iconName}</Text>
             </Box>
           )
         })}

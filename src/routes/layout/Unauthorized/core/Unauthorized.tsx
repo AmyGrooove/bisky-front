@@ -26,12 +26,10 @@ const Unauthorized = () => {
         gap={16}
       >
         <Box alignItems="center" gap={12}>
-          <Text fontSize={32} render={<h1 />} weight={700}>
+          <Text className={st.title} render={<h1 />}>
             {text.pages.unauthorized.title}
           </Text>
-          <Text className={st.code} fontSize={32} weight={700}>
-            401
-          </Text>
+          <Text className={st.code}>401</Text>
         </Box>
         <Button className={st.button} onClick={handleAuthorizeClick} size="big">
           {text.pages.unauthorized.authorize}

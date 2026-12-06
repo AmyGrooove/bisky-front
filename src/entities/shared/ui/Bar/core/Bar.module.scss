@@ -36,3 +36,7 @@
     color: var(--color-light-lightest);
   }
 }
+
+.linkText {
+  @include text-style(12);
+}

@@ -3,7 +3,6 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 
   &_disabled {
     pointer-events: none;
@@ -18,11 +17,23 @@
         border-color: transparent;
       }
     }
+  }
 
-    .hintText {
+  .hintText {
+    margin-block-start: 4px;
+    color: var(--color-light-deepest);
+    @include text-style(12);
+
+    &.hintText_error {
       color: var(--color-system-error);
     }
   }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .control {
@@ -75,8 +86,4 @@
     color: var(--color-light-lightest);
     background-color: var(--color-accent-deepest);
   }
-}
-
-.hintText {
-  color: var(--color-light-deepest);
 }

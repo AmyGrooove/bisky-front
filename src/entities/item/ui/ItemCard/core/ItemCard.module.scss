@@ -107,7 +107,7 @@
   flex: 1;
   min-inline-size: 0;
   overflow-wrap: anywhere;
-  @include text-style(12);
+  @include text-style(12, 700);
 }
 
 .edit {
@@ -157,4 +157,8 @@
       }
     }
   }
+}
+
+.badgeText {
+  @include text-style(12);
 }

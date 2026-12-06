@@ -22,7 +22,7 @@ const SectionLabel = (props: ISectionLabelProps) => {
       </Button>
       <div className={st.heading}>
         {!isNil(icon) && <Icon name={icon} size={24} />}
-        <Text className={st.title} fontSize={24} render={<h2 />} weight={700}>
+        <Text className={st.title} render={<h2 />}>
           {children}
         </Text>
       </div>

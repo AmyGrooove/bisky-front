@@ -33,16 +33,11 @@ const Switch = (props: ISwitchProps) => {
         <SwitchPrimitive.Thumb className={st.thumb} />
       </SwitchPrimitive.Root>
       <span className={st.content}>
-        <Text maxLines={2} weight={700} render={<span />}>
+        <Text className={st.label} maxLines={2} render={<span />}>
           {label}
         </Text>
         {!isNil(hintText) && (
-          <Text
-            className={st.hintText}
-            fontSize={12}
-            maxLines={2}
-            render={<span />}
-          >
+          <Text className={st.hintText} maxLines={2} render={<span />}>
             {hintText}
           </Text>
         )}

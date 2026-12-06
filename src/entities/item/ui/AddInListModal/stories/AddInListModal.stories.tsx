@@ -17,6 +17,7 @@ import { Text } from '@shared/ui/Text'
 import { AddInListModal } from '..'
 import type { IAddInListModalProps } from '..'
 import { LIBRARY_STATUSES } from '../static/LIBRARY_STATUSES'
+import st from './AddInListModalStories.module.scss'
 
 const DEMO_VIEWER = {
   userItemId: '000000000000000000000002',
@@ -132,7 +133,7 @@ const LibraryStates: TStory = {
         render={<section />}
         style={{ flex: '1 1 16rem', minWidth: 0 }}
       >
-        <Text render={<h3 />} weight={700}>
+        <Text className={st.heading} render={<h3 />}>
           Нет записи
         </Text>
         <StoryPreview {...args} viewer={null} />
@@ -143,7 +144,7 @@ const LibraryStates: TStory = {
         render={<section />}
         style={{ flex: '1 1 16rem', minWidth: 0 }}
       >
-        <Text render={<h3 />} weight={700}>
+        <Text className={st.heading} render={<h3 />}>
           Есть запись
         </Text>
         <StoryPreview {...args} viewer={DEMO_VIEWER} />

@@ -53,7 +53,7 @@ const Menu = (props: IMenuProps) => {
                     {!isNil(icon) && (
                       <Icon className={st.icon} name={icon} size={20} />
                     )}
-                    <Text className={st.label} render={<span />} weight={700}>
+                    <Text className={st.label} render={<span />}>
                       {label}
                     </Text>
                   </Item>

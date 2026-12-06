@@ -40,7 +40,7 @@ const NoAuthorizeModal = (props: TNoAuthorizeModalProps) => {
               {text.noAuthorizeModal.actions.register}
             </Text>
           </Button>
-          <Text className={st.error} render={<p role="alert" />}>
+          <Text className={st.error} render={<p />}>
             {errorMessage}
           </Text>
         </>
@@ -50,13 +50,13 @@ const NoAuthorizeModal = (props: TNoAuthorizeModalProps) => {
             {text.noAuthorizeModal.messages.saveCredentials}
           </Text>
           <dl className={st.credentials}>
-            <Text fontSize={12} render={<dt />}>
+            <Text className={st.credentialLabel} render={<dt />}>
               {text.authModal.fields.username}
             </Text>
-            <Text render={<dd />} weight={700}>
+            <Text className={st.username} render={<dd />}>
               {registration.username}
             </Text>
-            <Text fontSize={12} render={<dt />}>
+            <Text className={st.credentialLabel} render={<dt />}>
               {text.authModal.fields.accessCode}
             </Text>
             <Text className={st.code} render={<dd />}>

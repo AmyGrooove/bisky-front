@@ -41,7 +41,7 @@ const Header = () => {
         </div>
       ) : (
         <Button onClick={handleSignIn} size="big">
-          <Text fontSize={20} render={<span />} weight={700}>
+          <Text className={st.signInLabel} render={<span />}>
             {text.authModal.actions.signIn}
           </Text>
         </Button>

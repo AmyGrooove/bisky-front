@@ -87,7 +87,7 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
   color: var(--color-accent-lightest);
-  @include text-style(null, 700);
+  @include text-style(16, 700);
 }
 
 .hint {

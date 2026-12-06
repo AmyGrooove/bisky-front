@@ -105,6 +105,7 @@
 
 .count {
   color: var(--color-light-deep);
+  @include text-style(12);
 }
 
 .viewerRating {
@@ -118,4 +119,8 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.badgeText {
+  @include text-style(12);
 }

@@ -27,12 +27,7 @@ const CircleViews = (props: ICircleViewsProps) => {
 
   return (
     <figure className={cn(st.root, st[`root_${variant}`], className)}>
-      <Text
-        className={st.caption}
-        fontSize={variant === 'small' ? 24 : 40}
-        render={<figcaption />}
-        weight={700}
-      >
+      <Text className={st.caption} render={<figcaption />}>
         <Text className={st.visuallyHidden} render={<span />}>
           {caption}
         </Text>

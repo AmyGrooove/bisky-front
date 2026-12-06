@@ -16,8 +16,17 @@
   padding: 4px;
   border-radius: var(--border-radius-12);
   background-color: var(--color-system-error);
+  @include text-style(32, 700);
 }
 
 .button {
   width: 100%;
+}
+
+.title {
+  @include text-style(32, 700);
+}
+
+.description {
+  @include text-style(20);
 }

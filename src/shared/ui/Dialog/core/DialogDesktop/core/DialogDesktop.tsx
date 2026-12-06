@@ -40,11 +40,11 @@ const DialogDesktop = (props: IDialogViewProps) => {
             >
               {!isNil(title) && (
                 <Text
-                  className={isTitleHidden ? st.titleHidden : undefined}
+                  className={cn(st.title, {
+                    [st.titleHidden]: isTitleHidden,
+                  })}
                   maxLines={2}
-                  fontSize={20}
                   render={<DialogPrimitive.Title />}
-                  weight={700}
                 >
                   {title}
                 </Text>

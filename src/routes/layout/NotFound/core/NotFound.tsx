@@ -27,14 +27,12 @@ const NotFound = () => {
         gap={16}
       >
         <Box alignItems="center" gap={12}>
-          <Text fontSize={32} render={<h1 />} weight={700}>
+          <Text className={st.title} render={<h1 />}>
             {text.pages.notFound.title}
           </Text>
-          <Text className={st.code} fontSize={32} weight={700}>
-            404
-          </Text>
+          <Text className={st.code}>404</Text>
         </Box>
-        <Text fontSize={20} render={<p />}>
+        <Text className={st.description} render={<p />}>
           {text.pages.notFound.description}
         </Text>
         <Attachment className={st.image} src="" />

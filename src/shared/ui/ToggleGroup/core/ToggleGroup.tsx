@@ -23,7 +23,7 @@ const ToggleGroup = (props: IToggleGroupProps) => {
   return (
     <div className={cn(st.root, className)}>
       {!isNil(label) && (
-        <Text maxLines={2} weight={700} render={<span />}>
+        <Text className={st.label} maxLines={2} render={<span />}>
           {label}
         </Text>
       )}
@@ -57,12 +57,7 @@ const ToggleGroup = (props: IToggleGroupProps) => {
         })}
       </ToggleGroupPrimitive>
       {!isNil(hintText) && (
-        <Text
-          className={st.hintText}
-          fontSize={12}
-          maxLines={2}
-          render={<span />}
-        >
+        <Text className={st.hintText} maxLines={2} render={<span />}>
           {hintText}
         </Text>
       )}

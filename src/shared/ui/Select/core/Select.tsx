@@ -2,6 +2,7 @@ import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Icon } from '@shared/ui/Icon'
+import { Reveal } from '@shared/ui/Reveal'
 import { Text } from '@shared/ui/Text'
 import { useSelect } from './useSelect'
 import st from './Select.module.scss'
@@ -38,8 +39,8 @@ const Select = (props: ISelectProps) => {
         value={value}
       >
         {!isNil(label) && (
-          <SelectPrimitive.Label>
-            <Text maxLines={2} weight={700} render={<span />}>
+          <SelectPrimitive.Label className={st.label}>
+            <Text className={st.labelText} maxLines={2} render={<span />}>
               {label}
             </Text>
           </SelectPrimitive.Label>
@@ -97,16 +98,17 @@ const Select = (props: ISelectProps) => {
           </SelectPrimitive.Positioner>
         </SelectPrimitive.Portal>
       </SelectPrimitive.Root>
-      {!isNil(messageText) && (
-        <Text
-          className={st.hintText}
-          fontSize={12}
-          maxLines={2}
-          render={<span />}
-        >
-          {messageText}
-        </Text>
-      )}
+      <Reveal>
+        {!isNil(messageText) && (
+          <Text
+            className={cn(st.hintText, { [st.hintText_error]: isError })}
+            maxLines={2}
+            render={<span />}
+          >
+            {messageText}
+          </Text>
+        )}
+      </Reveal>
     </div>
   )
 }

@@ -19,6 +19,7 @@
 
   .copyright {
     color: var(--color-light-deepest);
+    @include text-style(12);
   }
 }
 

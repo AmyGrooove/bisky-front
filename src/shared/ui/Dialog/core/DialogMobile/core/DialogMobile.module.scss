@@ -106,8 +106,9 @@
 
   &_compact {
     .content {
-      width: min(100%, 340px);
-      margin-inline: auto;
+      align-self: center;
+      width: min(calc(100% + 8px), 348px);
+      margin-inline: 0;
     }
   }
 
@@ -144,11 +145,17 @@
 }
 
 .content {
+  margin-block-start: -4px;
+  margin-inline: -4px;
+  padding: 4px 4px 40px;
   overflow-y: auto;
-  padding-bottom: 40px;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+.title {
+  @include text-style(20, 700);
 }

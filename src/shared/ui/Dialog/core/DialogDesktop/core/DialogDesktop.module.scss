@@ -100,5 +100,11 @@
 }
 
 .content {
+  margin: -4px;
+  padding: 4px;
   overflow-y: auto;
+}
+
+.title {
+  @include text-style(20, 700);
 }

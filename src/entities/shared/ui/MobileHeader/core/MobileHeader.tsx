@@ -32,7 +32,7 @@ const MobileHeader = () => {
         onOpenChange={handleMenuOpenChange}
       >
         <span className={st.trigger}>
-          <Text fontSize={20} render={<span />} weight={700}>
+          <Text className={st.menuLabel} render={<span />}>
             {text.mobileHeader.home}
           </Text>
           <Icon name={chevron} size={20} />

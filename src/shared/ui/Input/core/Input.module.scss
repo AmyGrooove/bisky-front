@@ -3,7 +3,6 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 
   &_disabled {
     pointer-events: none;
@@ -18,8 +17,14 @@
         border-color: transparent;
       }
     }
+  }
 
-    .hintText {
+  .hintText {
+    margin-block-start: 4px;
+    color: var(--color-light-deepest);
+    @include text-style(12);
+
+    &.hintText_error {
       color: var(--color-system-error);
     }
   }
@@ -77,9 +82,14 @@
   background-color: transparent;
   color: var(--color-light-lightest);
   width: 100%;
+  @include text-style(16);
 
   &::placeholder {
     color: var(--color-light-deepest);
+  }
+
+  &:focus::placeholder {
+    color: transparent;
   }
 
   &:-webkit-autofill {
@@ -93,6 +103,6 @@
   }
 }
 
-.hintText {
-  color: var(--color-light-deepest);
+.label {
+  @include text-style(16, 700);
 }

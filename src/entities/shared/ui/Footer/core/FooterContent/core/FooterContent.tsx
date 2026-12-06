@@ -16,7 +16,7 @@ const FooterContent = (props: IFooterContentProps) => {
     <footer className={st.root}>
       <div className={st.brand}>
         <MiniLogo size="small" />
-        <Text className={st.copyright} fontSize={12} render={<small />}>
+        <Text className={st.copyright} render={<small />}>
           {text.footer.copyright({
             brand: text.brand.name,
             year: copyrightYear,

@@ -29,3 +29,11 @@
     position: absolute;
   }
 }
+
+.credentialLabel {
+  @include text-style(12);
+}
+
+.username {
+  @include text-style(16, 700);
+}

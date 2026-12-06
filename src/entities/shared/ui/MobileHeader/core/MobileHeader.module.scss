@@ -50,3 +50,7 @@
     outline-offset: 2px;
   }
 }
+
+.menuLabel {
+  @include text-style(20, 700);
+}

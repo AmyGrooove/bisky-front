@@ -39,7 +39,7 @@ const CollectionCard = (props: ICollectionCardProps) => {
           {!isNil(averageRating) && (
             <Badge size={badgeSize} variant="secondary">
               <Icon name="star" size={12} />
-              <Text fontSize={12} render={<span />}>
+              <Text className={st.badgeText} render={<span />}>
                 <Text className={st.accessibleLabel} render={<span />}>
                   {text.collection.card.averageRating}
                 </Text>
@@ -67,14 +67,14 @@ const CollectionCard = (props: ICollectionCardProps) => {
               </Link>
             )}
           </Text>
-          <Text className={st.count} fontSize={12}>
+          <Text className={st.count}>
             {text.collection.card.itemCount({ count: itemCount })}
           </Text>
         </div>
       </div>
       {!isNil(viewerRating) && (
         <Badge className={st.viewerRating} size={badgeSize} variant="outlined">
-          <Text fontSize={12} render={<span />}>
+          <Text className={st.badgeText} render={<span />}>
             {text.collection.card.viewerRating} {viewerRating}
           </Text>
         </Badge>

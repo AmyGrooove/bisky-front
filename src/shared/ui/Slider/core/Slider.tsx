@@ -1,6 +1,7 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
+import { Reveal } from '@shared/ui/Reveal'
 import { Text } from '@shared/ui/Text'
 import { useSlider } from './useSlider'
 import st from './Slider.module.scss'
@@ -29,7 +30,7 @@ const Slider = (props: ISliderProps) => {
       })}
     >
       {!isNil(label) && (
-        <Text maxLines={2} weight={700} render={<span />}>
+        <Text className={st.label} maxLines={2} render={<span />}>
           {label}
         </Text>
       )}
@@ -50,16 +51,17 @@ const Slider = (props: ISliderProps) => {
           <SliderPrimitive.Thumb className={st.thumb} />
         </SliderPrimitive.Control>
       </SliderPrimitive.Root>
-      {!isNil(messageText) && (
-        <Text
-          className={st.hintText}
-          fontSize={12}
-          maxLines={2}
-          render={<span />}
-        >
-          {messageText}
-        </Text>
-      )}
+      <Reveal>
+        {!isNil(messageText) && (
+          <Text
+            className={cn(st.hintText, { [st.hintText_error]: isError })}
+            maxLines={2}
+            render={<span />}
+          >
+            {messageText}
+          </Text>
+        )}
+      </Reveal>
     </div>
   )
 }

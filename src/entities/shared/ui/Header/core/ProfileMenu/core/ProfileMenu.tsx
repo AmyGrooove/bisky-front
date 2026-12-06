@@ -26,11 +26,7 @@ const ProfileMenu = (props: IProfileMenuProps) => {
       align="end"
       content={
         <div className={st.panel}>
-          <Text
-            className={st.username}
-            render={<PopoverPrimitive.Title />}
-            weight={700}
-          >
+          <Text className={st.username} render={<PopoverPrimitive.Title />}>
             {username}
           </Text>
           <Button onClick={() => void handleCopyUsername()} variant="ghost">
@@ -54,7 +50,7 @@ const ProfileMenu = (props: IProfileMenuProps) => {
           fallbackIcon="user"
           src={avatarUrl}
         />
-        <Text className={st.name} render={<span />} weight={700}>
+        <Text className={st.name} render={<span />}>
           {displayName}
         </Text>
         <Icon name="chevronDown" size={16} />

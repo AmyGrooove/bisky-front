@@ -45,14 +45,14 @@ const ItemCard = (props: IItemCardProps) => {
           {!isNil(badges.rating) && (
             <Badge className={st.rating} size={badges.size} variant="secondary">
               <Icon name="star" size={12} />
-              <Text fontSize={12} render={<span />}>
+              <Text className={st.badgeText} render={<span />}>
                 {badges.rating}
               </Text>
             </Badge>
           )}
         </div>
         <div className={st.caption}>
-          <Text className={st.title} maxLines={2} weight={700}>
+          <Text className={st.title} maxLines={2}>
             {title}
           </Text>
           <Button
@@ -73,14 +73,14 @@ const ItemCard = (props: IItemCardProps) => {
       <div className={st.badges}>
         {!isNil(badges.episodeProgress) && (
           <Badge size={badges.size}>
-            <Text fontSize={12} render={<span />}>
+            <Text className={st.badgeText} render={<span />}>
               {badges.episodeProgress}
             </Text>
           </Badge>
         )}
         {!isNil(badges.status) && (
           <Badge size={badges.size} variant="secondary">
-            <Text fontSize={12} render={<span />}>
+            <Text className={st.badgeText} render={<span />}>
               {text.userItem.status[badges.status]}
             </Text>
           </Badge>
@@ -88,14 +88,14 @@ const ItemCard = (props: IItemCardProps) => {
         {!isNil(badges.repeatCount) && (
           <Badge size={badges.size} variant="secondary">
             <Icon name="history" size={12} />
-            <Text fontSize={12} render={<span />}>
+            <Text className={st.badgeText} render={<span />}>
               {badges.repeatCount}
             </Text>
           </Badge>
         )}
         {!isNil(badges.relation) && (
           <Badge size={badges.size} variant="outlined">
-            <Text fontSize={12} render={<span />}>
+            <Text className={st.badgeText} render={<span />}>
               {badges.relation}
             </Text>
           </Badge>

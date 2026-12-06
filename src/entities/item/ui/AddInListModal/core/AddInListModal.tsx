@@ -6,6 +6,7 @@ import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
 
 import { useAddInListModal } from './useAddInListModal'
+import st from './AddInListModal.module.scss'
 import type { IAddInListModalProps } from '../types/IAddInListModalProps'
 
 const AddInListModal = (props: IAddInListModalProps) => {
@@ -30,9 +31,7 @@ const AddInListModal = (props: IAddInListModalProps) => {
   if (isLoadError) {
     return (
       <Box alignItems="start" flexDirection="column" gap={12}>
-        <Text render={<p role="alert" />}>
-          {text.item.addInListModal.loadError}
-        </Text>
+        <Text render={<p />}>{text.item.addInListModal.loadError}</Text>
         <Button
           isLoading={isRetrying}
           onClick={handleRetry}
@@ -66,7 +65,7 @@ const AddInListModal = (props: IAddInListModalProps) => {
       {!isNil(currentStatusLabel) && (
         <Box alignItems="baseline" flexWrap="wrap" gap={8}>
           <Text>{text.item.addInListModal.currentStatus}</Text>
-          <Text weight={700}>{currentStatusLabel}</Text>
+          <Text className={st.currentStatus}>{currentStatusLabel}</Text>
         </Box>
       )}
       {!isEmptyArray(statusOptions) ? (

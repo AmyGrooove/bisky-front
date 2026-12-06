@@ -45,4 +45,5 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  @include text-style(24, 700);
 }

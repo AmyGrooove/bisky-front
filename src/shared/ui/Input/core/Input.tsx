@@ -2,6 +2,7 @@ import { Input as InputPrimitive } from '@base-ui/react/input'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Icon } from '@shared/ui/Icon'
+import { Reveal } from '@shared/ui/Reveal'
 import { Text } from '@shared/ui/Text'
 import { useInput } from './useInput'
 import st from './Input.module.scss'
@@ -37,11 +38,10 @@ const Input = (props: IInputProps) => {
       <label className={st.field}>
         {!isNil(label) && (
           <Text
-            className={
-              isLabelVisuallyHidden ? st.labelVisuallyHidden : undefined
-            }
+            className={cn(st.label, {
+              [st.labelVisuallyHidden]: isLabelVisuallyHidden,
+            })}
             maxLines={2}
-            weight={700}
             render={<span />}
           >
             {label}
@@ -64,16 +64,17 @@ const Input = (props: IInputProps) => {
           />
         </span>
       </label>
-      {!isNil(messageText) && (
-        <Text
-          className={st.hintText}
-          fontSize={12}
-          maxLines={2}
-          render={<span role={isError ? 'alert' : undefined} />}
-        >
-          {messageText}
-        </Text>
-      )}
+      <Reveal>
+        {!isNil(messageText) && (
+          <Text
+            className={cn(st.hintText, { [st.hintText_error]: isError })}
+            maxLines={2}
+            render={<span />}
+          >
+            {messageText}
+          </Text>
+        )}
+      </Reveal>
     </div>
   )
 }

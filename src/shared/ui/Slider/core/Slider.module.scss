@@ -3,7 +3,6 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 
   &_disabled {
     pointer-events: none;
@@ -18,8 +17,19 @@
     .thumb {
       background-color: var(--color-system-error);
     }
+  }
 
-    .hintText {
+  .label {
+    margin-block-end: 4px;
+    @include text-style(16, 700);
+  }
+
+  .hintText {
+    margin-block-start: 4px;
+    color: var(--color-light-deepest);
+    @include text-style(12);
+
+    &.hintText_error {
       color: var(--color-system-error);
     }
   }
@@ -84,8 +94,4 @@
       (ease-in-out, ease-in-out, linear)
     );
   }
-}
-
-.hintText {
-  color: var(--color-light-deepest);
 }

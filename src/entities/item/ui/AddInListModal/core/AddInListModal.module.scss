@@ -1,0 +1,5 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.currentStatus {
+  @include text-style(16, 700);
+}

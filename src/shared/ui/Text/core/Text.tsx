@@ -24,8 +24,8 @@ const Text = (props: ITextProps) => {
       children,
       className: cn(
         st.root,
-        !isNil(fontSize) && st[`root_fontSize_${fontSize}`],
-        !isNil(weight) && st[`root_weight_${weight}`],
+        { [st[`root_fontSize_${fontSize}`]]: !isNil(fontSize) },
+        { [st[`root_weight_${weight}`]]: !isNil(weight) },
         className,
         { [st.root_clamped]: isMaxLinesEnabled },
       ),

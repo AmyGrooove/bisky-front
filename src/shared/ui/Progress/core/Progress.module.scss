@@ -17,6 +17,7 @@
 
     .hint {
       color: var(--color-system-error);
+      @include text-style(12);
     }
   }
 }
@@ -61,4 +62,8 @@
   100% {
     transform: translateX(260%);
   }
+}
+
+.label {
+  @include text-style(16, 700);
 }

@@ -38,10 +38,10 @@ const DialogMobile = (props: IDialogViewProps) => {
                 className={cn(st.header, { [st.header_hidden]: isTitleHidden })}
               >
                 <Text
-                  className={isTitleHidden ? st.titleHidden : undefined}
-                  fontSize={20}
+                  className={cn(st.title, {
+                    [st.titleHidden]: isTitleHidden,
+                  })}
                   render={<DrawerPrimitive.Title />}
-                  weight={700}
                   maxLines={2}
                 >
                   {title}

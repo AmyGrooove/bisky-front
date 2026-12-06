@@ -15,6 +15,10 @@
   &_small {
     --circle-size: 120px;
     --ring-width: 24px;
+
+    .caption {
+      @include text-style(24);
+    }
   }
 }
 
@@ -22,6 +26,7 @@
   z-index: 1;
   grid-area: 1 / 1;
   place-self: center;
+  @include text-style(40, 700);
 }
 
 .circle {

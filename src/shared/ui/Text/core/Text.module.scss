@@ -11,15 +11,15 @@ $font-weight-variants: 400, 700;
     @include text-style(16, 400);
   }
 
-  @each $variant in $font-size-variants {
-    &_fontSize_#{$variant} {
-      @include text-style($variant);
+  @each $variant in $font-weight-variants {
+    &_weight_#{$variant} {
+      @include text-style(16, $variant);
     }
   }
 
-  @each $variant in $font-weight-variants {
-    &_weight_#{$variant} {
-      @include text-style(null, $variant);
+  @each $variant in $font-size-variants {
+    &_fontSize_#{$variant} {
+      @include text-style($variant);
     }
   }
 

@@ -56,4 +56,5 @@
 .label {
   min-inline-size: 0;
   overflow-wrap: anywhere;
+  @include text-style(16, 700);
 }

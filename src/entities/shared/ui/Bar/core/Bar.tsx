@@ -19,7 +19,7 @@ const Bar = () => {
         href={homeHref}
       >
         <Icon name="home" size={20} />
-        <Text fontSize={12} render={<span />}>
+        <Text className={st.linkText} render={<span />}>
           {text.bar.home}
         </Text>
       </Link>

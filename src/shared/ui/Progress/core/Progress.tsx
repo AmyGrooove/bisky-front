@@ -29,7 +29,7 @@ const Progress = (props: IProgressProps) => {
     >
       {!isNil(label) && (
         <ProgressPrimitive.Label>
-          <Text maxLines={2} weight={700} render={<span />}>
+          <Text className={st.label} maxLines={2} render={<span />}>
             {label}
           </Text>
         </ProgressPrimitive.Label>
@@ -38,7 +38,7 @@ const Progress = (props: IProgressProps) => {
         <ProgressPrimitive.Indicator className={st.indicator} />
       </ProgressPrimitive.Track>
       {isMessageVisible && (
-        <Text className={st.hint} fontSize={12} maxLines={2} render={<span />}>
+        <Text className={st.hint} maxLines={2} render={<span />}>
           {message}
         </Text>
       )}
