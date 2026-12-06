@@ -3,7 +3,7 @@
     "name": "Bisky"
   },
   "authModal": {
-    "title": "Sign in",
+    "title": "Authorization",
     "resetTitle": "Reset password",
     "fields": {
       "username": "Username",

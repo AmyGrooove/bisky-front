@@ -1,33 +1,5 @@
 @use '@shared/styles/reusable.scss' as *;
 
-@keyframes slideIn {
-  0% {
-    translate: 0 100%;
-  }
-
-  50% {
-    translate: 0 -20px;
-  }
-
-  100% {
-    translate: 0 0;
-  }
-}
-
-@keyframes slideOut {
-  0% {
-    translate: 0 0;
-  }
-
-  50% {
-    translate: 0 -20px;
-  }
-
-  100% {
-    translate: 0 100%;
-  }
-}
-
 .backdrop {
   position: fixed;
   z-index: 1000;
@@ -58,7 +30,7 @@
   width: 100%;
   gap: 16px;
   max-height: 90%;
-  padding: 20px 20px 0;
+  padding: 16px 16px 32px;
   border-radius: var(--border-radius-20) var(--border-radius-20) 0 0;
   background-color: var(--color-dark-light);
   box-shadow: 0 0 32px color-alpha(var(--color-dark-deepest), medium);
@@ -107,7 +79,7 @@
   &_compact {
     .content {
       align-self: center;
-      width: min(calc(100% + 8px), 348px);
+      width: calc(100% + 8px);
       margin-inline: 0;
     }
   }
@@ -132,9 +104,8 @@
 }
 
 .content {
-  margin-block-start: -4px;
-  margin-inline: -4px;
-  padding: 4px 4px 40px;
+  margin: -4px;
+  padding: 4px;
   overflow-y: auto;
   scrollbar-width: none;
 
@@ -145,4 +116,32 @@
 
 .title {
   @include text-style(20, 700);
+}
+
+@keyframes slideIn {
+  0% {
+    translate: 0 100%;
+  }
+
+  50% {
+    translate: 0 -20px;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -20px;
+  }
+
+  100% {
+    translate: 0 100%;
+  }
 }

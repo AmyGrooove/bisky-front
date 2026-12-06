@@ -3,7 +3,7 @@
     "name": "Bisky"
   },
   "authModal": {
-    "title": "Вход",
+    "title": "Авторизация",
     "resetTitle": "Сброс пароля",
     "fields": {
       "username": "Имя пользователя",
