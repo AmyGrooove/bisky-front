@@ -13,6 +13,7 @@ const NumberInput = (props: INumberInputProps) => {
     icon,
     inputValue,
     isDisabled,
+    isPlaceholderVisibleOnFocus,
     label,
     placeholder,
     ref,
@@ -25,6 +26,7 @@ const NumberInput = (props: INumberInputProps) => {
       hintText={hintText}
       icon={icon}
       isDisabled={isDisabled}
+      isPlaceholderVisibleOnFocus={isPlaceholderVisibleOnFocus}
       label={label}
       onBlur={handleBlur}
       onChange={handleChange}

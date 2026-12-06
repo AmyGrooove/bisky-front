@@ -88,8 +88,10 @@
     color: var(--color-light-deepest);
   }
 
-  &:focus::placeholder {
-    color: transparent;
+  &_hidePlaceholderOnFocus {
+    &:focus::placeholder {
+      color: transparent;
+    }
   }
 
   &:-webkit-autofill {

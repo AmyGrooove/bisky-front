@@ -17,6 +17,7 @@ const Input = (props: IInputProps) => {
     isDisabled,
     isError,
     isLabelVisuallyHidden,
+    isPlaceholderVisibleOnFocus,
     label,
     messageText,
     name,
@@ -51,7 +52,9 @@ const Input = (props: IInputProps) => {
           {!isNil(icon) && <Icon name={icon} className={st.icon} />}
           <InputPrimitive
             autoComplete={autoComplete}
-            className={st.input}
+            className={cn(st.input, {
+              [st.input_hidePlaceholderOnFocus]: !isPlaceholderVisibleOnFocus,
+            })}
             disabled={isDisabled}
             name={name}
             onBlur={onBlur}

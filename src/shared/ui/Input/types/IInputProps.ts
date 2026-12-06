@@ -13,6 +13,7 @@ interface IInputProps {
   icon?: TIconName
   isDisabled?: boolean
   isLabelVisuallyHidden?: boolean
+  isPlaceholderVisibleOnFocus?: boolean
   label?: string
   name?: string
   onBlur?: FocusEventHandler<HTMLInputElement>
