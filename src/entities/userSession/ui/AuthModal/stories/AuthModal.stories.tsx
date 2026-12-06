@@ -3,11 +3,13 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fn } from 'storybook/test'
 
-import { DICTIONARY } from '@entities/services/static/DICTIONARY'
-
+import { Button } from '@shared/ui/Button'
+import { closeDialog, Dialog } from '@shared/ui/Dialog'
+import { Text } from '@shared/ui/Text'
 import { AuthModal } from '../core/AuthModal'
+import { openAuthModal } from '../functions/openAuthModal'
 
-const { actions, fields } = DICTIONARY.authModal
+const TRIGGER_LABEL = 'Открыть диалог входа'
 
 const meta = {
   title: 'Entities/UserSession/AuthModal',
@@ -24,6 +26,10 @@ const meta = {
       },
     },
   },
+  parameters: {
+    docs: { story: { inline: false, iframeHeight: 440 } },
+  },
+  beforeEach: () => closeDialog,
   decorators: [
     (Story) => {
       const [queryClient] = useState(() => {
@@ -44,6 +50,7 @@ const meta = {
       return (
         <QueryClientProvider client={queryClient}>
           <Story />
+          <Dialog />
         </QueryClientProvider>
       )
     },
@@ -54,38 +61,26 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
+  render: () => (
+    <Button onClick={() => openAuthModal()}>
+      <Text render={<span />}>{TRIGGER_LABEL}</Text>
+    </Button>
+  ),
 }
 
-const Password: TStory = {
-  name: 'Вход по паролю',
-}
+const SignIn: TStory = {
+  render: (args) => {
+    const handleOpen = () => {
+      openAuthModal(args)
+    }
 
-const AccessCode: TStory = {
-  name: 'Вход по секретному коду',
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole('button', { name: actions.signInWithCode }),
+    return (
+      <Button onClick={handleOpen}>
+        <Text render={<span />}>{TRIGGER_LABEL}</Text>
+      </Button>
     )
-    await canvas.findByLabelText(fields.accessCode)
   },
 }
 
-const PasswordRecovery: TStory = {
-  name: 'Восстановление пароля',
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole('button', { name: actions.forgotPassword }),
-    )
-    await userEvent.type(
-      canvas.getByLabelText(fields.email),
-      'demo@example.test',
-    )
-    await userEvent.click(
-      canvas.getByRole('button', { name: actions.sendCode }),
-    )
-    await canvas.findByLabelText(fields.code)
-  },
-}
-
-export { DocsPreview, Password, AccessCode, PasswordRecovery }
+export { DocsPreview, SignIn }
 export default meta

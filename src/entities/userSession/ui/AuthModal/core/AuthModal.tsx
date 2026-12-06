@@ -1,114 +1,38 @@
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
-import { isNil } from '@shared/functions/checks/isNil'
-import { Button } from '@shared/ui/Button'
-import { Input } from '@shared/ui/Input'
-import { Text } from '@shared/ui/Text'
+import { FormProvider } from 'react-hook-form'
 
-import { useAuthModal } from './useAuthModal'
-import st from './AuthModal.module.scss'
 import type { IAuthModalProps } from '../types/IAuthModalProps'
+import { AuthEmailTab } from './AuthEmailTab'
+import { AuthNewPasswordTab } from './AuthNewPasswordTab'
+import { AuthPasswordTab } from './AuthPasswordTab'
+import { AuthResetCodeTab } from './AuthResetCodeTab'
+import { AuthStartTab } from './AuthStartTab'
+import { useAuthModal } from './useAuthModal'
 
 const AuthModal = (props: IAuthModalProps) => {
-  const text = useEntitiesText()
-  const {
-    error,
-    fields,
-    handleAccessCodeStep,
-    handlePasswordStep,
-    handleRecoverStep,
-    handleResend,
-    handleSubmit,
-    isConfirmStep,
-    isPasswordStep,
-    isResendCoolingDown,
-    isResendDisabled,
-    isResendLoading,
-    isSubmitLoading,
-    isSubmitting,
-    message,
-    submitLabel,
-  } = useAuthModal(props)
+  const { authForm, setCurrentStep, onSuccess, currentStep } =
+    useAuthModal(props)
 
   return (
-    <form className={st.root} onSubmit={handleSubmit}>
-      {!isNil(message) && (
-        <Text className={st.message} render={<output />}>
-          {message}
-        </Text>
+    <FormProvider {...authForm}>
+      {currentStep === 'start' && (
+        <AuthStartTab setCurrentStep={setCurrentStep} />
       )}
-      {fields.map(({ name, ...field }) => (
-        <Input key={name} {...field} isDisabled={isSubmitting} />
-      ))}
-      {!isNil(error) && (
-        <Text className={st.error} render={<p role="alert" />}>
-          {error}
-        </Text>
+      {currentStep === 'password' && (
+        <AuthPasswordTab
+          setCurrentStep={setCurrentStep}
+          onSuccess={onSuccess}
+        />
       )}
-      <Button
-        isDisabled={isSubmitting}
-        isLoading={isSubmitLoading}
-        type="submit"
-        variant="primary"
-      >
-        <Text render={<span />}>{submitLabel}</Text>
-      </Button>
-      {isConfirmStep && (
-        <>
-          <Button
-            isDisabled={isResendDisabled}
-            isLoading={isResendLoading}
-            onClick={handleResend}
-            variant="secondary"
-          >
-            <Text render={<span />}>{text.authModal.actions.resendCode}</Text>
-          </Button>
-          {isResendCoolingDown && (
-            <Text fontSize={12} render={<p />}>
-              {text.authModal.messages.resend}
-            </Text>
-          )}
-          <Button
-            isDisabled={isSubmitting}
-            onClick={handleRecoverStep}
-            variant="ghost"
-          >
-            <Text render={<span />}>{text.authModal.actions.changeEmail}</Text>
-          </Button>
-        </>
+      {currentStep === 'email' && (
+        <AuthEmailTab setCurrentStep={setCurrentStep} />
       )}
-      {isPasswordStep ? (
-        <>
-          <Button
-            isDisabled={isSubmitting}
-            onClick={handleAccessCodeStep}
-            variant="secondary"
-          >
-            <Text render={<span />}>
-              {text.authModal.actions.signInWithCode}
-            </Text>
-          </Button>
-          <Button
-            isDisabled={isSubmitting}
-            onClick={handleRecoverStep}
-            variant="ghost"
-          >
-            <Text render={<span />}>
-              {text.authModal.actions.forgotPassword}
-            </Text>
-          </Button>
-        </>
-      ) : (
-        <Button
-          isDisabled={isSubmitting}
-          onClick={handlePasswordStep}
-          variant="ghost"
-        >
-          <Text render={<span />}>
-            {text.authModal.actions.signInWithPassword}
-          </Text>
-        </Button>
+      {currentStep === 'resetCode' && (
+        <AuthResetCodeTab setCurrentStep={setCurrentStep} />
       )}
-    </form>
+      {currentStep === 'newPassword' && (
+        <AuthNewPasswordTab setCurrentStep={setCurrentStep} />
+      )}
+    </FormProvider>
   )
 }
 

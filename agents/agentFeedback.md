@@ -15,3 +15,4 @@
 - Use localized strings in UI props for endpoints that resolve the locale through `Accept-Language`. The [collection editor response](../src/entities/collection/api/useGetCollection/types/ICollectionResponse.ts) uses `ILanguageText` for fields returned in both languages.
 - In web collection types, put fixed string values in separate `T*.ts` literal union files and match the API schema.
 - Omit the final period in user-facing UI strings. Preserve periods between sentences and check both locale catalogs.
+- Screen reader support is deferred for the frontend for now. Keep screen-reader-specific labels, fixes, and verification out of UI changes and review action items until that work is explicitly requested.

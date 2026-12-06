@@ -1,0 +1,85 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  &_error {
+    color: var(--color-system-error);
+    animation: logoShake 400ms ease-in-out;
+  }
+
+  &_loading {
+    animation: logoPulse 1s ease-in-out infinite;
+  }
+}
+
+.header {
+  width: 100%;
+}
+
+.body {
+  width: 100%;
+}
+
+.errors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block-end: 16px;
+}
+
+.error {
+  color: var(--color-system-error);
+  text-align: center;
+  @include text-style(12);
+}
+
+.submitButton {
+  width: 100%;
+}
+
+.children {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes logoPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 20px transparent);
+  }
+
+  50% {
+    filter: drop-shadow(
+      0 0 20px color-mix(in srgb, var(--color-accent-lightest) 40%, transparent)
+    );
+  }
+}
+
+@keyframes logoShake {
+  20%,
+  60% {
+    translate: 8px;
+  }
+
+  40%,
+  80% {
+    translate: -8px;
+  }
+}
