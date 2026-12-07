@@ -76,14 +76,6 @@
     animation: slideOut 200ms ease-in-out;
   }
 
-  &_compact {
-    .content {
-      align-self: center;
-      width: calc(100% + 8px);
-      margin-inline: 0;
-    }
-  }
-
   &[hidden] {
     display: none;
   }
@@ -104,7 +96,9 @@
 }
 
 .content {
-  margin: -4px;
+  align-self: center;
+  width: calc(100% + 8px);
+  margin-block: -4px;
   padding: 4px;
   overflow-y: auto;
   scrollbar-width: none;

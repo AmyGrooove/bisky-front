@@ -1,5 +1,4 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
-import { cn } from '@shared/functions/utility/cn'
 import { isNil } from '@shared/functions/checks/isNil'
 import { Text } from '@shared/ui/Text'
 import { useDialogMobile } from './useDialogMobile'
@@ -7,14 +6,8 @@ import st from './DialogMobile.module.scss'
 import type { IDialogViewProps } from '../../../types/IDialogViewProps'
 
 const DialogMobile = (props: IDialogViewProps) => {
-  const {
-    content,
-    isOpen,
-    variant,
-    title,
-    onOpenChange,
-    onOpenChangeComplete,
-  } = useDialogMobile(props)
+  const { content, isOpen, title, onOpenChange, onOpenChangeComplete } =
+    useDialogMobile(props)
 
   return (
     <DrawerPrimitive.Root
@@ -26,11 +19,7 @@ const DialogMobile = (props: IDialogViewProps) => {
       <DrawerPrimitive.Portal keepMounted>
         <DrawerPrimitive.Backdrop className={st.backdrop} />
         <DrawerPrimitive.Viewport className={st.viewport}>
-          <DrawerPrimitive.Popup
-            className={cn(st.root, {
-              [st.root_compact]: variant === 'compact',
-            })}
-          >
+          <DrawerPrimitive.Popup className={st.root}>
             <span className={st.dragHandle} />
             {!isNil(title) && (
               <header className={st.header}>

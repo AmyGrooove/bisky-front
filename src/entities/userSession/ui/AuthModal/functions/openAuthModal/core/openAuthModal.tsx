@@ -17,7 +17,6 @@ const openAuthModal = (props: IAuthModalProps = {}) => {
 
   setDialog({
     content: <AuthModal key={dialogKey} onSuccess={handleSuccess} />,
-    variant: 'compact',
   })
 }
 

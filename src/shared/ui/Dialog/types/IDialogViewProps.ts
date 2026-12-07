@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import type { TDialogVariant } from './TDialogVariant'
 
 interface IDialogViewProps {
   content: ReactNode
@@ -7,8 +6,6 @@ interface IDialogViewProps {
   title: ReactNode
   onOpenChange: (isOpen: boolean) => void
   onOpenChangeComplete: (isOpen: boolean) => void
-
-  variant?: TDialogVariant
 }
 
 export type { IDialogViewProps }

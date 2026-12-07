@@ -8,7 +8,6 @@ const Dialog = () => {
     content,
     isMobile,
     isOpen,
-    variant,
     title,
     handleOpenChange,
     handleOpenChangeComplete,
@@ -23,7 +22,6 @@ const Dialog = () => {
           onOpenChange={handleOpenChange}
           onOpenChangeComplete={handleOpenChangeComplete}
           title={title}
-          variant={variant}
         />
       ) : (
         <DialogDesktop
@@ -32,7 +30,6 @@ const Dialog = () => {
           onOpenChange={handleOpenChange}
           onOpenChangeComplete={handleOpenChangeComplete}
           title={title}
-          variant={variant}
         />
       )}
     </div>
