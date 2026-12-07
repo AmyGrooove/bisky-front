@@ -7,19 +7,27 @@ const Dialog = () => {
   const {
     content,
     initialFocus,
+    isContentMounted,
     isMobile,
     isOpen,
     popupRef,
     title,
+    handleContentFrameRef,
     handleOpenChange,
     handleOpenChangeComplete,
   } = useDialog()
+
+  const dialogContent = isContentMounted && (
+    <div className={st.contentFrame} ref={handleContentFrameRef}>
+      <div className={st.content}>{content}</div>
+    </div>
+  )
 
   return (
     <div className={st.root}>
       {isMobile ? (
         <DialogMobile
-          content={content}
+          content={dialogContent}
           initialFocus={initialFocus}
           isOpen={isOpen}
           onOpenChange={handleOpenChange}
@@ -29,7 +37,7 @@ const Dialog = () => {
         />
       ) : (
         <DialogDesktop
-          content={content}
+          content={dialogContent}
           initialFocus={initialFocus}
           isOpen={isOpen}
           onOpenChange={handleOpenChange}

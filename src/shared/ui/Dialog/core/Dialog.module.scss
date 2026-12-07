@@ -3,3 +3,12 @@
 .root {
   display: contents;
 }
+
+.contentFrame {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.content {
+  display: flow-root;
+}

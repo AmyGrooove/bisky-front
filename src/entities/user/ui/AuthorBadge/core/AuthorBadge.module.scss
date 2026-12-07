@@ -8,7 +8,8 @@
   color: var(--color-light-lightest);
   text-decoration: none;
   width: fit-content;
-  @include interactive((background-color));
+  @include interactive();
+  @include transition(background-color);
 
   &_small {
     padding-right: 4px;

@@ -4,7 +4,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  @include interactive((background-color, border-color), '.switch');
+  @include interactive($target: '.switch');
+
+  .switch {
+    @include transition((background-color, border-color));
+  }
 }
 
 .switch {

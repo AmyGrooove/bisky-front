@@ -30,7 +30,8 @@ $size-variants: (
   min-width: max-content;
   border: 2px solid transparent;
   color: var(--color-light-lightest);
-  @include interactive((background-color, border-color, color));
+  @include interactive();
+  @include transition((background-color, border-color, color));
 
   &_size {
     @each $variantName, $variantValues in $size-variants {

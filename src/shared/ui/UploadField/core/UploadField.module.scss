@@ -56,7 +56,8 @@
   border-radius: var(--border-radius-12);
   background-color: var(--color-dark-light);
   color: var(--color-light-lightest);
-  @include interactive((background-color));
+  @include interactive();
+  @include transition(background-color);
 }
 
 .label {

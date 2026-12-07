@@ -15,7 +15,11 @@
 .option {
   display: flex;
   gap: 8px;
-  @include interactive((background-color, border-color), '.checkbox');
+  @include interactive($target: '.checkbox');
+
+  .checkbox {
+    @include transition((background-color, border-color));
+  }
 }
 
 .checkbox {

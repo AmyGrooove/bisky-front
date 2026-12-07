@@ -1,7 +1,14 @@
-@use 'sass:list';
 @use '@shared/styles/mixins/transition' as *;
 
-@mixin interactive($properties: (), $target: null) {
+@mixin interactive($target: null) {
+  $transition-properties: (
+    filter,
+    transform,
+    outline-color,
+    box-shadow,
+    opacity
+  );
+
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -10,12 +17,7 @@
     #{$target} {
       outline: 2px solid transparent;
       outline-offset: 2px;
-      @include transition(
-        list.join(
-          (filter, transform, outline-color, box-shadow, opacity),
-          $properties
-        )
-      );
+      @include transition($transition-properties);
     }
 
     &:hover #{$target} {
@@ -33,12 +35,7 @@
   } @else {
     outline: 2px solid transparent;
     outline-offset: 2px;
-    @include transition(
-      list.join(
-        (filter, transform, outline-color, box-shadow, opacity),
-        $properties
-      )
-    );
+    @include transition($transition-properties);
 
     &:hover {
       filter: brightness(1.2);

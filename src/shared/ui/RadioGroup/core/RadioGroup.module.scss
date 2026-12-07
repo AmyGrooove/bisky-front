@@ -15,7 +15,11 @@
 .option {
   display: flex;
   gap: 8px;
-  @include interactive((background-color, border-color), '.radio');
+  @include interactive($target: '.radio');
+
+  .radio {
+    @include transition((background-color, border-color));
+  }
 }
 
 .radio {

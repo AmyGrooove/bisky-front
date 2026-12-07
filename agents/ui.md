@@ -15,6 +15,8 @@
 
 Many controls adapt Base UI primitives. For example, [Box](../src/shared/ui/Box/core/Box.tsx) and Text use the `render` composition API; [Button](../src/shared/ui/Button/core/Button.tsx) disables interaction when either `isDisabled` or `isLoading` is true. [Select props](../src/shared/ui/Select/types/ISelectProps.ts) use controlled `string | null` values; [NumberInput props](../src/shared/ui/Input/hocs/NumberInput/types/INumberInputProps.ts) use `number | null`.
 
+[Text](../src/shared/ui/Text/index.ts) accepts `tags` for string children with paired tags such as `<help>…</help>`. Each tag maps to either an anchor with `href` and optional `target` and `rel`, or a button with `onClick`. Text styles both as underlined accent links with `interactive`. Strings without `tags` and JSX children render as supplied.
+
 [Dropdown](../src/shared/ui/Dropdown/index.ts) renders its child directly as the trigger. Pass a native button or another DOM element so Base UI can attach handlers and focus it. Put presentational Text inside the trigger, as in [MobileHeader](../src/entities/shared/ui/MobileHeader/core/MobileHeader.tsx).
 
 ## Dialog lifecycle

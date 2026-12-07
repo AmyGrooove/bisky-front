@@ -33,7 +33,8 @@
   color: var(--color-light-lightest);
   text-align: start;
   text-decoration: none;
-  @include interactive((background-color, color));
+  @include interactive();
+  @include transition((background-color, color));
   outline-offset: -2px;
 
   &_active {
