@@ -28,6 +28,7 @@ const AuthTab = (props: IAuthTabProps) => {
       <SectionLabel className={st.header} onBack={onBack}>
         {title}
       </SectionLabel>
+
       <MiniLogo
         size="big"
         isOnlyIcon
@@ -37,6 +38,7 @@ const AuthTab = (props: IAuthTabProps) => {
           [st.logo_error]: !isLoading && errors.length > 0,
         })}
       />
+
       <div className={st.body}>
         <Reveal>
           {errors.length > 0 && (
@@ -49,8 +51,10 @@ const AuthTab = (props: IAuthTabProps) => {
             </div>
           )}
         </Reveal>
+
         <div className={st.children}>{children}</div>
       </div>
+
       {!isNil(submitLabel) && (
         <Button
           type="submit"
@@ -62,6 +66,7 @@ const AuthTab = (props: IAuthTabProps) => {
           {submitLabel}
         </Button>
       )}
+
       {!isNil(footer) && <div className={st.footer}>{footer}</div>}
     </form>
   )

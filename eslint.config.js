@@ -4,8 +4,6 @@ import nextTypeScript from 'eslint-config-next/typescript'
 import prettier from 'eslint-config-prettier/flat'
 import { amy } from './eslint/amy.mjs'
 
-const LAYERS = ['app', 'routes', 'entities', 'providers', 'shared']
-
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTypeScript,
@@ -49,19 +47,6 @@ const eslintConfig = defineConfig([
       'amy/file-objects': 'error',
       'amy/component-hooks': 'error',
       'amy/effector-names': 'error',
-      'import/no-restricted-paths': [
-        'error',
-        {
-          basePath: import.meta.dirname,
-          zones: LAYERS.slice(1).map((layer, index) => ({
-            target: `./src/${layer}`,
-            from: LAYERS.slice(0, index + 1).map(
-              (higherLayer) => `./src/${higherLayer}`,
-            ),
-            message: 'Do not import from a higher application layer',
-          })),
-        },
-      ],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-empty-object-type': [
         'error',

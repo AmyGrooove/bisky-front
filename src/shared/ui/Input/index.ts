@@ -1,3 +1,5 @@
 export { Input } from './core/Input'
+export { InputGroup } from './hocs/InputGroup'
 export { NumberInput } from './hocs/NumberInput'
+export type { IInputGroupProps } from './hocs/InputGroup'
 export type { TInputType } from './types/TInputType'

@@ -1,0 +1,39 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:focus-within) {
+      .input {
+        @include transition(z-index, $easing: step-end);
+      }
+    }
+  }
+}
+
+.input {
+  z-index: 0;
+
+  &:not(:only-child) {
+    --input-radius: 0;
+    --input-outline-inset: 0 -2px;
+
+    &:first-child {
+      --input-radius: var(--border-radius-16) var(--border-radius-16) 0 0;
+      --input-outline-inset: -2px -2px 0;
+    }
+
+    &:last-child {
+      --input-radius: 0 0 var(--border-radius-16) var(--border-radius-16);
+      --input-outline-inset: 0 -2px -2px;
+    }
+  }
+
+  &:focus-within {
+    z-index: 1;
+  }
+}

@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useLayoutEffect } from 'react'
+import { useController, useFormContext } from 'react-hook-form'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { usePatchPasswordReset } from '@entities/user/api/usePatchPasswordReset'
 import { isString } from '@shared/functions/checks/isString'
 import { ApiError } from '@shared/static/ApiError'
+import type { IInputGroupProps } from '@shared/ui/Input'
 import { showToast } from '@shared/ui/Toast'
 
 import type { TAuthModalInput } from '../../../types/TAuthModalInput'
@@ -16,6 +17,7 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
   const text = useEntitiesText()
 
   const { mutateAsync } = usePatchPasswordReset()
+
   const {
     clearErrors,
     control,
@@ -26,7 +28,36 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
     formState: { errors, isSubmitting },
   } = useFormContext<TAuthModalInput<'newPassword'>>()
 
-  const errorMessages = [errors.root?.request?.message].filter(isString)
+  const { field: newPassword } = useController({ control, name: 'newPassword' })
+  const { field: confirmPassword } = useController({
+    control,
+    name: 'confirmPassword',
+  })
+
+  const errorMessages = [
+    errors.email?.message,
+    errors.code?.message,
+    errors.newPassword?.message,
+    errors.confirmPassword?.message,
+    errors.root?.request?.message,
+  ].filter(isString)
+
+  const inputs: IInputGroupProps['inputs'] = [
+    {
+      ...newPassword,
+      autoComplete: 'new-password',
+      isPlaceholderVisibleOnFocus: true,
+      placeholder: text.authModal.fields.newPassword,
+      type: 'password',
+    },
+    {
+      ...confirmPassword,
+      autoComplete: 'new-password',
+      isPlaceholderVisibleOnFocus: true,
+      placeholder: text.authModal.fields.confirmPassword,
+      type: 'password',
+    },
+  ]
 
   const handleReset = handleSubmit(async ({ email, code, newPassword }) => {
     try {
@@ -41,6 +72,7 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
         resetField('newPassword')
         resetField('confirmPassword')
         resetField('code')
+
         setError('code', { message: messages.resetCode })
         setCurrentStep('resetCode')
         return
@@ -59,6 +91,7 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
     resetField('confirmPassword')
     resetField('code')
     resetField('email')
+
     showToast({ title: text.authModal.messages.passwordReset, type: 'success' })
     setCurrentStep('password')
   })
@@ -74,11 +107,11 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
     setCurrentStep('resetCode')
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setFocus('newPassword')
   }, [setFocus])
 
-  return { control, errorMessages, handleBack, handleReset, isSubmitting, text }
+  return { errorMessages, handleBack, handleReset, inputs, isSubmitting, text }
 }
 
 export { useAuthNewPasswordTab }

@@ -1,5 +1,3 @@
-import { Controller } from 'react-hook-form'
-
 import { OtpInput } from '@shared/ui/OtpInput'
 
 import { AuthTab } from '../../AuthTab'
@@ -7,8 +5,15 @@ import type { IAuthResetCodeTabProps } from '../types/IAuthResetCodeTabProps'
 import { useAuthResetCodeTab } from './useAuthResetCodeTab'
 
 const AuthResetCodeTab = (props: IAuthResetCodeTabProps) => {
-  const { control, errorMessages, handleBack, handleVerify, text } =
-    useAuthResetCodeTab(props)
+  const {
+    code,
+    codeInputRef,
+    errorMessages,
+    handleBack,
+    handleCodeChange,
+    handleVerify,
+    text,
+  } = useAuthResetCodeTab(props)
 
   return (
     <AuthTab
@@ -18,17 +23,7 @@ const AuthResetCodeTab = (props: IAuthResetCodeTabProps) => {
       onSubmit={handleVerify}
       errors={errorMessages}
     >
-      <Controller
-        control={control}
-        name="code"
-        render={({ field }) => (
-          <OtpInput
-            onChange={field.onChange}
-            ref={field.ref}
-            value={field.value}
-          />
-        )}
-      />
+      <OtpInput onChange={handleCodeChange} ref={codeInputRef} value={code} />
     </AuthTab>
   )
 }

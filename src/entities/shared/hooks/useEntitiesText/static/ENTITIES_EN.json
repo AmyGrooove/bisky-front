@@ -41,14 +41,55 @@
   "noAuthorizeModal": {
     "title": "Sign in or create an account",
     "actions": {
-      "signIn": "Sign in to your account",
-      "register": "Create an account",
+      "register": "Create a temporary account",
+      "about": "What is a temporary account?",
+      "support": "Support",
       "continue": "Continue"
     },
+    "fields": {
+      "accessCode": "Access key"
+    },
     "messages": {
-      "signInRequired": "Sign in or create an account to continue",
-      "saveCredentials": "Your account is ready. Save your secret code for future sign-ins",
+      "or": "or",
+      "passwordSignIn": "Use your username and password",
+      "codeSignIn": "Use your temporary account’s access key",
+      "upgradeAccount": "If you don’t have an account yet, create a temporary one. You can make it permanent later",
+      "saveCredentials": "Your temporary account is ready. Save your access key for future sign-ins",
       "registrationError": "We couldn’t create your account. Try again"
+    },
+    "errors": {
+      "accessCode": "Enter a 32-character key using only A–Z, digits, hyphens, and underscores",
+      "loginCode": "Incorrect access key"
+    },
+    "legal": {
+      "notice": "By creating an account, you agree to the",
+      "and": "and",
+      "termsInline": "terms of service",
+      "privacyInline": "privacy policy",
+      "terms": "Terms of service",
+      "privacy": "Privacy policy",
+      "rules": "Rules"
+    },
+    "about": {
+      "title": "Temporary account",
+      "sections": {
+        "access": {
+          "title": "Full access",
+          "description": "Use a temporary account to watch anime, add titles to your favorites, and use other site features"
+        },
+        "code": {
+          "title": "Sign in with an access key",
+          "description": "You’ll receive an access key when you create an account. Save it so you can sign in again"
+        },
+        "upgrade": {
+          "title": "Make your account permanent",
+          "description": "You can add an email address and password later. Your account data will be kept"
+        },
+        "profile": {
+          "title": "Profile settings",
+          "description": "You can change your display name and avatar just as you can with a permanent account"
+        }
+      }
     }
   },
   "bar": {

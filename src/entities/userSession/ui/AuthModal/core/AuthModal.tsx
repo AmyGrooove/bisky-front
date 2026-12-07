@@ -17,18 +17,22 @@ const AuthModal = (props: IAuthModalProps) => {
       {currentStep === 'start' && (
         <AuthStartTab setCurrentStep={setCurrentStep} />
       )}
+
       {currentStep === 'password' && (
         <AuthPasswordTab
           setCurrentStep={setCurrentStep}
           onSuccess={onSuccess}
         />
       )}
+
       {currentStep === 'email' && (
         <AuthEmailTab setCurrentStep={setCurrentStep} />
       )}
+
       {currentStep === 'resetCode' && (
         <AuthResetCodeTab setCurrentStep={setCurrentStep} />
       )}
+
       {currentStep === 'newPassword' && (
         <AuthNewPasswordTab setCurrentStep={setCurrentStep} />
       )}

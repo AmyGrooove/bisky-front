@@ -4,6 +4,7 @@ interface IDialogState {
   content: ReactNode | null
   isOpen: boolean
 
+  initialFocusSelector?: string
   title?: ReactNode
 }
 

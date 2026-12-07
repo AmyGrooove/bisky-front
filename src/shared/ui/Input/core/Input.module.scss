@@ -37,6 +37,7 @@
 }
 
 .control {
+  position: relative;
   display: flex;
   align-items: center;
   width: 100%;
@@ -45,13 +46,22 @@
   padding: 8px;
   border: 2px solid transparent;
   border-radius: var(--input-radius, var(--border-radius-12));
-  outline: 2px solid transparent;
-  outline-offset: 2px;
   background-color: var(--color-dark-lightest);
   cursor: text;
-  @include transition((border-color, outline-color, background-color));
+  @include transition((border-color, background-color));
 
-  &:focus-within {
+  &::after {
+    position: absolute;
+    inset: var(--input-outline-inset, -2px);
+    border-radius: inherit;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    pointer-events: none;
+    content: '';
+    @include transition(outline-color);
+  }
+
+  &:focus-within::after {
     outline-color: var(--color-accent-lightest);
   }
 

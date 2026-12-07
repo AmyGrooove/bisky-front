@@ -6,8 +6,15 @@ import st from './DialogMobile.module.scss'
 import type { IDialogViewProps } from '../../../types/IDialogViewProps'
 
 const DialogMobile = (props: IDialogViewProps) => {
-  const { content, isOpen, title, onOpenChange, onOpenChangeComplete } =
-    useDialogMobile(props)
+  const {
+    content,
+    initialFocus,
+    isOpen,
+    popupRef,
+    title,
+    onOpenChange,
+    onOpenChangeComplete,
+  } = useDialogMobile(props)
 
   return (
     <DrawerPrimitive.Root
@@ -19,7 +26,11 @@ const DialogMobile = (props: IDialogViewProps) => {
       <DrawerPrimitive.Portal keepMounted>
         <DrawerPrimitive.Backdrop className={st.backdrop} />
         <DrawerPrimitive.Viewport className={st.viewport}>
-          <DrawerPrimitive.Popup className={st.root}>
+          <DrawerPrimitive.Popup
+            className={st.root}
+            initialFocus={initialFocus}
+            ref={popupRef}
+          >
             <span className={st.dragHandle} />
             {!isNil(title) && (
               <header className={st.header}>

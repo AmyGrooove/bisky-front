@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useController, useFormContext } from 'react-hook-form'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isString } from '@shared/functions/checks/isString'
@@ -20,7 +20,12 @@ const useAuthResetCodeTab = (props: IAuthResetCodeTabProps) => {
     formState: { errors },
   } = useFormContext<TAuthModalInput<'resetCode'>>()
 
+  const {
+    field: { onChange: handleCodeChange, ref: codeInputRef, value: code },
+  } = useController({ control, name: 'code' })
+
   const errorMessages = [errors.code?.message].filter(isString)
+
   const handleVerify = handleSubmit(() => setCurrentStep('newPassword'))
 
   const handleBack = () => {
@@ -32,7 +37,15 @@ const useAuthResetCodeTab = (props: IAuthResetCodeTabProps) => {
     setFocus('code')
   }, [setFocus])
 
-  return { control, errorMessages, handleBack, handleVerify, text }
+  return {
+    code,
+    codeInputRef,
+    errorMessages,
+    handleBack,
+    handleCodeChange,
+    handleVerify,
+    text,
+  }
 }
 
 export { useAuthResetCodeTab }

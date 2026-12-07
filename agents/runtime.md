@@ -17,7 +17,7 @@
 ## Tooling and boundaries
 
 - [next.config.ts](../next.config.ts) enables standalone output, React strict mode and typed routes. [tsconfig.json](../tsconfig.json) enables strict TypeScript and aliases for routes, entities, providers and shared.
-- [ESLint](../eslint.config.js) orders layers as `app`, `routes`, `entities`, `providers`, `shared`. A lower layer cannot import a higher one. The `entities` layer contains product API objects between `routes` and `providers`.
+- [ESLint](../eslint.config.js) checks for import cycles and self-imports.
 - The local [Amy ESLint plugin](../eslint/amy.mjs) supplies `file-objects`, `component-hooks` and `effector-names`. Ordinary source uses named exports; framework entrypoint and story exceptions are configured explicitly. Do not infer that another file is exempt.
 - [package.json](../package.json) provides `dev`, `build`, `start`, `type-check`, `storybook`, `lint:fix`, `stylelint:fix` and `format`. `type-check` runs `next typegen` before `tsc --noEmit`, so it can generate framework files. Prefer targeted `pnpm exec prettier --check <files>` for documentation-only changes.
 - [Dockerfile](../Dockerfile) builds standalone output and runs `server.js` as the node user, copying static and public assets. Its healthcheck requests `/`. This describes configuration, not a verified container run.

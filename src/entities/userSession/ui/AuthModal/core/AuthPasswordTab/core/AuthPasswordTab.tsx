@@ -1,7 +1,5 @@
-import { Controller } from 'react-hook-form'
-
 import { Button } from '@shared/ui/Button'
-import { Input } from '@shared/ui/Input'
+import { InputGroup } from '@shared/ui/Input'
 
 import { AuthTab } from '../../AuthTab'
 import type { IAuthPasswordTabProps } from '../types/IAuthPasswordTabProps'
@@ -10,12 +8,11 @@ import { useAuthPasswordTab } from './useAuthPasswordTab'
 
 const AuthPasswordTab = (props: IAuthPasswordTabProps) => {
   const {
-    control,
     errorMessages,
     handleBack,
     handleEmail,
-    handleFieldChange,
     handleLogin,
+    inputs,
     isSubmitting,
     text,
   } = useAuthPasswordTab(props)
@@ -40,41 +37,7 @@ const AuthPasswordTab = (props: IAuthPasswordTabProps) => {
         </Button>
       }
     >
-      <div className={st.fields}>
-        <Controller
-          control={control}
-          name="username"
-          render={(controller) => (
-            <Input
-              {...controller.field}
-              isPlaceholderVisibleOnFocus
-              className={st.username}
-              autoComplete="username"
-              onChange={(value) =>
-                handleFieldChange(value, controller.field.onChange)
-              }
-              placeholder={text.authModal.fields.username}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="password"
-          render={(controller) => (
-            <Input
-              {...controller.field}
-              isPlaceholderVisibleOnFocus
-              className={st.password}
-              autoComplete="current-password"
-              onChange={(value) =>
-                handleFieldChange(value, controller.field.onChange)
-              }
-              placeholder={text.authModal.fields.password}
-              type="password"
-            />
-          )}
-        />
-      </div>
+      <InputGroup inputs={inputs} />
     </AuthTab>
   )
 }

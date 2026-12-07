@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useLayoutEffect } from 'react'
+import { useController, useFormContext } from 'react-hook-form'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isString } from '@shared/functions/checks/isString'
@@ -19,19 +19,21 @@ const useAuthStartTab = (props: IAuthStartTabProps) => {
     formState: { errors },
   } = useFormContext<TAuthModalInput<'start'>>()
 
+  const { field: username } = useController({ control, name: 'username' })
+
   const errorMessages = [errors.username?.message].filter(isString)
 
   const goToPassword = handleSubmit(() => setCurrentStep('password'))
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setFocus('username')
   }, [setFocus])
 
   return {
-    control,
     errorMessages,
     goToPassword,
     text,
+    username,
   }
 }
 

@@ -1,5 +1,3 @@
-import { Controller } from 'react-hook-form'
-
 import { Input } from '@shared/ui/Input'
 
 import { AuthTab } from '../../AuthTab'
@@ -9,12 +7,12 @@ import { useAuthEmailTab } from './useAuthEmailTab'
 
 const AuthEmailTab = (props: IAuthEmailTabProps) => {
   const {
-    control,
+    emailField,
+    errorMessages,
     handleBack,
     handleEmailChange,
     handleRequestReset,
     isSubmitting,
-    requestErrors,
     text,
   } = useAuthEmailTab(props)
 
@@ -24,25 +22,18 @@ const AuthEmailTab = (props: IAuthEmailTabProps) => {
       submitLabel={text.authModal.actions.continue}
       onBack={handleBack}
       onSubmit={handleRequestReset}
-      errors={requestErrors}
+      errors={errorMessages}
       isLoading={isSubmitting}
     >
-      <Controller
-        control={control}
-        name="email"
-        render={({ field, fieldState }) => (
-          <Input
-            {...field}
-            isDisabled={isSubmitting}
-            isPlaceholderVisibleOnFocus
-            className={st.email}
-            autoComplete="email"
-            errorText={fieldState.error?.message}
-            onChange={(value) => handleEmailChange(value, field.onChange)}
-            placeholder={text.authModal.fields.email}
-            type="email"
-          />
-        )}
+      <Input
+        {...emailField}
+        isDisabled={isSubmitting}
+        isPlaceholderVisibleOnFocus
+        className={st.email}
+        autoComplete="email"
+        onChange={handleEmailChange}
+        placeholder={text.authModal.fields.email}
+        type="email"
       />
     </AuthTab>
   )

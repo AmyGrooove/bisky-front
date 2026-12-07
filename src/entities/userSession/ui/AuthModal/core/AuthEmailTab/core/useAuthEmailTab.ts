@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { useLayoutEffect } from 'react'
+import { useController, useFormContext } from 'react-hook-form'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { usePostPasswordReset } from '@entities/user/api/usePostPasswordReset'
@@ -15,6 +15,7 @@ const useAuthEmailTab = (props: IAuthEmailTabProps) => {
   const { setCurrentStep } = props
 
   const text = useEntitiesText()
+
   const { mutateAsync } = usePostPasswordReset()
 
   const {
@@ -27,14 +28,16 @@ const useAuthEmailTab = (props: IAuthEmailTabProps) => {
     formState: { errors, isSubmitting },
   } = useFormContext<TAuthModalInput<'email'>>()
 
-  const requestErrors = [errors.root?.request?.message].filter(isString)
+  const { field: emailField } = useController({ control, name: 'email' })
 
-  const handleEmailChange = (
-    value: string,
-    onChange: (value: string) => void,
-  ) => {
+  const errorMessages = [
+    errors.email?.message,
+    errors.root?.request?.message,
+  ].filter(isString)
+
+  const handleEmailChange = (value: string) => {
     clearErrors('root.request')
-    onChange(value)
+    emailField.onChange(value)
   }
 
   const handleRequestReset = handleSubmit(async ({ email }) => {
@@ -62,6 +65,7 @@ const useAuthEmailTab = (props: IAuthEmailTabProps) => {
     }
 
     setValue('email', email)
+
     showToast({ title: text.authModal.messages.confirmation, type: 'success' })
     setCurrentStep('resetCode')
   })
@@ -75,17 +79,17 @@ const useAuthEmailTab = (props: IAuthEmailTabProps) => {
     setCurrentStep('password')
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setFocus('email')
   }, [setFocus])
 
   return {
-    control,
+    emailField,
+    errorMessages,
     handleBack,
     handleEmailChange,
     handleRequestReset,
     isSubmitting,
-    requestErrors,
     text,
   }
 }

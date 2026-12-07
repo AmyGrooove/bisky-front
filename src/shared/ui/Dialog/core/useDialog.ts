@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useUnit } from 'effector-react'
 import { isNil } from '@shared/functions/checks/isNil'
 import { useViewportType } from '@shared/hooks/useViewportType'
@@ -6,12 +6,18 @@ import type { TViewportType } from '@shared/hooks/useViewportType'
 import { clearDialog, closeDialog, $dialog } from '../stores/dialogStore'
 
 const useDialog = () => {
-  const { content, isOpen, title } = useUnit($dialog)
+  const { content, initialFocusSelector, isOpen, title } = useUnit($dialog)
 
   const viewportType = useViewportType()
   const [dialogViewportType, setDialogViewportType] = useState<TViewportType>()
+  const popupRef = useRef<HTMLDivElement>(null)
 
   const isMobile = (dialogViewportType ?? viewportType) === 'mobile'
+  const initialFocus = isNil(initialFocusSelector)
+    ? undefined
+    : () =>
+        popupRef.current?.querySelector<HTMLElement>(initialFocusSelector) ??
+        null
 
   if (isOpen && isNil(dialogViewportType)) {
     setDialogViewportType(viewportType)
@@ -35,8 +41,10 @@ const useDialog = () => {
 
   return {
     content,
+    initialFocus,
     isMobile,
     isOpen,
+    popupRef,
     title,
     handleOpenChange,
     handleOpenChangeComplete,

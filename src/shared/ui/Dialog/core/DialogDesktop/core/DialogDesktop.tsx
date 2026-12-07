@@ -8,8 +8,15 @@ import st from './DialogDesktop.module.scss'
 import type { IDialogViewProps } from '../../../types/IDialogViewProps'
 
 const DialogDesktop = (props: IDialogViewProps) => {
-  const { content, isOpen, title, onOpenChange, onOpenChangeComplete } =
-    useDialogDesktop(props)
+  const {
+    content,
+    initialFocus,
+    isOpen,
+    popupRef,
+    title,
+    onOpenChange,
+    onOpenChangeComplete,
+  } = useDialogDesktop(props)
 
   return (
     <DialogPrimitive.Root
@@ -20,7 +27,11 @@ const DialogDesktop = (props: IDialogViewProps) => {
       <DialogPrimitive.Portal keepMounted>
         <DialogPrimitive.Backdrop className={st.backdrop} />
         <DialogPrimitive.Viewport className={st.viewport}>
-          <DialogPrimitive.Popup className={st.root}>
+          <DialogPrimitive.Popup
+            className={st.root}
+            initialFocus={initialFocus}
+            ref={popupRef}
+          >
             <header
               className={cn(st.header, {
                 [st.header_hidden]: isNil(title),

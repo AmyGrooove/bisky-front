@@ -6,8 +6,10 @@ import st from './Dialog.module.scss'
 const Dialog = () => {
   const {
     content,
+    initialFocus,
     isMobile,
     isOpen,
+    popupRef,
     title,
     handleOpenChange,
     handleOpenChangeComplete,
@@ -18,17 +20,21 @@ const Dialog = () => {
       {isMobile ? (
         <DialogMobile
           content={content}
+          initialFocus={initialFocus}
           isOpen={isOpen}
           onOpenChange={handleOpenChange}
           onOpenChangeComplete={handleOpenChangeComplete}
+          popupRef={popupRef}
           title={title}
         />
       ) : (
         <DialogDesktop
           content={content}
+          initialFocus={initialFocus}
           isOpen={isOpen}
           onOpenChange={handleOpenChange}
           onOpenChangeComplete={handleOpenChangeComplete}
+          popupRef={popupRef}
           title={title}
         />
       )}

@@ -12,7 +12,7 @@ This package is `bisky-front`, the Bisky frontend built with Next.js App Router,
 
 - Preserve unrelated changes and existing public contracts. Do not commit unless requested.
 - Run package commands from `apps/web`; inspect [package.json](package.json) for current scripts and dependencies. Formatting and lint scripts ending in `:fix`, and `format`, mutate files; use targeted checks for scoped work.
-- [ESLint](eslint.config.js) enforces layer direction, object structure and component hooks through local Amy rules. Read [runtime context](agents/runtime.md) for entrypoint exceptions and tooling.
+- [ESLint](eslint.config.js) checks imports and uses local Amy rules for object structure and component hooks. Read [runtime context](agents/runtime.md) for entrypoint exceptions and tooling.
 - Reuse public `index.ts` entrypoints, existing checks, UI components, dictionary values and Sass resources where suitable. Inspect each object's actual props and exports before using it.
 - Test, fixture and snapshot edits require an explicit request or accepted offer. Running, creating or modifying Storybook requires explicit authorization. Do not expose environment secrets.
 - Before editing, check [agent feedback](agents/agentFeedback.md) for notes about the affected area. When a user correction can help on future tasks, check existing project and skill guidance, then capture or update the reusable clarification there.
