@@ -7,8 +7,8 @@ import type { ITextProps } from '../types/ITextProps'
 
 const Text = (props: ITextProps) => {
   const {
-    children,
     className,
+    content,
     fontSize,
     isMaxLinesEnabled,
     ref,
@@ -21,7 +21,7 @@ const Text = (props: ITextProps) => {
     defaultTagName: 'div',
     render,
     props: {
-      children,
+      children: content,
       className: cn(
         st.root,
         { [st[`root_fontSize_${fontSize}`]]: !isNil(fontSize) },

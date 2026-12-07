@@ -1,5 +1,9 @@
-import type { IAuthDefaultStepProps } from '../../../types/IAuthDefaultStepProps'
+import { TAuthModalStep } from '../../../types/TAuthModalStep'
 
-interface IAuthPasswordTabProps extends IAuthDefaultStepProps {}
+interface IAuthPasswordTabProps {
+  setCurrentStep: (step: TAuthModalStep) => void
+
+  onSuccess?: () => void
+}
 
 export type { IAuthPasswordTabProps }

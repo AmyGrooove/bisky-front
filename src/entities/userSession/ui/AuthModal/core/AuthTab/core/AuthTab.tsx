@@ -25,9 +25,11 @@ const AuthTab = (props: IAuthTabProps) => {
 
   return (
     <form className={st.root} noValidate onSubmit={handleSubmit}>
-      <SectionLabel className={st.header} onBack={onBack}>
-        {title}
-      </SectionLabel>
+      {!isNil(title) && (
+        <SectionLabel className={st.header} onBack={onBack}>
+          {title}
+        </SectionLabel>
+      )}
 
       <MiniLogo
         size="big"

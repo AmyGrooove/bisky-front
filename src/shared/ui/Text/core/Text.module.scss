@@ -29,3 +29,15 @@ $font-weight-variants: 400, 700;
     -webkit-box-orient: vertical;
   }
 }
+
+.link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent-lightest);
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  @include interactive();
+}

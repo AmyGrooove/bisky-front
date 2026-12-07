@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { fn } from 'storybook/test'
 import { Box } from '@shared/ui/Box'
 import { Text } from '../core/Text'
 
@@ -50,6 +51,13 @@ const meta = {
         type: { summary: 'useRender.ComponentProps<"div">["render"]' },
       },
     },
+    tags: {
+      control: false,
+      description: 'Сопоставляет теги в строке со ссылками и кнопками',
+      table: {
+        type: { summary: 'Record<string, TTextTag>' },
+      },
+    },
     weight: {
       control: { type: 'radio' },
       options: [400, 700],
@@ -68,6 +76,22 @@ const DocsPreview: TStory = {
   render: () => (
     <Text>Съешь ещё этих мягких французских булок, да выпей чаю.</Text>
   ),
+}
+
+const TaggedContent: TStory = {
+  args: {
+    children:
+      'Откройте <docs>документацию Storybook</docs> или <help>попросите помощи</help>',
+    tags: {
+      docs: {
+        href: 'https://storybook.js.org/docs/',
+        target: '_blank',
+        rel: 'noreferrer',
+      },
+      help: { onClick: fn().mockName('Запрос помощи') },
+    },
+  },
+  globals: { colorTheme: 'bisky' },
 }
 
 const ClampedContent: TStory = {
@@ -128,5 +152,5 @@ const Weights: TStory = {
   },
 }
 
-export { DocsPreview, ClampedContent, FontSizes, Weights }
+export { DocsPreview, TaggedContent, ClampedContent, FontSizes, Weights }
 export default meta

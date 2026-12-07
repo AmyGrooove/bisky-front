@@ -1,7 +1,19 @@
 import type { useRender } from '@base-ui/react/use-render'
-import type { ReactNode, Ref } from 'react'
+import type { ComponentProps, MouseEventHandler, ReactNode, Ref } from 'react'
 import type { TTextFontSize } from './TTextFontSize'
 import type { TTextWeight } from './TTextWeight'
+
+type TTextTag =
+  | (Pick<ComponentProps<'a'>, 'rel' | 'target'> & {
+      href: string
+      onClick?: never
+    })
+  | {
+      href?: never
+      onClick: MouseEventHandler<HTMLButtonElement>
+      rel?: never
+      target?: never
+    }
 
 interface ITextProps {
   children: ReactNode
@@ -11,6 +23,7 @@ interface ITextProps {
   maxLines?: number
   ref?: Ref<HTMLElement>
   render?: useRender.ComponentProps<'div'>['render']
+  tags?: Record<string, TTextTag>
   weight?: TTextWeight
 }
 
