@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { within } from 'storybook/test'
 
+import { SUPPORT_EMAIL } from '@entities/shared/static/SUPPORT_EMAIL'
 import { Button } from '@shared/ui/Button'
 import { closeDialog, Dialog } from '@shared/ui/Dialog'
 import { Text } from '@shared/ui/Text'
 import { SupportModal } from '../core/SupportModal'
 import { openSupportModal } from '../functions/openSupportModal'
-import { SUPPORT_EMAIL } from '../static/SUPPORT_EMAIL'
 
 const TRIGGER_LABEL = 'Открыть поддержку'
 
 const meta = {
-  title: 'Shared/SupportModal',
+  title: 'Entities/Shared/SupportModal',
   component: SupportModal,
   tags: ['autodocs'],
   parameters: {

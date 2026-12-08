@@ -1,12 +1,13 @@
+import { SUPPORT_EMAIL } from '@entities/shared/static/SUPPORT_EMAIL'
+import { SUPPORT_SOCIALS } from '@entities/shared/static/SUPPORT_SOCIALS'
+import { Icon } from '@shared/ui/Icon'
 import { Separator } from '@shared/ui/Separator'
 import { Text } from '@shared/ui/Text'
-import { SUPPORT_EMAIL } from '../static/SUPPORT_EMAIL'
-import { SUPPORT_SOCIAL_ICONS } from '../static/SUPPORT_SOCIAL_ICONS'
 import { useSupportModal } from './useSupportModal'
 import st from './SupportModal.module.scss'
 
 const SupportModal = () => {
-  const { copyright, documents } = useSupportModal()
+  const { copyright, documents, handleSocialClick } = useSupportModal()
 
   return (
     <div className={st.root} data-color-theme="bisky">
@@ -35,11 +36,17 @@ const SupportModal = () => {
           {SUPPORT_EMAIL}
         </Text>
         <div className={st.socials}>
-          {SUPPORT_SOCIAL_ICONS.map(({ name, path, transform, fillRule }) => (
-            <svg className={st.icon} key={name} viewBox="0 0 32 32">
-              <title>{name}</title>
-              <path d={path} transform={transform} fillRule={fillRule} />
-            </svg>
+          {SUPPORT_SOCIALS.map(({ href, icon, label }) => (
+            <a
+              aria-disabled={href === '#' || undefined}
+              className={st.social}
+              href={href}
+              key={icon}
+              onClick={handleSocialClick}
+              title={label}
+            >
+              <Icon name={icon} size={32} />
+            </a>
           ))}
         </div>
       </div>

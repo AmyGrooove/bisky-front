@@ -14,4 +14,16 @@ $icon-sizes: 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48;
       height: #{$icon-size}px;
     }
   }
+
+  &_loading {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: spin 900ms linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

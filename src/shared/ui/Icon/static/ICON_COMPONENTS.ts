@@ -30,10 +30,15 @@ import {
   User,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { BoostyIcon } from '../icons/BoostyIcon'
+import { DiscordIcon } from '../icons/DiscordIcon'
 import { LoadingIcon } from '../icons/LoadingIcon'
+import { TelegramIcon } from '../icons/TelegramIcon'
+import { VkIcon } from '../icons/VkIcon'
 
 const ICON_COMPONENTS = {
   alertCircle: AlertCircle,
+  boosty: BoostyIcon,
   check: Check,
   chevronDown: ChevronDown,
   chevronLeft: ChevronLeft,
@@ -44,6 +49,7 @@ const ICON_COMPONENTS = {
   circleX: CircleX,
   cloudUpload: CloudUpload,
   copy: Copy,
+  discord: DiscordIcon,
   download: Download,
   ellipsis: Ellipsis,
   externalLink: ExternalLink,
@@ -61,8 +67,10 @@ const ICON_COMPONENTS = {
   plus: Plus,
   search: Search,
   star: Star,
+  telegram: TelegramIcon,
+  vk: VkIcon,
   x: X,
   user: User,
-} as const satisfies Record<string, LucideIcon | typeof LoadingIcon>
+} as const satisfies Record<string, LucideIcon>
 
 export { ICON_COMPONENTS }

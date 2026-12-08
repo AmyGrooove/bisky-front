@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { ROUTES } from '@routes/shared/static/ROUTES'
 
@@ -15,7 +16,13 @@ const useSupportModal = () => {
     year: new Date().getFullYear(),
   })
 
-  return { copyright, documents }
+  const handleSocialClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.currentTarget.getAttribute('href') === '#') {
+      event.preventDefault()
+    }
+  }
+
+  return { copyright, documents, handleSocialClick }
 }
 
 export { useSupportModal }

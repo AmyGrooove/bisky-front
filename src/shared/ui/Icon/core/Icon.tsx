@@ -5,13 +5,19 @@ import st from './Icon.module.scss'
 import type { IIconProps } from '../types/IIconProps'
 
 const Icon = (props: IIconProps) => {
-  const { className, IconComponent, ref, render, size } = useIcon(props)
+  const { className, IconComponent, isLoading, ref, render, size } =
+    useIcon(props)
 
   const element = useRender({
     defaultTagName: 'svg',
     render: render ?? <IconComponent />,
     props: {
-      className: cn(st.root, st[`root_size_${size}`], className),
+      className: cn(
+        st.root,
+        st[`root_size_${size}`],
+        { [st.root_loading]: isLoading },
+        className,
+      ),
       ref,
     },
   })

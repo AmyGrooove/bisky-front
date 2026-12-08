@@ -56,12 +56,11 @@
   align-items: center;
   gap: 16px;
   margin-block-start: 4px;
-  color: var(--color-light-deepest);
 }
 
-.icon {
-  display: block;
-  inline-size: 32px;
-  block-size: 32px;
-  fill: currentcolor;
+.social {
+  display: inline-flex;
+  border-radius: var(--border-radius-8);
+  color: color-mix(in srgb, var(--color-light-lightest) 60%, transparent);
+  @include interactive();
 }

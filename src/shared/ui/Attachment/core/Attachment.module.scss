@@ -15,12 +15,14 @@
   &_loaded {
     .image {
       opacity: 1;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: attachment-fade-in 200ms ease-in-out;
+      }
     }
 
-    &:has(.image:not([data-starting-style], [data-ending-style])) {
-      .skeleton {
-        opacity: 0;
-      }
+    .skeleton {
+      opacity: 0;
     }
   }
 }
@@ -29,7 +31,10 @@
   position: absolute;
   inset: 0;
   min-height: 0;
-  @include transition(opacity);
+
+  @media (prefers-reduced-motion: no-preference) {
+    @include transition(opacity);
+  }
 }
 
 .image {
@@ -39,11 +44,15 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  @include transition(opacity);
+}
 
-  &[data-starting-style],
-  &[data-ending-style] {
+@keyframes attachment-fade-in {
+  from {
     opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 

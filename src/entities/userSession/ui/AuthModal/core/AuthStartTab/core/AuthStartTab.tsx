@@ -24,16 +24,13 @@ const AuthStartTab = (props: IAuthStartTabProps) => {
           placeholder={text.authModal.fields.username}
           autoComplete="username"
         />
-
-        <Button size="big" type="submit">
-          <Icon name="keyRound" size={16} />
+        <Button size="medium" type="submit">
+          <Icon name="keyRound" size={20} />
           {text.authModal.actions.signInWithPassword}
         </Button>
       </div>
-
       <Separator />
-
-      <Button size="big" isDisabled className={st.button}>
+      <Button size="medium" isDisabled className={st.button}>
         {text.authModal.actions.soon}
       </Button>
     </AuthTab>
