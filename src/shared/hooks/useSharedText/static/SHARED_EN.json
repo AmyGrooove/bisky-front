@@ -2,6 +2,10 @@
   "common": {
     "dateNotSpecified": "No date specified"
   },
+  "copyText": {
+    "copied": "Text copied",
+    "copyError": "Couldn't copy text"
+  },
   "uploadField": {
     "choose": "Choose",
     "dropHere": "or drag a file here",

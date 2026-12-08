@@ -2,6 +2,10 @@
   "common": {
     "dateNotSpecified": "Дата не указана"
   },
+  "copyText": {
+    "copied": "Текст скопирован",
+    "copyError": "Не удалось скопировать текст"
+  },
   "uploadField": {
     "choose": "Выбрать",
     "dropHere": "или перетащить файл сюда",

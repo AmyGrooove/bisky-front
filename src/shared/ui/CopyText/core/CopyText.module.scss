@@ -1,0 +1,54 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--input-height, 40px);
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: var(--input-radius, var(--border-radius-12));
+  background-color: var(--color-dark-lightest);
+  color: var(--color-light-lightest);
+  text-align: start;
+  @include text-style(16);
+  @include interactive();
+
+  outline-offset: 4px;
+
+  .icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.fieldValue {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.value {
+  font: inherit;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent-lightest);
+  font: inherit;
+  text-align: inherit;
+  @include interactive();
+}
+
+.label {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
