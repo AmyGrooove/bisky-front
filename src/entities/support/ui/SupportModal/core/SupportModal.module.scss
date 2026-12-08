@@ -1,0 +1,67 @@
+@use '@shared/styles/reusable.scss' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.document {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 36px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-accent-deep);
+  color: var(--color-light-lightest);
+  text-align: center;
+  text-decoration: none;
+  @include interactive();
+  @include text-style(16, 700);
+}
+
+.divider {
+  margin-inline: 12px;
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.copyright {
+  color: var(--color-light-deepest);
+}
+
+.email {
+  color: var(--color-accent-lightest);
+  text-underline-offset: 2px;
+  @include interactive();
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-block-start: 4px;
+  color: var(--color-light-deepest);
+}
+
+.icon {
+  display: block;
+  inline-size: 32px;
+  block-size: 32px;
+  fill: currentcolor;
+}
