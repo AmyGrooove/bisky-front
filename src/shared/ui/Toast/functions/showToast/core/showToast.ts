@@ -6,12 +6,10 @@ import type { IToastProps } from '../../../types/IToastProps'
 const showToast = (props: IToastProps) => {
   const { action, description, id, title, type } = props
 
-  const toastData = !isNil(action)
-    ? { label: action.label, onClick: action.onClick }
-    : undefined
-
   return TOAST_MANAGER.add({
-    data: toastData,
+    data: isNil(action)
+      ? undefined
+      : { label: action.label, onClick: action.onClick },
     description,
     id,
     title,

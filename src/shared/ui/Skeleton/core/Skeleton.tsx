@@ -7,7 +7,7 @@ import type { ISkeletonProps } from '../types/ISkeletonProps'
 const Skeleton = (props: ISkeletonProps) => {
   const { className, isFlexShrinkDisabled, ref, render } = useSkeleton(props)
 
-  const element = useRender({
+  return useRender({
     defaultTagName: 'div',
     render,
     props: {
@@ -17,8 +17,6 @@ const Skeleton = (props: ISkeletonProps) => {
       ref,
     },
   })
-
-  return element
 }
 
 export { Skeleton }

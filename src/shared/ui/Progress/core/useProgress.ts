@@ -13,12 +13,10 @@ const useProgress = (props: IProgressProps) => {
     value = null,
   } = props
 
-  const isValidMax = Number.isFinite(max) && max > 0
-  const normalizedMax = isValidMax ? max : 100
-  const isValidValue = !isNil(value) && Number.isFinite(value)
+  const normalizedMax = Number.isFinite(max) && max > 0 ? max : 100
   const normalizedValue = isNil(value)
     ? null
-    : isValidValue
+    : Number.isFinite(value)
       ? Math.min(Math.max(value, 0), normalizedMax)
       : 0
   const isError = !isNil(errorText) && !isEmptyString(errorText)

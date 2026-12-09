@@ -48,21 +48,23 @@ const useMenuKeyboard = (props: IUseMenuKeyboardProps) => {
     const menuItems = Array.from(
       currentTarget.querySelectorAll<HTMLElement>('button:enabled, a[href]'),
     )
+
+    if (menuItems.length === 0) {
+      return
+    }
+
     const focusIndex = menuItems.findIndex(
       (item) => item === currentTarget.ownerDocument.activeElement,
     )
-    const lastIndex = menuItems.length - 1
     const nextIndexes = {
-      ArrowDown: focusIndex === lastIndex ? 0 : focusIndex + 1,
-      ArrowUp: focusIndex <= 0 ? lastIndex : focusIndex - 1,
+      ArrowDown: (focusIndex + 1) % menuItems.length,
+      ArrowUp: focusIndex <= 0 ? -1 : focusIndex - 1,
       Home: 0,
-      End: lastIndex,
+      End: -1,
     }
 
-    if (lastIndex >= 0) {
-      event.preventDefault()
-      menuItems.at(nextIndexes[key])?.focus()
-    }
+    event.preventDefault()
+    menuItems.at(nextIndexes[key])?.focus()
   }
 
   const resetItemFocus = () => {

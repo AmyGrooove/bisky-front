@@ -5,9 +5,7 @@ const useMergeRefs = <TElement>(
   primaryRef: RefObject<TElement | null>,
   secondaryRef?: Ref<TElement | null>,
 ) => {
-  const mergedRef = useFloatingMergeRefs<TElement>([primaryRef, secondaryRef])
-
-  return mergedRef
+  return useFloatingMergeRefs<TElement>([primaryRef, secondaryRef])
 }
 
 export { useMergeRefs }

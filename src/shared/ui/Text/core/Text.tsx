@@ -17,7 +17,7 @@ const Text = (props: ITextProps) => {
     weight,
   } = useText(props)
 
-  const element = useRender({
+  return useRender({
     defaultTagName: 'div',
     render,
     props: {
@@ -33,8 +33,6 @@ const Text = (props: ITextProps) => {
       style,
     },
   })
-
-  return element
 }
 
 export { Text }

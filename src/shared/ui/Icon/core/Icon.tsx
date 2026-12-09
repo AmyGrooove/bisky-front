@@ -8,7 +8,7 @@ const Icon = (props: IIconProps) => {
   const { className, IconComponent, isLoading, ref, render, size } =
     useIcon(props)
 
-  const element = useRender({
+  return useRender({
     defaultTagName: 'svg',
     render: render ?? <IconComponent />,
     props: {
@@ -21,8 +21,6 @@ const Icon = (props: IIconProps) => {
       ref,
     },
   })
-
-  return element
 }
 
 export { Icon }

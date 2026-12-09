@@ -35,11 +35,10 @@ const useItemCard = (props: IItemCardProps) => {
   const badgeSize: TBadgeSize = isBig ? 'medium' : 'small'
 
   const { releasedEpisodeCount, episodeCount } = series ?? {}
-  const unknownEpisodeCount = '?'
   const episodeProgress =
     isNil(releasedEpisodeCount) && isNil(episodeCount)
       ? undefined
-      : `${releasedEpisodeCount ?? unknownEpisodeCount}/${episodeCount ?? unknownEpisodeCount}`
+      : `${releasedEpisodeCount ?? '?'}/${episodeCount ?? '?'}`
 
   const isCurrentUpdate =
     statusUpdate?.itemId === itemId &&
@@ -64,8 +63,11 @@ const useItemCard = (props: IItemCardProps) => {
     repeatCount,
   }
 
-  const libraryIcon = isInLibrary ? 'check' : 'plus'
-  const editIcon: TIconName = isBig ? libraryIcon : 'ellipsis'
+  const editIcon: TIconName = !isBig
+    ? 'ellipsis'
+    : isInLibrary
+      ? 'check'
+      : 'plus'
 
   const handleEdit = () => {
     if (!isNil(onEditLibraryEntry)) {

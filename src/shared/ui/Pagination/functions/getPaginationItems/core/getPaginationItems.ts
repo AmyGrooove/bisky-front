@@ -10,9 +10,8 @@ const getPaginationItems = (props: IGetPaginationItemsProps) => {
 
   const startPage = Math.max(1, page - 2)
   const endPage = Math.min(totalPages, page + 2)
-  const visiblePagesCount = endPage - startPage + 1
   const visiblePageNumbers = Array.from(
-    { length: visiblePagesCount },
+    { length: endPage - startPage + 1 },
     (_, pageIndex) => {
       return startPage + pageIndex
     },

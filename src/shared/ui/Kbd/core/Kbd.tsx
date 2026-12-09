@@ -7,7 +7,7 @@ import type { IKbdProps } from '../types/IKbdProps'
 const Kbd = (props: IKbdProps) => {
   const { children, className, ref, render } = useKbd(props)
 
-  const element = useRender({
+  return useRender({
     defaultTagName: 'kbd',
     render,
     props: {
@@ -16,8 +16,6 @@ const Kbd = (props: IKbdProps) => {
       ref,
     },
   })
-
-  return element
 }
 
 export { Kbd }

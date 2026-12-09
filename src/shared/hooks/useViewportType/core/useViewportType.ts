@@ -23,13 +23,7 @@ const useViewportType = (): TViewportType => {
     return 'desktop'
   }
 
-  const viewportType = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  )
-
-  return viewportType
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
 export { useViewportType }

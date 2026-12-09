@@ -8,7 +8,7 @@ const Badge = (props: IBadgeProps) => {
   const { children, className, isIconOnly, ref, render, size, variant } =
     useBadge(props)
 
-  const element = useRender({
+  return useRender({
     defaultTagName: 'span',
     render,
     props: {
@@ -25,8 +25,6 @@ const Badge = (props: IBadgeProps) => {
       ref,
     },
   })
-
-  return element
 }
 
 export { Badge }

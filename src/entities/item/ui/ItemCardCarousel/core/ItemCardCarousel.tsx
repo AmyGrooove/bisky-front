@@ -17,7 +17,6 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
     className,
     data,
     gap,
-    isDraggable,
     isEmpty,
     isHeaderVisible,
     isShowingSkeletons,
@@ -69,7 +68,7 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
           )}
         </header>
       )}
-      <Carousel gap={gap} isDraggable={isDraggable} items={slides} />
+      <Carousel gap={gap} isDraggable={!isShowingSkeletons} items={slides} />
     </section>
   )
 }

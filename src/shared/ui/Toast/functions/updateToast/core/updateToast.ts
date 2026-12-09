@@ -6,12 +6,10 @@ import type { IUpdateToastProps } from '../types/IUpdateToastProps'
 const updateToast = (props: IUpdateToastProps) => {
   const { toastId, action, description, title, type } = props
 
-  const toastData = !isNil(action)
-    ? { label: action.label, onClick: action.onClick }
-    : undefined
-
   TOAST_MANAGER.update(toastId, {
-    data: toastData,
+    data: isNil(action)
+      ? undefined
+      : { label: action.label, onClick: action.onClick },
     description,
     title,
     timeout: TOAST_TYPE_TIMEOUTS[type ?? 'info'],

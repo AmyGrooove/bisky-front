@@ -47,7 +47,6 @@ const useCarousel = (props: ICarouselProps) => {
     isFocusWithin,
     isHovered,
     isNextDisabled,
-    isPreviousDisabled,
   })
 
   const isCarouselScrollable = !isPreviousDisabled || !isNextDisabled

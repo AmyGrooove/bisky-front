@@ -5,12 +5,10 @@ import type { IToastProps } from '../../../../../types/IToastProps'
 const getToastUpdateOptions = (props: IToastProps) => {
   const { action, description, title, type } = props
 
-  const toastData = !isNil(action)
-    ? { label: action.label, onClick: action.onClick }
-    : undefined
-
   return {
-    data: toastData,
+    data: isNil(action)
+      ? undefined
+      : { label: action.label, onClick: action.onClick },
     description,
     title,
     timeout: TOAST_TYPE_TIMEOUTS[type ?? 'info'],

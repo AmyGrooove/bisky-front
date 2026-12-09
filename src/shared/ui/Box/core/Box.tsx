@@ -19,7 +19,7 @@ const Box = (props: IBoxProps) => {
     style,
   } = useBox(props)
 
-  const element = useRender({
+  return useRender({
     defaultTagName: 'div',
     render,
     props: {
@@ -38,8 +38,6 @@ const Box = (props: IBoxProps) => {
       ref,
     },
   })
-
-  return element
 }
 
 export { Box }

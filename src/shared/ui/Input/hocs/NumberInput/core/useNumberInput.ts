@@ -27,8 +27,7 @@ const useNumberInput = (props: INumberInputProps) => {
   })
   const [isFocused, setIsFocused] = useState(false)
 
-  const formattedValue = formatNumberInputValue(value)
-  const displayedValue = isFocused ? inputValue : formattedValue
+  const displayedValue = isFocused ? inputValue : formatNumberInputValue(value)
 
   const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
     const numberValue = isEmptyString(inputValue) ? null : Number(inputValue)

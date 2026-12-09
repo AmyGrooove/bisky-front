@@ -23,14 +23,12 @@ const useItemCardCarousel = (props: IItemCardCarouselProps) => {
   const isShowingSkeletons = isLoading === true && isDataEmpty
   const slideLink =
     !isShowingSkeletons && link?.isSlideVisible === true ? link : undefined
-  const isDraggable = !isShowingSkeletons
   const isEmpty = isDataEmpty && !isShowingSkeletons && isNil(slideLink)
 
   return {
     className,
     data,
     gap,
-    isDraggable,
     isEmpty,
     isHeaderVisible,
     isShowingSkeletons,

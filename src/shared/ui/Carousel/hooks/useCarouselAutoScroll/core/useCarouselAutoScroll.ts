@@ -10,19 +10,17 @@ const useCarouselAutoScroll = (props: IUseCarouselAutoScrollProps) => {
     isFocusWithin,
     isHovered,
     isNextDisabled,
-    isPreviousDisabled,
   } = props
 
   const [autoScrollVersion, setAutoScrollVersion] = useState(0)
 
-  const isCarouselScrollable = !isPreviousDisabled || !isNextDisabled
-  const isAutoScrollPaused = isHovered || isFocusWithin || isDragging
   const isAutoScrollEnabled =
     !isNil(autoScrollInterval) &&
     autoScrollInterval > 0 &&
-    isCarouselScrollable &&
-    !isAutoScrollPaused &&
-    !isNextDisabled
+    !isNextDisabled &&
+    !isHovered &&
+    !isFocusWithin &&
+    !isDragging
 
   const restartAutoScroll = useCallback(() => {
     setAutoScrollVersion((currentAutoScrollVersion) => {
@@ -31,7 +29,7 @@ const useCarouselAutoScroll = (props: IUseCarouselAutoScrollProps) => {
   }, [])
 
   useEffect(() => {
-    if (isNil(emblaApi) || !isAutoScrollEnabled || isNil(autoScrollInterval)) {
+    if (isNil(emblaApi) || !isAutoScrollEnabled) {
       return
     }
 

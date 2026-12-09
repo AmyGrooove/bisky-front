@@ -6,7 +6,6 @@ interface IUseCarouselAutoScrollProps {
   isFocusWithin: boolean
   isHovered: boolean
   isNextDisabled: boolean
-  isPreviousDisabled: boolean
 
   autoScrollInterval?: number
 }
