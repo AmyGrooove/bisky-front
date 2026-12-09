@@ -1,7 +1,10 @@
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+import type { CSSProperties } from 'react'
 import type { ICircleViewsProps } from '../types/ICircleViewsProps'
 
 const useCircleViews = (props: ICircleViewsProps) => {
   const { data, className, isLoading = false, variant = 'big' } = props
+  const text = useEntitiesText()
 
   const {
     planned = 0,
@@ -11,58 +14,26 @@ const useCircleViews = (props: ICircleViewsProps) => {
     dropped = 0,
   } = data?.statusCounts ?? {}
 
-  const segments = [
-    {
-      count: planned,
-      color: '--color-accent-light',
-    },
-    {
-      count: inProgress,
-      color: '--color-specific-alpha',
-    },
-    {
-      count: onHold,
-      color: '--color-system-warning',
-    },
-    {
-      count: completed,
-      color: '--color-system-success',
-    },
-    {
-      count: dropped,
-      color: '--color-system-error',
-    },
-  ]
   const total = planned + inProgress + onHold + completed + dropped
-  const isDistributionVisible = !isLoading && total > 0
-
-  let circleGradient: string | undefined
-
-  if (isDistributionVisible) {
-    let countBefore = 0
-    const stops = segments
-      .filter((segment) => {
-        const { count } = segment
-        return count > 0
-      })
-      .map((segment) => {
-        const { color, count } = segment
-        const start = (countBefore / total) * 100
-        countBefore += count
-        const end = (countBefore / total) * 100
-
-        return `var(${color}) ${start}%, var(${color}) ${end}%`
-      })
-
-    circleGradient = `conic-gradient(${stops.join(', ')})`
-  }
+  const caption = text.item.circleViews.total({ count: total })
+  const circleStyle:
+    (CSSProperties & Record<`--${string}`, string>) | undefined =
+    !isLoading && total > 0
+      ? {
+          '--planned-end': `${(planned / total) * 100}%`,
+          '--in-progress-end': `${((planned + inProgress) / total) * 100}%`,
+          '--on-hold-end': `${((planned + inProgress + onHold) / total) * 100}%`,
+          '--completed-end': `${((planned + inProgress + onHold + completed) / total) * 100}%`,
+        }
+      : undefined
 
   return {
     className,
     variant,
     isLoading,
-    circleGradient,
+    circleStyle,
     total,
+    caption,
   }
 }
 
