@@ -10,8 +10,8 @@
   }
 }
 
-@media (width >= 768px) {
-  .menu {
+.menu {
+  @media (width >= 768px) {
     visibility: hidden;
   }
 }
@@ -22,8 +22,10 @@
   align-items: center;
   gap: 8px;
   padding-inline: 12px;
+  border: 0;
   border-radius: var(--border-radius-12);
   background-color: var(--color-dark-light);
+  color: inherit;
   cursor: pointer;
 
   &:focus-visible {

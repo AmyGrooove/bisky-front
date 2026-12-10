@@ -1,5 +1,82 @@
 @use '@shared/styles/reusable.scss' as *;
 
-.currentStatus {
-  @include text-style(16, 700);
+.root {
+  &:focus {
+    outline: none;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+
+.action.action {
+  min-width: 0;
+  height: auto;
+  min-height: 92px;
+  padding: 8px;
+  border-radius: var(--border-radius-20);
+
+  &_planned {
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent-lightest) 90%,
+      var(--color-accent-deepest)
+    );
+  }
+
+  &_inProgress {
+    background-color: var(--color-specific-alpha);
+  }
+
+  &_completed {
+    background-color: color-mix(
+      in srgb,
+      var(--color-system-success) 84%,
+      var(--color-dark-light)
+    );
+  }
+
+  &_dropped {
+    background-color: var(--color-accent-deepest);
+  }
+
+  &_remove {
+    background-color: color-mix(
+      in srgb,
+      var(--color-light-deepest) 77%,
+      var(--color-dark-light)
+    );
+  }
+
+  &_current {
+    opacity: 1;
+  }
+}
+
+.actionContent {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.actionLabel {
+  overflow-wrap: anywhere;
+  @include text-style(20, 700);
+
+  @media (width <= 380px) {
+    @include text-style(16, 700);
+  }
 }

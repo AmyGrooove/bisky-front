@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  Book,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -14,6 +15,7 @@ import {
   Ellipsis,
   ExternalLink,
   Eye,
+  EyeOff,
   Filter,
   History,
   House,
@@ -22,6 +24,8 @@ import {
   Lock,
   Loader,
   Plus,
+  Play,
+  RotateCcw,
   Search,
   Star,
   X,
@@ -38,6 +42,7 @@ import { VkIcon } from '../icons/VkIcon'
 
 const ICON_COMPONENTS = {
   alertCircle: AlertCircle,
+  book: Book,
   boosty: BoostyIcon,
   check: Check,
   chevronDown: ChevronDown,
@@ -54,6 +59,7 @@ const ICON_COMPONENTS = {
   ellipsis: Ellipsis,
   externalLink: ExternalLink,
   eye: Eye,
+  eyeOff: EyeOff,
   filter: Filter,
   history: History,
   home: House,
@@ -65,6 +71,8 @@ const ICON_COMPONENTS = {
   loader: Loader,
   loading: LoadingIcon,
   plus: Plus,
+  play: Play,
+  rotateCcw: RotateCcw,
   search: Search,
   star: Star,
   telegram: TelegramIcon,

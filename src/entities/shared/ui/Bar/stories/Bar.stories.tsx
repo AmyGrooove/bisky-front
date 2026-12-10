@@ -1,5 +1,6 @@
 import { DocsStory, Title } from '@storybook/addon-docs/blocks'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
 import { Bar } from '../core/Bar'
 
 const meta = {
@@ -7,7 +8,7 @@ const meta = {
   component: Bar,
   tags: ['autodocs'],
   globals: {
-    viewport: { value: '414-320' },
+    viewport: { value: 'mobile2', isRotated: false },
   },
   parameters: {
     layout: 'fullscreen',

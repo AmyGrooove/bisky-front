@@ -3,15 +3,13 @@
 import { Box } from '@shared/ui/Box'
 import { Text } from '@shared/ui/Text'
 import { Button } from '@shared/ui/Button'
-import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useNotFound } from './useNotFound'
 import st from './NotFound.module.scss'
 import { Attachment } from '@shared/ui/Attachment'
 
 const NotFound = () => {
-  const text = useRoutesText()
-  const { handleGoToDefaultClick } = useNotFound()
+  const { handleGoToDefaultClick, text } = useNotFound()
 
   return (
     <Box

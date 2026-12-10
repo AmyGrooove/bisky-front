@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
 import { Box } from '@shared/ui/Box'
 import { CollectionCard } from '../core/CollectionCard'
 
@@ -21,7 +22,7 @@ const meta = {
     data: {
       control: { type: 'object' },
       table: {
-        type: { summary: 'ICollectionCardData' },
+        type: { summary: 'ICollectionCardProps["data"]' },
       },
     },
     className: {
@@ -75,15 +76,17 @@ const WithViewerRating: TStory = {
 }
 
 const WithoutPoster: TStory = {
+  args: { data: { ...DEMO_COLLECTION, posterUrl: null } },
+}
+
+const WithAuthorLink: TStory = {
   args: {
     data: {
-      title: 'Будущие находки',
-      posterUrl: null,
-      author: null,
-      summary: { itemCount: 0, ratingAverage: null },
+      ...DEMO_COLLECTION,
+      author: { ...DEMO_COLLECTION.author, userId: '507f1f77bcf86cd799439011' },
     },
   },
 }
 
-export { DocsPreview, Sizes, WithViewerRating, WithoutPoster }
+export { DocsPreview, Sizes, WithViewerRating, WithoutPoster, WithAuthorLink }
 export default meta

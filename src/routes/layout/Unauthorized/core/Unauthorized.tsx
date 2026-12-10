@@ -3,14 +3,12 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useUnauthorized } from './useUnauthorized'
 import st from './Unauthorized.module.scss'
 
 const Unauthorized = () => {
-  const text = useRoutesText()
-  const { handleAuthorizeClick, handleGoToMainClick } = useUnauthorized()
+  const { handleAuthorizeClick, handleGoToMainClick, text } = useUnauthorized()
 
   return (
     <Box

@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { ItemCard } from '@entities/item/ui/ItemCard'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
@@ -7,16 +9,14 @@ import { Carousel } from '@shared/ui/Carousel'
 import { Icon } from '@shared/ui/Icon'
 import { Skeleton } from '@shared/ui/Skeleton'
 import { Text } from '@shared/ui/Text'
-import Link from 'next/link'
+import type { IItemCardCarouselProps } from '../types/IItemCardCarouselProps'
 import st from './ItemCardCarousel.module.scss'
 import { useItemCardCarousel } from './useItemCardCarousel'
-import type { IItemCardCarouselProps } from '../types/IItemCardCarouselProps'
 
 const ItemCardCarousel = (props: IItemCardCarouselProps) => {
   const {
     className,
     data,
-    gap,
     isEmpty,
     isHeaderVisible,
     isShowingSkeletons,
@@ -31,12 +31,12 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
   }
 
   const slides = isShowingSkeletons
-    ? Array.from({ length: 8 }, (_, index) => {
-        return <Skeleton className={st.skeleton} key={index} />
-      })
-    : data.map((entry) => {
-        return <ItemCard {...entry} key={entry.data.itemId} variant={variant} />
-      })
+    ? Array.from({ length: 8 }, (_, index) => (
+        <Skeleton className={st.skeleton} key={index} />
+      ))
+    : data.map((entry) => (
+        <ItemCard {...entry} key={entry.data.itemId} variant={variant} />
+      ))
 
   if (!isNil(slideLink)) {
     slides.push(
@@ -68,7 +68,11 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
           )}
         </header>
       )}
-      <Carousel gap={gap} isDraggable={!isShowingSkeletons} items={slides} />
+      <Carousel
+        gap={variant === 'big' ? 24 : 12}
+        isDraggable={!isShowingSkeletons}
+        items={slides}
+      />
     </section>
   )
 }

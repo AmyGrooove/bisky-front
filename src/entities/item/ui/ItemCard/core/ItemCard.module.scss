@@ -14,6 +14,14 @@
 
       &::after {
         @include transition(opacity);
+
+        @media (hover: hover) {
+          position: absolute;
+          inset: 0;
+          background-color: color-alpha(var(--color-dark-deepest), medium);
+          pointer-events: none;
+          content: '';
+        }
       }
     }
 
@@ -43,6 +51,22 @@
       pointer-events: auto;
       @include transition(opacity);
     }
+
+    @media (hover: hover) {
+      .main:not(:hover, :focus-within) {
+        .frame::after {
+          opacity: 0;
+        }
+
+        .edit {
+          opacity: 0;
+        }
+
+        &:has(.frame_withPoster) .title {
+          opacity: 0;
+        }
+      }
+    }
   }
 
   &_small {
@@ -59,36 +83,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-
-  @media (hover: hover) {
-    .root_big &:has(.link, .edit) {
-      .frame {
-        &::after {
-          position: absolute;
-          inset: 0;
-          background-color: color-alpha(var(--color-dark-deepest), medium);
-          pointer-events: none;
-          content: '';
-        }
-      }
-
-      &:not(:hover, :focus-within) {
-        .frame {
-          &::after {
-            opacity: 0;
-          }
-        }
-
-        .edit {
-          opacity: 0;
-        }
-
-        &:has(.frame_withPoster) .title {
-          opacity: 0;
-        }
-      }
-    }
-  }
 }
 
 .frame {
@@ -98,11 +92,11 @@
   overflow: hidden;
   border-radius: var(--border-radius-20);
   background-color: var(--color-dark-light);
+}
 
-  .poster {
-    position: absolute;
-    inset: 0;
-  }
+.poster {
+  position: absolute;
+  inset: 0;
 }
 
 .link {

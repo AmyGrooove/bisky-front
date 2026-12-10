@@ -1,8 +1,10 @@
+import { useContext } from 'react'
+
+import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 import { TEXT_LOCALE_CONTEXT } from '@shared/hooks/useText'
-import { useContext } from 'react'
-import type { TBadgeSize } from '@shared/ui/Badge'
+
 import type { ICollectionCardProps } from '../types/ICollectionCardProps'
 
 const useCollectionCard = (props: ICollectionCardProps) => {
@@ -10,6 +12,7 @@ const useCollectionCard = (props: ICollectionCardProps) => {
   const { author, posterUrl, summary, title: collectionTitle, viewer } = data
   const { itemCount, ratingAverage } = summary
 
+  const text = useEntitiesText()
   const locale = useContext(TEXT_LOCALE_CONTEXT)
 
   const authorData =
@@ -19,11 +22,8 @@ const useCollectionCard = (props: ICollectionCardProps) => {
   const authorName = author?.displayName
 
   const title = isEmptyString(collectionTitle)
-    ? undefined
+    ? text.collection.card.untitled
     : collectionTitle.trim()
-
-  const badgeSize: TBadgeSize = variant === 'big' ? 'medium' : 'small'
-
   const averageRating = ratingAverage?.toLocaleString(locale, {
     maximumFractionDigits: 1,
   })
@@ -33,11 +33,11 @@ const useCollectionCard = (props: ICollectionCardProps) => {
     authorData,
     authorName,
     averageRating,
-    badgeSize,
     className,
     href,
     itemCount,
     posterUrl,
+    text,
     title,
     variant,
     viewerRating,

@@ -5,17 +5,17 @@ import type { ICopyTextProps } from '../types/ICopyTextProps'
 const useCopyText = (props: ICopyTextProps) => {
   const { isIconVisible = true, value, variant } = props
 
-  const { copyText } = useSharedText()
+  const text = useSharedText()
 
   const copyValue = async () => {
     try {
       await navigator.clipboard.writeText(value)
     } catch {
-      showToast({ title: copyText.copyError, type: 'error' })
+      showToast({ title: text.copyText.copyError, type: 'error' })
       return
     }
 
-    showToast({ title: copyText.copied, type: 'success' })
+    showToast({ title: text.copyText.copied, type: 'success' })
   }
 
   const handleClick = () => {

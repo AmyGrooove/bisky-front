@@ -24,11 +24,10 @@ const useNoAuthorizeModal = (props: INoAuthorizeModalProps) => {
   const isRegistering = registration.isPending
   const isLoggingIn = login.isPending
   const isBusy = isRegistering || isLoggingIn
-  const { rateLimit } = text.authModal.errors
   const registrationError = registration.isError
     ? registration.error instanceof ApiError &&
       registration.error.status === 429
-      ? rateLimit
+      ? text.authModal.errors.rateLimit
       : text.noAuthorizeModal.messages.registrationError
     : undefined
 
@@ -42,7 +41,7 @@ const useNoAuthorizeModal = (props: INoAuthorizeModalProps) => {
       status === 401
         ? text.noAuthorizeModal.errors.loginCode
         : status === 429
-          ? rateLimit
+          ? text.authModal.errors.rateLimit
           : text.authModal.errors.request
   }
 

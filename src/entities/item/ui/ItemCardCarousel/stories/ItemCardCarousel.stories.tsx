@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { fn } from 'storybook/test'
+
+import { Box } from '@shared/ui/Box'
 import { ItemCardCarousel } from '../core/ItemCardCarousel'
 import type { IItemCardCarouselProps } from '../types/IItemCardCarouselProps'
 
 const onEditLibraryEntry = fn<(itemId: string) => void>()
 
-const data = [
+const DEMO_ITEMS = [
   {
     data: {
       itemId: 'night-train',
@@ -42,7 +44,7 @@ const meta = {
   component: ItemCardCarousel,
   tags: ['autodocs'],
   args: {
-    data,
+    data: DEMO_ITEMS,
     isLoading: false,
     label: 'Подборка',
     variant: 'big',
@@ -94,28 +96,21 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => <ItemCardCarousel data={data} />,
+  render: () => <ItemCardCarousel data={DEMO_ITEMS} />,
 }
 
-const Variants: TStory = {
+const Sizes: TStory = {
+  render: (args) => (
+    <Box flexDirection="column" gap={24}>
+      <ItemCardCarousel {...args} variant="big" />
+      <ItemCardCarousel {...args} variant="small" />
+    </Box>
+  ),
+}
+
+const WithCatalogueLink: TStory = {
   args: {
     link: { href: '/', label: 'На главную', isSlideVisible: true },
-  },
-  render: (args) => {
-    return (
-      <div
-        style={{
-          display: 'grid',
-          gap: 24,
-          gridTemplateColumns:
-            'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
-          maxWidth: 960,
-        }}
-      >
-        <ItemCardCarousel {...args} variant="big" />
-        <ItemCardCarousel {...args} variant="small" />
-      </div>
-    )
   },
 }
 
@@ -126,5 +121,5 @@ const Loading: TStory = {
   },
 }
 
-export { DocsPreview, Variants, Loading }
+export { DocsPreview, Sizes, WithCatalogueLink, Loading }
 export default meta

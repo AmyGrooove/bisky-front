@@ -1,6 +1,5 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button'
 import { cn } from '@shared/functions/utility/cn'
-import { useSharedText } from '@shared/hooks/useSharedText'
 import { Icon } from '@shared/ui/Icon'
 import { Text } from '@shared/ui/Text'
 import { useUploadField } from './useUploadField'
@@ -8,7 +7,6 @@ import st from './UploadField.module.scss'
 import type { IUploadFieldProps } from '../types/IUploadFieldProps'
 
 const UploadField = (props: IUploadFieldProps) => {
-  const text = useSharedText()
   const {
     accept,
     className,
@@ -20,6 +18,7 @@ const UploadField = (props: IUploadFieldProps) => {
     inputRef,
     isDisabled,
     isDragging,
+    text,
     variant,
   } = useUploadField(props)
 

@@ -77,7 +77,7 @@
     "card": {
       "untitled": "Подборка без названия",
       "itemCount": "{count, plural, one {# тайтл} few {# тайтла} many {# тайтлов} other {# тайтла}}",
-      "viewerRating": "Моя оценка"
+      "viewerRating": "Моя оценка {rating}"
     }
   },
   "footer": {
@@ -98,10 +98,15 @@
   },
   "item": {
     "addInListModal": {
-      "title": "Статус в библиотеке",
-      "currentStatus": "Текущий статус",
       "noStatuses": "Нет доступных статусов",
-      "remove": "Удалить из библиотеки",
+      "remove": "Удалить",
+      "rewatch": "Пересмотреть",
+      "actions": {
+        "planned": "В список",
+        "inProgress": "Смотрю",
+        "completed": "Просмотрел",
+        "dropped": "Бросил"
+      },
       "loading": "Загружаем статус в библиотеке…",
       "loadError": "Не удалось загрузить статус в библиотеке",
       "retry": "Попробовать ещё раз",

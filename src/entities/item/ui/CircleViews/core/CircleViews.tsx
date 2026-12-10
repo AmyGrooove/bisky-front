@@ -9,13 +9,17 @@ import st from './CircleViews.module.scss'
 import type { ICircleViewsProps } from '../types/ICircleViewsProps'
 
 const CircleViews = (props: ICircleViewsProps) => {
-  const { className, variant, isLoading, circleStyle, total, caption } =
+  const { className, variant, isLoading, circleStyle, total, text } =
     useCircleViews(props)
 
   return (
     <figure className={cn(st.root, st[`root_${variant}`], className)}>
       <Text className={st.caption} render={<figcaption />}>
-        {!isLoading && <span title={caption}>{total}</span>}
+        {!isLoading && (
+          <span title={text.item.circleViews.total({ count: total })}>
+            {total}
+          </span>
+        )}
       </Text>
       {isLoading ? (
         <Skeleton className={st.circle} />

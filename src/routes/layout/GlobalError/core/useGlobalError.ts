@@ -26,6 +26,7 @@ const useGlobalError = (props: IGlobalErrorProps) => {
   return {
     handleGoToMainClick,
     handleReloadPageClick,
+    text,
   }
 }
 

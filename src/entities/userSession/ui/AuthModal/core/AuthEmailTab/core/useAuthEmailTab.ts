@@ -44,21 +44,19 @@ const useAuthEmailTab = (props: IAuthEmailTabProps) => {
     try {
       await mutateAsync({ email })
     } catch (error) {
-      const messages = text.authModal.errors
-
       if (
         error instanceof ApiError &&
         error.code === 'BAD_REQUEST' &&
         isArray(error.details?.errors)
       ) {
-        setError('email', { message: messages.email })
+        setError('email', { message: text.authModal.errors.email })
         return
       }
 
       const message =
         error instanceof ApiError && error.status === 429
-          ? messages.rateLimit
-          : messages.request
+          ? text.authModal.errors.rateLimit
+          : text.authModal.errors.request
 
       setError('root.request', { message })
       return

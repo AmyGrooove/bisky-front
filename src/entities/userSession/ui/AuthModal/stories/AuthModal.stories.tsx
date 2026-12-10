@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useState } from 'react'
 import { fn, within } from 'storybook/test'
 
 import { Button } from '@shared/ui/Button'
@@ -21,10 +21,6 @@ const meta = {
   argTypes: {
     onSuccess: {
       control: false,
-      description: 'Вызывается после успешного входа',
-      table: {
-        type: { summary: '() => void' },
-      },
     },
   },
   parameters: {
@@ -38,12 +34,10 @@ const meta = {
         const resolveMutationOptions =
           client.defaultMutationOptions.bind(client)
 
-        client.defaultMutationOptions = (options) => {
-          return {
-            ...resolveMutationOptions(options),
-            mutationFn: () => Promise.resolve(),
-          }
-        }
+        client.defaultMutationOptions = (options) => ({
+          ...resolveMutationOptions(options),
+          mutationFn: () => Promise.resolve(),
+        })
 
         return client
       })
@@ -74,11 +68,7 @@ const getAuthDialog = async (canvasElement: HTMLElement) => {
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => (
-    <Button onClick={() => openAuthModal()}>
-      <Text render={<span />}>{TRIGGER_LABEL}</Text>
-    </Button>
-  ),
+  render: () => meta.render({}),
 }
 
 const Start = {

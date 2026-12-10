@@ -7,7 +7,8 @@ import { useSupportModal } from './useSupportModal'
 import st from './SupportModal.module.scss'
 
 const SupportModal = () => {
-  const { copyright, documents, handleSocialClick } = useSupportModal()
+  const { copyrightYear, documents, handleSocialClick, text } =
+    useSupportModal()
 
   return (
     <div className={st.root} data-color-theme="bisky">
@@ -27,7 +28,10 @@ const SupportModal = () => {
       </div>
       <div className={st.contacts}>
         <Text className={st.copyright} render={<small />}>
-          {copyright}
+          {text.footer.copyright({
+            brand: text.brand.name,
+            year: copyrightYear,
+          })}
         </Text>
         <Text
           className={st.email}

@@ -4,17 +4,13 @@ import { ROUTES } from '@routes/shared/static/ROUTES'
 
 const useSupportModal = () => {
   const text = useEntitiesText()
-  const { legal } = text.noAuthorizeModal
 
   const documents = [
-    { href: ROUTES.terms, label: legal.terms },
-    { href: ROUTES.privacy, label: legal.privacy },
-    { href: ROUTES.rules, label: legal.rules },
+    { href: ROUTES.terms, label: text.noAuthorizeModal.legal.terms },
+    { href: ROUTES.privacy, label: text.noAuthorizeModal.legal.privacy },
+    { href: ROUTES.rules, label: text.noAuthorizeModal.legal.rules },
   ]
-  const copyright = text.footer.copyright({
-    brand: text.brand.name,
-    year: new Date().getFullYear(),
-  })
+  const copyrightYear = new Date().getFullYear()
 
   const handleSocialClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.currentTarget.getAttribute('href') === '#') {
@@ -22,7 +18,7 @@ const useSupportModal = () => {
     }
   }
 
-  return { copyright, documents, handleSocialClick }
+  return { copyrightYear, documents, handleSocialClick, text }
 }
 
 export { useSupportModal }

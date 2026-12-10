@@ -1,16 +1,14 @@
 'use client'
 
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
-import { isNil } from '@shared/functions/checks/isNil'
 import { MiniLogo } from '@entities/shared/ui/MiniLogo'
+import { isNil } from '@shared/functions/checks/isNil'
 import { Text } from '@shared/ui/Text'
+import type { IFooterContentProps } from '../types/IFooterContentProps'
 import { useFooterContent } from './useFooterContent'
 import st from './FooterContent.module.scss'
-import type { IFooterContentProps } from '../types/IFooterContentProps'
 
 const FooterContent = (props: IFooterContentProps) => {
-  const text = useEntitiesText()
-  const { apiDocsHref, copyrightYear } = useFooterContent(props)
+  const { apiDocsHref, copyrightYear, text } = useFooterContent(props)
 
   return (
     <footer className={st.root}>
@@ -25,9 +23,9 @@ const FooterContent = (props: IFooterContentProps) => {
       </div>
       {!isNil(apiDocsHref) && (
         <nav>
-          <a className={st.link} href={apiDocsHref}>
-            <Text render={<span />}>{text.footer.apiDocsLabel}</Text>
-          </a>
+          <Text className={st.link} render={<a href={apiDocsHref} />}>
+            {text.footer.apiDocsLabel}
+          </Text>
         </nav>
       )}
     </footer>

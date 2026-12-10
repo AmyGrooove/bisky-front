@@ -1,7 +1,7 @@
 'use client'
 
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import Link from 'next/link'
+
 import { cn } from '@shared/functions/utility/cn'
 import { Icon } from '@shared/ui/Icon'
 import { Text } from '@shared/ui/Text'
@@ -9,8 +9,7 @@ import { useBar } from './useBar'
 import st from './Bar.module.scss'
 
 const Bar = () => {
-  const text = useEntitiesText()
-  const { homeHref, isHomeSelected } = useBar()
+  const { homeHref, isHomeSelected, text } = useBar()
 
   return (
     <nav className={st.root}>

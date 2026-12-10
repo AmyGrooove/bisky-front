@@ -1,6 +1,8 @@
 import { Primary, Title } from '@storybook/addon-docs/blocks'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { expect, screen } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
+
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { MobileHeader } from '../core/MobileHeader'
 
 const meta = {
@@ -8,7 +10,7 @@ const meta = {
   component: MobileHeader,
   tags: ['autodocs'],
   globals: {
-    viewport: { value: '390-640', isRotated: false },
+    viewport: { value: 'mobile2', isRotated: false },
   },
   parameters: {
     layout: 'fullscreen',
@@ -34,14 +36,23 @@ const DocsPreview: TStory = {
 }
 
 const OpenMenu: TStory = {
-  play: async (context) => {
-    const { canvas, userEvent } = context
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const { mobileHeader } = getEntitiesText('ru')
+    const trigger = canvas.getByRole('button', { name: mobileHeader.home })
+    trigger.focus()
+    await userEvent.keyboard('{Enter}')
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Главная' }))
-
-    const homeLink = await screen.findByRole('link', { name: 'Главная' })
+    const preview = within(canvasElement.ownerDocument.body)
+    const homeLink = await preview.findByRole('link', {
+      name: mobileHeader.home,
+    })
 
     await expect(homeLink).toHaveAttribute('href', '/')
+
+    await userEvent.keyboard('{Escape}')
+    await waitFor(async () => {
+      await expect(trigger).toHaveFocus()
+    })
   },
 }
 

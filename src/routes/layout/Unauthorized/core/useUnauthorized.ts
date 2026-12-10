@@ -1,6 +1,9 @@
 import { useRouter } from 'next/navigation'
 
+import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
+
 const useUnauthorized = () => {
+  const text = useRoutesText()
   const router = useRouter()
 
   const handleAuthorizeClick = () => {}
@@ -12,6 +15,7 @@ const useUnauthorized = () => {
   return {
     handleAuthorizeClick,
     handleGoToMainClick,
+    text,
   }
 }
 

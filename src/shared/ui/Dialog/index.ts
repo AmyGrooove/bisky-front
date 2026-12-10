@@ -1,2 +1,2 @@
 export { Dialog } from './core/Dialog'
-export { closeDialog, setDialog } from './stores/dialogStore'
+export { closeDialog, getIsDialogOpen, setDialog } from './stores/dialogStore'

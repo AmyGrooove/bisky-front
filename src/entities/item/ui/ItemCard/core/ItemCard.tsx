@@ -1,6 +1,7 @@
 'use client'
 
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+import Link from 'next/link'
+
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
 import { Attachment } from '@shared/ui/Attachment'
@@ -8,25 +9,15 @@ import { Badge } from '@shared/ui/Badge'
 import { Button } from '@shared/ui/Button'
 import { Icon } from '@shared/ui/Icon'
 import { Text } from '@shared/ui/Text'
-import Link from 'next/link'
+import type { IItemCardProps } from '../types/IItemCardProps'
 import { useItemCard } from './useItemCard'
 import st from './ItemCard.module.scss'
-import type { IItemCardProps } from '../types/IItemCardProps'
 
 const ItemCard = (props: IItemCardProps) => {
-  const text = useEntitiesText()
-  const {
-    className,
-    href,
-    variant,
-    isBig,
-    title: itemTitle,
-    posterUrl,
-    badges,
-    edit,
-  } = useItemCard(props)
+  const { className, href, variant, title, posterUrl, badges, edit, text } =
+    useItemCard(props)
 
-  const title = itemTitle ?? text.item.card.untitled
+  const badgeSize = variant === 'big' ? 'medium' : 'small'
 
   return (
     <div className={cn(st.root, st[`root_${variant}`], className)}>
@@ -37,7 +28,7 @@ const ItemCard = (props: IItemCardProps) => {
           <Attachment className={st.poster} src={posterUrl} />
           {!isNil(href) && <Link className={st.link} href={href} />}
           {!isNil(badges.rating) && (
-            <Badge className={st.rating} size={badges.size} variant="secondary">
+            <Badge className={st.rating} size={badgeSize} variant="secondary">
               <Icon name="star" size={12} />
               <Text className={st.badgeText} render={<span />}>
                 {badges.rating}
@@ -53,7 +44,7 @@ const ItemCard = (props: IItemCardProps) => {
             className={st.edit}
             onClick={edit.onClick}
             size="small"
-            variant={isBig ? 'secondary' : 'ghost'}
+            variant={variant === 'big' ? 'secondary' : 'ghost'}
           >
             <Icon name={edit.icon} size={16} />
           </Button>
@@ -61,21 +52,21 @@ const ItemCard = (props: IItemCardProps) => {
       </div>
       <div className={st.badges}>
         {!isNil(badges.episodeProgress) && (
-          <Badge size={badges.size}>
+          <Badge size={badgeSize}>
             <Text className={st.badgeText} render={<span />}>
               {badges.episodeProgress}
             </Text>
           </Badge>
         )}
         {!isNil(badges.status) && (
-          <Badge size={badges.size} variant="secondary">
+          <Badge size={badgeSize} variant="secondary">
             <Text className={st.badgeText} render={<span />}>
               {text.userItem.status[badges.status]}
             </Text>
           </Badge>
         )}
         {!isNil(badges.repeatCount) && (
-          <Badge size={badges.size} variant="secondary">
+          <Badge size={badgeSize} variant="secondary">
             <Icon name="history" size={12} />
             <Text className={st.badgeText} render={<span />}>
               {badges.repeatCount}
@@ -83,7 +74,7 @@ const ItemCard = (props: IItemCardProps) => {
           </Badge>
         )}
         {!isNil(badges.relation) && (
-          <Badge size={badges.size} variant="outlined">
+          <Badge size={badgeSize} variant="outlined">
             <Text className={st.badgeText} render={<span />}>
               {badges.relation}
             </Text>

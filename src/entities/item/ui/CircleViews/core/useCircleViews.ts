@@ -15,7 +15,6 @@ const useCircleViews = (props: ICircleViewsProps) => {
   } = data?.statusCounts ?? {}
 
   const total = planned + inProgress + onHold + completed + dropped
-  const caption = text.item.circleViews.total({ count: total })
   const circleStyle:
     (CSSProperties & Record<`--${string}`, string>) | undefined =
     !isLoading && total > 0
@@ -33,7 +32,7 @@ const useCircleViews = (props: ICircleViewsProps) => {
     isLoading,
     circleStyle,
     total,
-    caption,
+    text,
   }
 }
 

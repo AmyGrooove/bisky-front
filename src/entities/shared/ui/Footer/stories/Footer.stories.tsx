@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
 import { ENV } from '@shared/static/ENV'
-import { Footer } from '..'
+import { Footer } from '../core/Footer'
 
 const LOCAL_API_URL = 'http://localhost:3000'
 
@@ -28,7 +29,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  beforeEach: () => mockApiUrl(LOCAL_API_URL),
+  beforeEach: () => mockApiUrl(undefined),
   render: () => <Footer />,
 }
 

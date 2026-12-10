@@ -1,5 +1,6 @@
-import { Box } from '@shared/ui/Box'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
+import { Box } from '@shared/ui/Box'
 import { MiniLogo } from '../core/MiniLogo'
 
 const meta = {
@@ -13,32 +14,20 @@ const meta = {
   },
   argTypes: {
     className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
+      control: 'text',
     },
     size: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['small', 'medium', 'big'],
-      table: {
-        type: { summary: '"small" | "medium" | "big"' },
-        defaultValue: { summary: 'medium' },
-      },
+      table: { defaultValue: { summary: 'medium' } },
     },
     isDisabled: {
-      control: { type: 'boolean' },
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
-      },
+      control: 'boolean',
+      table: { defaultValue: { summary: 'false' } },
     },
     isOnlyIcon: {
-      control: { type: 'boolean' },
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
-      },
+      control: 'boolean',
+      table: { defaultValue: { summary: 'false' } },
     },
   },
 } satisfies Meta<typeof MiniLogo>
@@ -51,15 +40,13 @@ const DocsPreview: TStory = {
 }
 
 const Sizes: TStory = {
-  render: (args) => {
-    return (
-      <Box alignItems="center" flexWrap="wrap" gap={12}>
-        <MiniLogo {...args} size="small" />
-        <MiniLogo {...args} size="medium" />
-        <MiniLogo {...args} size="big" />
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box alignItems="center" flexWrap="wrap" gap={12}>
+      <MiniLogo {...args} size="small" />
+      <MiniLogo {...args} size="medium" />
+      <MiniLogo {...args} size="big" />
+    </Box>
+  ),
 }
 
 const Disabled: TStory = {

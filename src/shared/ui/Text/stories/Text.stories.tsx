@@ -53,7 +53,6 @@ const meta = {
     },
     tags: {
       control: false,
-      description: 'Сопоставляет теги в строке со ссылками и кнопками',
       table: {
         type: { summary: 'Record<string, TTextTag>' },
       },

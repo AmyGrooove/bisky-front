@@ -3,14 +3,12 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useForbidden } from './useForbidden'
 import st from './Forbidden.module.scss'
 
 const Forbidden = () => {
-  const text = useRoutesText()
-  const { handleGoToMainClick } = useForbidden()
+  const { handleGoToMainClick, text } = useForbidden()
 
   return (
     <Box

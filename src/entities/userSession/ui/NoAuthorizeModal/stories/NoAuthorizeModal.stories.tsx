@@ -1,7 +1,7 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
 import { expect, fn, spyOn, waitFor, within } from 'storybook/test'
-import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { ENV } from '@shared/static/ENV'
@@ -11,11 +11,11 @@ import { Text } from '@shared/ui/Text'
 import { NoAuthorizeModal } from '../core/NoAuthorizeModal'
 import { openNoAuthorizeModal } from '../functions/openNoAuthorizeModal'
 
-const registration = {
+const DEMO_REGISTRATION = {
   username: 'demo_user',
   accessCode: '0123456789abcdef0123456789abcdef',
 }
-const triggerLabel = 'Открыть диалог входа'
+const TRIGGER_LABEL = 'Открыть диалог входа'
 
 const meta = {
   title: 'Entities/UserSession/NoAuthorizeModal',
@@ -27,10 +27,6 @@ const meta = {
   argTypes: {
     onSuccess: {
       control: false,
-      description: 'Вызывается после входа или продолжения после регистрации',
-      table: {
-        type: { summary: '() => void' },
-      },
     },
   },
   parameters: {
@@ -46,16 +42,18 @@ const meta = {
           return await fetch(input, init)
         }
 
-        if (input === `${apiUrl}/auth/register` && init?.method === 'POST') {
-          return Response.json(registration, { status: 201 })
+        const path = input.slice(apiUrl.length)
+        const method = init?.method
+
+        if (path === '/auth/register' && method === 'POST') {
+          return Response.json(DEMO_REGISTRATION, { status: 201 })
         }
 
-        const path = input.slice(apiUrl.length)
         const isAuthRequest =
-          (init?.method === 'POST' &&
+          (method === 'POST' &&
             ['/auth/login/password', '/auth/login/code'].includes(path)) ||
           (path === '/auth/password/reset' &&
-            (init?.method === 'POST' || init?.method === 'PATCH'))
+            (method === 'POST' || method === 'PATCH'))
 
         return new Response(null, { status: isAuthRequest ? 204 : 404 })
       },
@@ -81,33 +79,23 @@ const meta = {
       )
     },
   ],
-  render: (args) => {
-    const handleOpen = () => {
-      openNoAuthorizeModal(args)
-    }
-
-    return (
-      <Button onClick={handleOpen}>
-        <Text render={<span />}>{triggerLabel}</Text>
-      </Button>
-    )
-  },
+  render: (args) => (
+    <Button onClick={() => openNoAuthorizeModal(args)}>
+      <Text render={<span />}>{TRIGGER_LABEL}</Text>
+    </Button>
+  ),
 } satisfies Meta<typeof NoAuthorizeModal>
 
 type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => (
-    <Button onClick={() => openNoAuthorizeModal()}>
-      <Text render={<span />}>{triggerLabel}</Text>
-    </Button>
-  ),
+  render: () => meta.render({}),
 }
 
 const SignInRequired = {
   play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: triggerLabel }))
+    await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
 
     const preview = within(canvasElement.ownerDocument.body)
     const dialog = within(await preview.findByRole('dialog'))
@@ -133,7 +121,7 @@ const Registered = {
     )
 
     await expect(
-      await dialog.findByDisplayValue(registration.accessCode),
+      await dialog.findByDisplayValue(DEMO_REGISTRATION.accessCode),
     ).toBeVisible()
   },
 } satisfies TStory

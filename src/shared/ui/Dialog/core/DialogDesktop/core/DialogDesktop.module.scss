@@ -76,6 +76,32 @@
   margin: -4px;
   padding: 4px;
   overflow-y: auto;
+
+  @media (forced-colors: none) {
+    --scrollbar-thumb: color-mix(
+      in srgb,
+      var(--color-accent-lightest) 70%,
+      var(--color-dark-light)
+    );
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: var(--border-radius-100);
+      background-color: var(--scrollbar-thumb);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-accent-lightest);
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
 }
 
 .title {

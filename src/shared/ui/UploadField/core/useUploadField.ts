@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { isNil } from '@shared/functions/checks/isNil'
+import { useSharedText } from '@shared/hooks/useSharedText'
 import type { ChangeEvent, DragEvent } from 'react'
 import type { IUploadFieldProps } from '../types/IUploadFieldProps'
 
@@ -12,6 +13,7 @@ const useUploadField = (props: IUploadFieldProps) => {
     variant = 'big',
   } = props
 
+  const text = useSharedText()
   const inputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
 
@@ -92,6 +94,7 @@ const useUploadField = (props: IUploadFieldProps) => {
     inputRef,
     isDisabled,
     isDragging,
+    text,
     variant,
   }
 }

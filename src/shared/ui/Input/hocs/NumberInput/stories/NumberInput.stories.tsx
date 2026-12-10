@@ -37,8 +37,6 @@ const meta = {
         max: Number.MAX_SAFE_INTEGER,
         step: 1,
       },
-      description:
-        'Вводятся целые числа от 0 до Number.MAX_SAFE_INTEGER. Переполнение отклоняется, пустое поле возвращает null.',
     },
   },
   render: (args) => {

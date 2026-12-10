@@ -6,8 +6,8 @@
   min-inline-size: 0;
 
   &_big {
-    --item-carousel-slide-width: 200px;
-    --item-carousel-poster-ratio: 5 / 8;
+    --slide-width: 200px;
+    --poster-ratio: 5 / 8;
     gap: 12px;
 
     .heading {
@@ -20,8 +20,8 @@
   }
 
   &_small {
-    --item-carousel-slide-width: 120px;
-    --item-carousel-poster-ratio: 12 / 19;
+    --slide-width: 120px;
+    --poster-ratio: 12 / 19;
     gap: 8px;
 
     .heading {
@@ -55,8 +55,8 @@
 }
 
 .skeleton {
-  inline-size: var(--item-carousel-slide-width);
-  aspect-ratio: var(--item-carousel-poster-ratio);
+  inline-size: var(--slide-width);
+  aspect-ratio: var(--poster-ratio);
   border-radius: var(--border-radius-20);
 }
 
@@ -65,8 +65,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  inline-size: var(--item-carousel-slide-width);
-  aspect-ratio: var(--item-carousel-poster-ratio);
+  inline-size: var(--slide-width);
+  aspect-ratio: var(--poster-ratio);
   gap: 8px;
   padding: 12px;
   border: 2px solid transparent;

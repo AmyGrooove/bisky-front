@@ -52,15 +52,14 @@ const useAuthPasswordTab = (props: IAuthPasswordTabProps) => {
     try {
       await mutateAsync(credentials)
     } catch (error) {
-      const messages = text.authModal.errors
       const status = error instanceof ApiError ? error.status : undefined
 
       const message =
         status === 401
-          ? messages.loginPassword
+          ? text.authModal.errors.loginPassword
           : status === 429
-            ? messages.rateLimit
-            : messages.request
+            ? text.authModal.errors.rateLimit
+            : text.authModal.errors.request
 
       setError('root.request', { message })
       return

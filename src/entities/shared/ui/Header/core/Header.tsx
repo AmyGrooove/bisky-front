@@ -1,6 +1,5 @@
 'use client'
 
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { MiniLogo } from '@entities/shared/ui/MiniLogo'
 import { isNil } from '@shared/functions/checks/isNil'
 import { Button } from '@shared/ui/Button'
@@ -11,13 +10,13 @@ import { useHeader } from './useHeader'
 import st from './Header.module.scss'
 
 const Header = () => {
-  const text = useEntitiesText()
   const {
     handleRetry,
     handleSignIn,
     isAccountUnavailable,
     isFetching,
     isPending,
+    text,
     user,
   } = useHeader()
 

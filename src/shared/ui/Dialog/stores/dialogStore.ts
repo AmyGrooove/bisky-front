@@ -36,8 +36,10 @@ const closeDialog = () => {
   closeDialogEvent()
 }
 
+const getIsDialogOpen = () => $dialog.getState().isOpen
+
 const clearDialog = () => {
   clearDialogEvent()
 }
 
-export { $dialog, clearDialog, closeDialog, setDialog }
+export { $dialog, clearDialog, closeDialog, getIsDialogOpen, setDialog }

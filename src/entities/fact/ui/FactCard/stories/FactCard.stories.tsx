@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
 import { Box } from '@shared/ui/Box'
 import { FactCard } from '../core/FactCard'
 
@@ -15,31 +16,21 @@ const meta = {
   title: 'Entities/Fact/FactCard',
   component: FactCard,
   tags: ['autodocs'],
-  parameters: { nextjs: { appDirectory: true } },
   args: {
     data: DEMO_FACT,
     variant: 'big',
   },
   argTypes: {
     data: {
-      control: { type: 'object' },
-      table: {
-        type: { summary: 'IFactCardProps["data"]' },
-      },
+      control: 'object',
     },
     className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
+      control: 'text',
     },
     variant: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['small', 'big'],
-      table: {
-        type: { summary: '"small" | "big"' },
-        defaultValue: { summary: 'big' },
-      },
+      table: { defaultValue: { summary: 'big' } },
     },
   },
 } satisfies Meta<typeof FactCard>
@@ -52,14 +43,12 @@ const DocsPreview: TStory = {
 }
 
 const Variants: TStory = {
-  render: (args) => {
-    return (
-      <Box flexDirection="column" gap={12}>
-        <FactCard {...args} variant="big" />
-        <FactCard {...args} variant="small" />
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box flexDirection="column" gap={12}>
+      <FactCard {...args} variant="big" />
+      <FactCard {...args} variant="small" />
+    </Box>
+  ),
 }
 
 const WithoutAvatar: TStory = {
@@ -77,7 +66,7 @@ const WithoutAvatar: TStory = {
 const WithoutAuthor: TStory = {
   args: {
     data: {
-      text: 'The Moon reflects sunlight.',
+      ...DEMO_FACT,
       author: null,
     },
   },

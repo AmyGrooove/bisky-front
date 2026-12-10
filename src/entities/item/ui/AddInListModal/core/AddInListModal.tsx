@@ -1,28 +1,29 @@
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { isEmptyArray } from '@shared/functions/checks/isEmptyArray'
-import { isNil } from '@shared/functions/checks/isNil'
-import { Box } from '@shared/ui/Box'
+import { cn } from '@shared/functions/utility/cn'
 import { Button } from '@shared/ui/Button'
+import { Icon } from '@shared/ui/Icon'
 import { Text } from '@shared/ui/Text'
 
-import { useAddInListModal } from './useAddInListModal'
-import st from './AddInListModal.module.scss'
 import type { IAddInListModalProps } from '../types/IAddInListModalProps'
+import st from './AddInListModal.module.scss'
+import { useAddInListModal } from './useAddInListModal'
 
 const AddInListModal = (props: IAddInListModalProps) => {
-  const text = useEntitiesText()
   const {
     isLoading,
     isAuthRequired,
     isLoadError,
     isRetrying,
-    retryFocusRef,
-    currentStatusLabel,
+    setRetryFocusTarget,
     statusOptions,
-    handleAuthorize,
     handleChangeStatus,
     handleRetry,
+    text,
   } = useAddInListModal(props)
+
+  if (isAuthRequired) {
+    return null
+  }
 
   if (isLoading) {
     return <Text render={<output />}>{text.item.addInListModal.loading}</Text>
@@ -30,65 +31,53 @@ const AddInListModal = (props: IAddInListModalProps) => {
 
   if (isLoadError) {
     return (
-      <Box alignItems="start" flexDirection="column" gap={12}>
+      <div className={st.section}>
         <Text render={<p />}>{text.item.addInListModal.loadError}</Text>
         <Button
           isLoading={isRetrying}
           onClick={handleRetry}
-          ref={retryFocusRef}
+          ref={setRetryFocusTarget}
         >
           <Text render={<span />}>{text.item.addInListModal.retry}</Text>
         </Button>
-      </Box>
-    )
-  }
-
-  if (isAuthRequired) {
-    return (
-      <Box alignItems="start" flexDirection="column" gap={12}>
-        <Text>{text.item.addInListModal.authorizationRequired}</Text>
-        <Button onClick={handleAuthorize} ref={retryFocusRef}>
-          <Text render={<span />}>{text.item.addInListModal.authorize}</Text>
-        </Button>
-      </Box>
+      </div>
     )
   }
 
   return (
-    <Box
-      alignItems="start"
-      flexDirection="column"
-      gap={16}
-      ref={retryFocusRef}
-      render={<div tabIndex={-1} />}
+    <div
+      className={st.root}
+      data-color-theme="bisky"
+      ref={setRetryFocusTarget}
+      tabIndex={-1}
     >
-      {!isNil(currentStatusLabel) && (
-        <Box alignItems="baseline" flexWrap="wrap" gap={8}>
-          <Text>{text.item.addInListModal.currentStatus}</Text>
-          <Text className={st.currentStatus}>{currentStatusLabel}</Text>
-        </Box>
-      )}
       {!isEmptyArray(statusOptions) ? (
-        <Box flexWrap="wrap" gap={8}>
-          {statusOptions.map(({ label, status }) => (
-            <Button
-              key={status}
-              onClick={() => handleChangeStatus(status)}
-              variant="secondary"
-            >
-              <Text render={<span />}>{label}</Text>
-            </Button>
-          ))}
-        </Box>
+        <div className={st.options}>
+          {statusOptions.map(
+            ({ label, status, appearance, icon, isCurrent, nextStatus }) => (
+              <Button
+                className={cn(st.action, st[`action_${appearance}`], {
+                  [st.action_current]: isCurrent,
+                })}
+                isDisabled={isCurrent}
+                key={status}
+                onClick={() => handleChangeStatus(nextStatus)}
+                variant="ghost"
+              >
+                <span className={st.actionContent}>
+                  <Icon name={icon} size={36} />
+                  <Text className={st.actionLabel} render={<span />}>
+                    {label}
+                  </Text>
+                </span>
+              </Button>
+            ),
+          )}
+        </div>
       ) : (
         <Text>{text.item.addInListModal.noStatuses}</Text>
       )}
-      {!isNil(currentStatusLabel) && (
-        <Button onClick={() => handleChangeStatus(null)} variant="outlined">
-          <Text render={<span />}>{text.item.addInListModal.remove}</Text>
-        </Button>
-      )}
-    </Box>
+    </div>
   )
 }
 

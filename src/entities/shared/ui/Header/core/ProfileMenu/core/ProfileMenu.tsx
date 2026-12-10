@@ -1,23 +1,23 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+
 import { Attachment } from '@shared/ui/Attachment'
 import { Button } from '@shared/ui/Button'
 import { Dropdown } from '@shared/ui/Dropdown'
 import { Icon } from '@shared/ui/Icon'
 import { Separator } from '@shared/ui/Separator'
 import { Text } from '@shared/ui/Text'
+import type { IProfileMenuProps } from '../types/IProfileMenuProps'
 import { useProfileMenu } from './useProfileMenu'
 import st from './ProfileMenu.module.scss'
-import type { IProfileMenuProps } from '../types/IProfileMenuProps'
 
 const ProfileMenu = (props: IProfileMenuProps) => {
-  const text = useEntitiesText()
   const {
     avatarUrl,
     displayName,
     handleCopyUsername,
     handleSignOut,
     isSigningOut,
+    text,
     username,
   } = useProfileMenu(props)
 
@@ -43,7 +43,7 @@ const ProfileMenu = (props: IProfileMenuProps) => {
         </div>
       }
     >
-      <span className={st.trigger}>
+      <button className={st.root} type="button">
         <Attachment
           alt=""
           className={st.avatar}
@@ -54,7 +54,7 @@ const ProfileMenu = (props: IProfileMenuProps) => {
           {displayName}
         </Text>
         <Icon name="chevronDown" size={16} />
-      </span>
+      </button>
     </Dropdown>
   )
 }

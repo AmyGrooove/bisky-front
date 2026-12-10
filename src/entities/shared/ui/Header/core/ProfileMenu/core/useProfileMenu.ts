@@ -36,6 +36,7 @@ const useProfileMenu = (props: IProfileMenuProps) => {
     handleCopyUsername,
     handleSignOut,
     isSigningOut,
+    text,
     username,
   }
 }

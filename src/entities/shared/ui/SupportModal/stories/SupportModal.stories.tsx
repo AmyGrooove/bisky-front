@@ -37,10 +37,10 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: meta.render,
+  render: () => meta.render(),
 }
 
-const Opened: TStory = {
+const Opened = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
 
@@ -48,7 +48,7 @@ const Opened: TStory = {
     const dialog = within(await preview.findByRole('dialog'))
     await dialog.findByRole('link', { name: SUPPORT_EMAIL })
   },
-}
+} satisfies TStory
 
 export { DocsPreview, Opened }
 export default meta

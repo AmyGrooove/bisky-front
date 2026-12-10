@@ -1,6 +1,7 @@
 'use client'
 
-import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+import Link from 'next/link'
+
 import { AuthorBadge } from '@entities/user/ui/AuthorBadge'
 import { isNil } from '@shared/functions/checks/isNil'
 import { cn } from '@shared/functions/utility/cn'
@@ -8,28 +9,26 @@ import { Attachment } from '@shared/ui/Attachment'
 import { Badge } from '@shared/ui/Badge'
 import { Icon } from '@shared/ui/Icon'
 import { Text } from '@shared/ui/Text'
-import Link from 'next/link'
+import type { ICollectionCardProps } from '../types/ICollectionCardProps'
 import { useCollectionCard } from './useCollectionCard'
 import st from './CollectionCard.module.scss'
-import type { ICollectionCardProps } from '../types/ICollectionCardProps'
 
 const CollectionCard = (props: ICollectionCardProps) => {
-  const text = useEntitiesText()
   const {
     authorData,
     authorName,
     averageRating,
-    badgeSize,
     className,
     href,
     itemCount,
     posterUrl,
-    title: collectionTitle,
+    text,
+    title,
     variant,
     viewerRating,
   } = useCollectionCard(props)
 
-  const title = collectionTitle ?? text.collection.card.untitled
+  const badgeSize = variant === 'big' ? 'medium' : 'small'
 
   return (
     <article className={cn(st.root, st[`root_${variant}`], className)}>
@@ -72,7 +71,7 @@ const CollectionCard = (props: ICollectionCardProps) => {
       {!isNil(viewerRating) && (
         <Badge className={st.viewerRating} size={badgeSize} variant="outlined">
           <Text className={st.badgeText} render={<span />}>
-            {text.collection.card.viewerRating} {viewerRating}
+            {text.collection.card.viewerRating({ rating: viewerRating })}
           </Text>
         </Badge>
       )}

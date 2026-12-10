@@ -1,12 +1,14 @@
 @use '@shared/styles/reusable.scss' as *;
 
-.trigger {
+.root {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 4px 12px 4px 4px;
+  border: 0;
   border-radius: var(--border-radius-16);
   background-color: var(--color-dark-lightest);
+  color: inherit;
   @include interactive();
 }
 

@@ -1,7 +1,6 @@
 import { Box } from '@shared/ui/Box'
 import { Button } from '@shared/ui/Button'
 import { Text } from '@shared/ui/Text'
-import { useRoutesText } from '@routes/shared/hooks/useRoutesText'
 
 import { useGlobalError } from './useGlobalError'
 import st from './GlobalError.module.scss'
@@ -9,8 +8,8 @@ import st from './GlobalError.module.scss'
 import type { IGlobalErrorProps } from '../types/IGlobalErrorProps'
 
 const GlobalError = (props: IGlobalErrorProps) => {
-  const text = useRoutesText()
-  const { handleGoToMainClick, handleReloadPageClick } = useGlobalError(props)
+  const { handleGoToMainClick, handleReloadPageClick, text } =
+    useGlobalError(props)
 
   return (
     <html lang="ru">

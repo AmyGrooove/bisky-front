@@ -63,8 +63,6 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
     try {
       await mutateAsync({ email, code, newPassword })
     } catch (error) {
-      const messages = text.authModal.errors
-
       if (
         error instanceof ApiError &&
         error.code === 'PASSWORD_RESET_CODE_INVALID'
@@ -73,15 +71,15 @@ const useAuthNewPasswordTab = (props: IAuthNewPasswordTabProps) => {
         resetField('confirmPassword')
         resetField('code')
 
-        setError('code', { message: messages.resetCode })
+        setError('code', { message: text.authModal.errors.resetCode })
         setCurrentStep('resetCode')
         return
       }
 
       const message =
         error instanceof ApiError && error.status === 429
-          ? messages.rateLimit
-          : messages.request
+          ? text.authModal.errors.rateLimit
+          : text.authModal.errors.request
 
       setError('root.request', { message })
       return

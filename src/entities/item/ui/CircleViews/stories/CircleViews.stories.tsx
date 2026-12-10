@@ -1,6 +1,7 @@
-import { CircleViews } from '@entities/item/ui/CircleViews'
-import { Box } from '@shared/ui/Box'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+
+import { Box } from '@shared/ui/Box'
+import { CircleViews } from '../core/CircleViews'
 
 const DEMO_STATS = {
   statusCounts: {
@@ -17,37 +18,25 @@ const meta = {
   component: CircleViews,
   tags: ['autodocs'],
   args: {
+    data: DEMO_STATS,
     isLoading: false,
     variant: 'big',
-    data: DEMO_STATS,
   },
   argTypes: {
+    data: {
+      control: 'object',
+    },
     className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
+      control: 'text',
     },
     isLoading: {
-      control: { type: 'boolean' },
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
-      },
-    },
-    data: {
-      control: { type: 'object' },
-      table: {
-        type: { summary: '{ statusCounts: IItemStatusCounts }' },
-      },
+      control: 'boolean',
+      table: { defaultValue: { summary: 'false' } },
     },
     variant: {
-      control: { type: 'inline-radio' },
-      options: ['big', 'small'],
-      table: {
-        type: { summary: '"big" | "small"' },
-        defaultValue: { summary: 'big' },
-      },
+      control: 'radio',
+      options: ['small', 'big'],
+      table: { defaultValue: { summary: 'big' } },
     },
   },
 } satisfies Meta<typeof CircleViews>
@@ -60,14 +49,12 @@ const DocsPreview: TStory = {
 }
 
 const Sizes: TStory = {
-  render: (args) => {
-    return (
-      <Box alignItems="center" gap={16}>
-        <CircleViews {...args} variant="big" />
-        <CircleViews {...args} variant="small" />
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box alignItems="center" gap={16}>
+      <CircleViews {...args} variant="big" />
+      <CircleViews {...args} variant="small" />
+    </Box>
+  ),
 }
 
 const Empty: TStory = {

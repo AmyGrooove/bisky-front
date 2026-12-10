@@ -77,7 +77,7 @@
     "card": {
       "untitled": "Untitled collection",
       "itemCount": "{count, plural, one {# title} other {# titles}}",
-      "viewerRating": "My rating"
+      "viewerRating": "My rating {rating}"
     }
   },
   "footer": {
@@ -98,10 +98,15 @@
   },
   "item": {
     "addInListModal": {
-      "title": "Library status",
-      "currentStatus": "Current status",
       "noStatuses": "No statuses available",
-      "remove": "Remove from your library",
+      "remove": "Remove",
+      "rewatch": "Rewatch",
+      "actions": {
+        "planned": "Add to list",
+        "inProgress": "Watching",
+        "completed": "Watched",
+        "dropped": "Dropped"
+      },
       "loading": "Loading library status…",
       "loadError": "We couldn’t load your library status",
       "retry": "Try again",
