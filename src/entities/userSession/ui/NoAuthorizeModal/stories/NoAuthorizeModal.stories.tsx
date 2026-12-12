@@ -113,11 +113,13 @@ const Registered = {
     await SignInRequired.play(context)
 
     const { canvasElement, userEvent } = context
-    const { actions } = getEntitiesText('ru').noAuthorizeModal
+    const text = getEntitiesText('ru')
     const preview = within(canvasElement.ownerDocument.body)
     const dialog = within(preview.getByRole('dialog'))
     await userEvent.click(
-      dialog.getByRole('button', { name: actions.register }),
+      dialog.getByRole('button', {
+        name: text.noAuthorizeModal.actions.register,
+      }),
     )
 
     await expect(

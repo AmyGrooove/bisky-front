@@ -123,7 +123,7 @@ const Guest: TStory = {
 const SignedIn: TStory = {
   decorators: [withAccount(ACCOUNT)],
   play: async ({ canvas, canvasElement, userEvent }) => {
-    const { header } = getEntitiesText('ru')
+    const text = getEntitiesText('ru')
     const profile = await canvas.findByRole('button', {
       name: ACCOUNT.user.displayName,
     })
@@ -132,7 +132,7 @@ const SignedIn: TStory = {
 
     const preview = within(canvasElement.ownerDocument.body)
     const copyUsername = await preview.findByRole('button', {
-      name: header.copyUsername,
+      name: text.header.copyUsername,
     })
     await waitFor(async () => {
       await expect(copyUsername).toBeVisible()

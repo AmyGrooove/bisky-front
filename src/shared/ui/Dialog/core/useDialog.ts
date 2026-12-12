@@ -6,7 +6,7 @@ import type { TViewportType } from '@shared/hooks/useViewportType'
 import { clearDialog, closeDialog, $dialog } from '../stores/dialogStore'
 
 const useDialog = () => {
-  const { content, initialFocusSelector, isOpen, title } = useUnit($dialog)
+  const { autoDialogFocusId, content, isOpen, title } = useUnit($dialog)
 
   const viewportType = useViewportType()
   const [dialogViewportType, setDialogViewportType] = useState<TViewportType>()
@@ -14,14 +14,27 @@ const useDialog = () => {
 
   const isMobile = (dialogViewportType ?? viewportType) === 'mobile'
   const isContentMounted = isOpen || !isNil(content)
-  const initialFocus = isNil(initialFocusSelector)
-    ? undefined
-    : () =>
-        popupRef.current?.querySelector<HTMLElement>(initialFocusSelector) ??
-        null
 
   if (isOpen && isNil(dialogViewportType)) {
     setDialogViewportType(viewportType)
+  }
+
+  const initialFocus = (): HTMLElement | false => {
+    const popup = popupRef.current
+
+    if (isNil(popup) || isNil(autoDialogFocusId)) {
+      return false
+    }
+
+    const container = popup.querySelector(
+      `[data-auto-dialog-focus-id="${CSS.escape(autoDialogFocusId)}"]`,
+    )
+
+    return (
+      container?.querySelector<HTMLElement>(
+        'button:enabled, input:enabled:not([type="hidden"]), select:enabled, textarea:enabled, a[href], [tabindex]:not([tabindex^="-"]):not(:disabled)',
+      ) ?? false
+    )
   }
 
   const handleContentFrameRef = useCallback((frame: HTMLDivElement | null) => {

@@ -19,6 +19,7 @@ const AuthPasswordTab = (props: IAuthPasswordTabProps) => {
 
   return (
     <AuthTab
+      className={st.root}
       title={text.authModal.title}
       submitLabel={text.authModal.actions.signIn}
       onSubmit={handleLogin}

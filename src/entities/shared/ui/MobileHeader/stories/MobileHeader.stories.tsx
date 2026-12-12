@@ -37,14 +37,14 @@ const DocsPreview: TStory = {
 
 const OpenMenu: TStory = {
   play: async ({ canvas, canvasElement, userEvent }) => {
-    const { mobileHeader } = getEntitiesText('ru')
-    const trigger = canvas.getByRole('button', { name: mobileHeader.home })
+    const text = getEntitiesText('ru')
+    const trigger = canvas.getByRole('button', { name: text.mobileHeader.home })
     trigger.focus()
     await userEvent.keyboard('{Enter}')
 
     const preview = within(canvasElement.ownerDocument.body)
     const homeLink = await preview.findByRole('link', {
-      name: mobileHeader.home,
+      name: text.mobileHeader.home,
     })
 
     await expect(homeLink).toHaveAttribute('href', '/')

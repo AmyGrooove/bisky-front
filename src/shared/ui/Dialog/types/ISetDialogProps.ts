@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 interface ISetDialogProps {
   content: ReactNode
 
-  initialFocusSelector?: string
+  autoDialogFocusId?: string
   title?: ReactNode
 }
 

@@ -17,7 +17,7 @@ const AuthStartTab = (props: IAuthStartTabProps) => {
       onSubmit={goToPassword}
       errors={errorMessages}
     >
-      <div className={st.loginForm}>
+      <div className={st.loginForm} data-auto-dialog-focus-id="username">
         <Input
           {...username}
           isPlaceholderVisibleOnFocus

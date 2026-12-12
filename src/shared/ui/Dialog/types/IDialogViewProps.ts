@@ -8,7 +8,7 @@ interface IDialogViewProps {
   onOpenChange: (isOpen: boolean) => void
   onOpenChangeComplete: (isOpen: boolean) => void
 
-  initialFocus?: () => HTMLElement | null
+  initialFocus?: () => HTMLElement | false
 }
 
 export type { IDialogViewProps }

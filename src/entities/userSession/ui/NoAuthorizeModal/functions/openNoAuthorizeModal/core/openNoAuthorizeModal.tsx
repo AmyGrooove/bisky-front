@@ -15,7 +15,7 @@ const openNoAuthorizeModal = (props: INoAuthorizeModalProps = {}) => {
 
   setDialog({
     content: <NoAuthorizeModal key={dialogKey} onSuccess={handleSuccess} />,
-    initialFocusSelector: 'input[name="accessCode"]',
+    autoDialogFocusId: 'accessCode',
   })
 }
 

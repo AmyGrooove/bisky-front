@@ -1,12 +1,13 @@
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { useGetWhoami } from '@entities/user/api/useGetWhoami'
-import { openNoAuthorizeModal } from '@entities/userSession/ui/NoAuthorizeModal'
+import { useRequireAuthorization } from '@entities/userSession/hooks/useRequireAuthorization'
 import { isNil } from '@shared/functions/checks/isNil'
 import { ApiError } from '@shared/static/ApiError'
 
 const useHeader = () => {
   const text = useEntitiesText()
   const { data, error, isFetching, isPending, refetch } = useGetWhoami()
+  const { openAuthorization } = useRequireAuthorization()
 
   const isGuest = error instanceof ApiError && error.status === 401
   const isAccountUnavailable = !isNil(error) && !isGuest
@@ -16,13 +17,9 @@ const useHeader = () => {
     void refetch()
   }
 
-  const handleSignIn = () => {
-    openNoAuthorizeModal()
-  }
-
   return {
     handleRetry,
-    handleSignIn,
+    handleSignIn: openAuthorization,
     isAccountUnavailable,
     isFetching,
     isPending,

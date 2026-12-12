@@ -13,6 +13,7 @@ import { SectionLabel } from '@shared/ui/SectionLabel'
 const AuthTab = (props: IAuthTabProps) => {
   const {
     children,
+    className,
     errors,
     footer,
     handleSubmit,
@@ -24,7 +25,7 @@ const AuthTab = (props: IAuthTabProps) => {
   } = useAuthTab(props)
 
   return (
-    <form className={st.root} noValidate onSubmit={handleSubmit}>
+    <form className={cn(st.root, className)} noValidate onSubmit={handleSubmit}>
       {!isNil(title) && (
         <SectionLabel className={st.header} onBack={onBack}>
           {title}

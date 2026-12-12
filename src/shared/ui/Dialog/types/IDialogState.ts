@@ -4,7 +4,7 @@ interface IDialogState {
   content: ReactNode | null
   isOpen: boolean
 
-  initialFocusSelector?: string
+  autoDialogFocusId?: string
   title?: ReactNode
 }
 

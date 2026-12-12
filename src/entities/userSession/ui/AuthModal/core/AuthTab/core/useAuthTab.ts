@@ -5,6 +5,7 @@ import type { IAuthTabProps } from '../types/IAuthTabProps'
 const useAuthTab = (props: IAuthTabProps) => {
   const {
     children,
+    className,
     submitLabel,
     title,
     onSubmit,
@@ -22,6 +23,7 @@ const useAuthTab = (props: IAuthTabProps) => {
 
   return {
     children,
+    className,
     errors,
     footer,
     handleSubmit,

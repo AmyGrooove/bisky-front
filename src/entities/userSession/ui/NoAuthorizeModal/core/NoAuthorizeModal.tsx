@@ -116,7 +116,11 @@ const NoAuthorizeModal = (props: INoAuthorizeModalProps) => {
         <Text className={st.note}>{text.noAuthorizeModal.messages.or}</Text>
         <Separator className={st.line} />
       </div>
-      <form className={st.section} onSubmit={submitAccessCode}>
+      <form
+        className={st.section}
+        data-auto-dialog-focus-id="accessCode"
+        onSubmit={submitAccessCode}
+      >
         <Text render={<p />}>{text.noAuthorizeModal.messages.codeSignIn}</Text>
         <Input
           autoComplete="off"

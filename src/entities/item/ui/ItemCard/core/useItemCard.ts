@@ -1,13 +1,10 @@
-import { QueryClientContext } from '@tanstack/react-query'
 import { useContext, useState } from 'react'
 
-import { openAddInListModal } from '@entities/item/ui/AddInListModal'
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
-import { QUERY_KEYS } from '@entities/shared/static/QUERY_KEYS'
+import { useOpenAddInListModal } from '@entities/userItem/ui/AddInListModal'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 import { TEXT_LOCALE_CONTEXT } from '@shared/hooks/useText'
-import { ApiError } from '@shared/static/ApiError'
 import type { TIconName } from '@shared/ui/Icon'
 
 import type { IItemCardProps } from '../types/IItemCardProps'
@@ -29,7 +26,7 @@ const useItemCard = (props: IItemCardProps) => {
 
   const text = useEntitiesText()
   const locale = useContext(TEXT_LOCALE_CONTEXT)
-  const queryClient = useContext(QueryClientContext)
+  const openAddInListModal = useOpenAddInListModal()
   const [statusUpdate, setStatusUpdate] = useState<{
     itemId: typeof itemId
     previousStatus: typeof viewerStatus
@@ -77,15 +74,9 @@ const useItemCard = (props: IItemCardProps) => {
       return
     }
 
-    const accountError = queryClient?.getQueryState(
-      QUERY_KEYS.account.whoami,
-    )?.error
-    const isGuest =
-      accountError instanceof ApiError && accountError.status === 401
-
     openAddInListModal({
-      data: { itemId },
-      isGuest,
+      itemId,
+      currentStatus: status ?? null,
       onStatusChange: (status) => {
         setStatusUpdate({ itemId, previousStatus: viewerStatus, status })
       },

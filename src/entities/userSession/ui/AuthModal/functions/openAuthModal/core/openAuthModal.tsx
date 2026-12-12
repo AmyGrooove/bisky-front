@@ -15,7 +15,7 @@ const openAuthModal = (props: IAuthModalProps = {}) => {
 
   setDialog({
     content: <AuthModal key={dialogKey} onSuccess={handleSuccess} />,
-    initialFocusSelector: 'input[name="username"]',
+    autoDialogFocusId: 'username',
   })
 }
 
