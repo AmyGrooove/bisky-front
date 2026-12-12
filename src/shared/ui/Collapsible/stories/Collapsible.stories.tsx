@@ -1,61 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
 import { Box } from '@shared/ui/Box'
-import { CheckboxGroup } from '@shared/ui/CheckboxGroup'
+import { SingleCheckbox } from '@shared/ui/CheckboxGroup'
 import { Text } from '@shared/ui/Text'
 import { Collapsible } from '../core/Collapsible'
-
-const CONTENT_OPTIONS = [
-  {
-    label: 'Показать скрываемый контент',
-    value: 'content',
-  },
-]
 
 const meta = {
   title: 'Shared/Collapsible',
   component: Collapsible,
   tags: ['autodocs'],
   args: {
+    children: <Text>Содержимое панели</Text>,
     isOpen: false,
-    children: null,
   },
   argTypes: {
     className: { control: 'text' },
-    children: {
-      control: false,
-      table: {
-        type: { summary: 'ReactNode' },
-      },
-    },
-    isOpen: {
-      control: { type: 'boolean' },
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
-      },
-    },
+    children: { control: false, table: { type: { summary: 'ReactNode' } } },
+    isOpen: { control: 'boolean', table: { type: { summary: 'boolean' } } },
   },
   render: (args) => {
-    const [isOpen, setIsOpen] = useState(args.isOpen)
+    const [, updateArgs] = useArgs<typeof args>()
 
     return (
       <Box flexDirection="column" gap={8}>
-        <CheckboxGroup
-          onChange={(nextValue) => {
-            setIsOpen(nextValue.includes('content'))
-          }}
-          options={CONTENT_OPTIONS}
-          value={isOpen ? ['content'] : []}
+        <SingleCheckbox
+          isChecked={args.isOpen}
+          label="Показать содержимое"
+          onChange={(isOpen) => updateArgs({ isOpen })}
         />
-        <Text>Контент перед раскрывающейся областью</Text>
-        <Collapsible {...args} isOpen={isOpen}>
-          <Box flexDirection="column" gap={8}>
-            <Text>Скрываемый контент</Text>
-            <Text>Панель раскрывается до высоты своего содержимого.</Text>
-          </Box>
-        </Collapsible>
-        <Text>Контент после раскрывающейся области</Text>
+        <Collapsible {...args} />
       </Box>
     )
   },
@@ -70,14 +44,12 @@ const DocsPreview: TStory = {
 
     return (
       <Box flexDirection="column" gap={8}>
-        <CheckboxGroup
-          onChange={(value) => setIsOpen(value.includes('content'))}
-          options={CONTENT_OPTIONS}
-          value={isOpen ? ['content'] : []}
+        <SingleCheckbox
+          isChecked={isOpen}
+          label="Показать содержимое"
+          onChange={setIsOpen}
         />
-        <Collapsible isOpen={isOpen}>
-          <Text>Скрываемый контент</Text>
-        </Collapsible>
+        <Collapsible isOpen={isOpen}>{meta.args.children}</Collapsible>
       </Box>
     )
   },
@@ -88,30 +60,17 @@ const InitiallyOpen: TStory = {
 }
 
 const WithUnmountedContent: TStory = {
-  args: { isOpen: true },
-  render: (args) => {
-    const [isOpen, setIsOpen] = useState(args.isOpen)
-
-    return (
-      <Box flexDirection="column" gap={12}>
-        <CheckboxGroup
-          label="Управление панелью"
-          onChange={(values) => {
-            setIsOpen(values.includes('content'))
-          }}
-          options={[{ label: 'Показать содержимое', value: 'content' }]}
-          value={isOpen ? ['content'] : []}
-        />
+  args: {
+    children: (
+      <Box flexDirection="column" gap={8}>
         <Text>
-          Измените текст, закройте панель и откройте снова. После завершения
-          закрытия поле возвращается к исходному значению. Быстрые повторные
-          переключения не должны оставлять панель скрытой.
+          Измените текст и закройте панель. При повторном открытии поле
+          сбросится
         </Text>
-        <Collapsible {...args} isOpen={isOpen}>
-          <input defaultValue="Исходный текст" />
-        </Collapsible>
+        <input defaultValue="Исходный текст" />
       </Box>
-    )
+    ),
+    isOpen: true,
   },
 }
 

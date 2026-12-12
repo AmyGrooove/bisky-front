@@ -20,59 +20,31 @@ const meta = {
   },
   argTypes: {
     align: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['start', 'center', 'end'],
       table: {
         type: { summary: 'TTooltipAlign' },
         defaultValue: { summary: 'center' },
       },
     },
-    children: {
-      control: false,
-      table: {
-        type: { summary: 'ReactElement' },
-      },
-    },
-    className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    content: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'ReactNode' },
-      },
-    },
+    children: { control: false, table: { type: { summary: 'ReactElement' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    content: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
     side: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['top', 'right', 'bottom', 'left'],
       table: {
         type: { summary: 'TTooltipSide' },
         defaultValue: { summary: 'top' },
       },
     },
-  },
-  render: (args) => {
-    return (
-      <Tooltip
-        align={args.align}
-        className={args.className}
-        content={args.content}
-        isDisabled={args.isDisabled}
-        side={args.side}
-      >
-        {args.children}
-      </Tooltip>
-    )
   },
 } satisfies Meta<typeof Tooltip>
 
@@ -87,11 +59,11 @@ const DocsPreview: TStory = {
   ),
 }
 
+const Default: TStory = {}
+
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
-export { DocsPreview, Disabled }
+export { DocsPreview, Default, Disabled }
 export default meta

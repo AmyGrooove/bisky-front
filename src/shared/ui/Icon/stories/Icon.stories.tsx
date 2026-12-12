@@ -2,11 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Box } from '@shared/ui/Box'
 import { Text } from '@shared/ui/Text'
 import { Icon } from '../core/Icon'
-import { ICON_COMPONENTS } from '../static/ICON_COMPONENTS'
-import type { TIconName } from '../types/TIconName'
 import st from './IconStories.module.scss'
-
-const iconNames = Object.keys(ICON_COMPONENTS) as TIconName[]
+import { ICON_NAMES } from './ICON_NAMES'
 
 const meta = {
   title: 'Shared/Icon',
@@ -17,29 +14,19 @@ const meta = {
     size: 24,
   },
   argTypes: {
-    className: {
-      control: { type: 'text' },
-      table: { type: { summary: 'string' } },
-    },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
     name: {
-      control: { type: 'select' },
-      options: iconNames,
+      control: 'select',
+      options: ICON_NAMES,
       table: { type: { summary: 'TIconName' } },
     },
-    ref: {
-      control: false,
-      table: {
-        type: { summary: 'Ref<SVGSVGElement>' },
-      },
-    },
+    ref: { control: false, table: { type: { summary: 'Ref<SVGSVGElement>' } } },
     render: {
       control: false,
-      table: {
-        type: { summary: 'useRender.ComponentProps<"svg">["render"]' },
-      },
+      table: { type: { summary: 'useRender.ComponentProps<"svg">["render"]' } },
     },
     size: {
-      control: { type: 'select' },
+      control: 'select',
       options: [8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48],
       table: { type: { summary: 'TIconSize' } },
     },
@@ -54,39 +41,35 @@ const DocsPreview: TStory = {
 }
 
 const Sizes: TStory = {
-  render: (args) => {
-    return (
-      <Box alignItems="center" gap={16}>
-        <Icon name={args.name} size={16} />
-        <Icon name={args.name} size={24} />
-        <Icon name={args.name} size={32} />
-        <Icon name={args.name} size={40} />
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box alignItems="center" gap={16}>
+      <Icon {...args} size={16} />
+      <Icon {...args} size={24} />
+      <Icon {...args} size={32} />
+      <Icon {...args} size={40} />
+    </Box>
+  ),
 }
 
 const AllIcons: TStory = {
-  render: (args) => {
-    return (
-      <Box flexWrap="wrap" gap={16}>
-        {iconNames.map((iconName) => {
-          return (
-            <Box
-              alignItems="center"
-              flexDirection="column"
-              gap={8}
-              key={iconName}
-              style={{ width: 80 }}
-            >
-              <Icon name={iconName} size={args.size} />
-              <Text className={st.iconName}>{iconName}</Text>
-            </Box>
-          )
-        })}
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box flexWrap="wrap" gap={16}>
+      {ICON_NAMES.map((iconName) => {
+        return (
+          <Box
+            alignItems="center"
+            flexDirection="column"
+            gap={8}
+            key={iconName}
+            style={{ width: 80 }}
+          >
+            <Icon {...args} name={iconName} />
+            <Text className={st.iconName}>{iconName}</Text>
+          </Box>
+        )
+      })}
+    </Box>
+  ),
 }
 
 export { DocsPreview, Sizes, AllIcons }

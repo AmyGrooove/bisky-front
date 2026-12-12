@@ -2,56 +2,62 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Box } from '@shared/ui/Box'
 import { Icon } from '@shared/ui/Icon'
 import { Button } from '../core/Button'
+import { SIZES } from './SIZES'
+import { VARIANTS } from './VARIANTS'
 
 const meta = {
   title: 'Shared/Button',
   component: Button,
   tags: ['autodocs'],
   args: {
-    children: 'Button',
+    children: 'Кнопка',
+    type: 'button',
     isDisabled: false,
     isLoading: false,
     size: 'medium',
     variant: 'primary',
   },
   argTypes: {
+    type: {
+      control: 'radio',
+      options: ['button', 'submit', 'reset'],
+      table: {
+        type: { summary: 'button | submit | reset' },
+        defaultValue: { summary: 'button' },
+      },
+    },
     className: { control: 'text', table: { type: { summary: 'string' } } },
     onClick: {
       control: false,
       table: { type: { summary: 'MouseEventHandler<HTMLButtonElement>' } },
     },
     ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
-    children: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'ReactNode' },
-      },
-    },
+    children: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     variant: {
-      control: { type: 'radio' },
-      options: ['primary', 'outlined', 'secondary', 'ghost'],
+      control: 'radio',
+      options: VARIANTS,
       table: {
         type: { summary: 'TButtonVariant' },
         defaultValue: { summary: 'primary' },
       },
     },
     size: {
-      control: { type: 'radio' },
-      options: ['small', 'medium', 'big'],
+      control: 'radio',
+      options: SIZES,
       table: {
         type: { summary: 'TButtonSize' },
         defaultValue: { summary: 'medium' },
       },
     },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
     isLoading: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
@@ -68,81 +74,51 @@ const DocsPreview: TStory = {
 }
 
 const Sizes: TStory = {
-  render: (args) => {
-    return (
-      <Box alignItems="center" gap={12}>
-        <Button {...args} size="small">
-          {args.children}
-        </Button>
-        <Button {...args} size="medium">
-          {args.children}
-        </Button>
-        <Button {...args} size="big">
-          {args.children}
-        </Button>
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box alignItems="center" gap={12}>
+      {SIZES.map((size) => (
+        <Button {...args} key={size} size={size} />
+      ))}
+    </Box>
+  ),
 }
 
 const Variants: TStory = {
-  render: (args) => {
-    return (
-      <Box flexWrap="wrap" gap={12}>
-        <Button {...args} variant="primary">
-          {args.children}
-        </Button>
-        <Button {...args} variant="outlined">
-          {args.children}
-        </Button>
-        <Button {...args} variant="secondary">
-          {args.children}
-        </Button>
-        <Button {...args} variant="ghost">
-          {args.children}
-        </Button>
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box flexWrap="wrap" gap={12}>
+      {VARIANTS.map((variant) => (
+        <Button {...args} key={variant} variant={variant} />
+      ))}
+    </Box>
+  ),
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const Loading: TStory = {
-  args: {
-    isLoading: true,
-  },
+  args: { isLoading: true },
 }
 
 const WithIcons: TStory = {
-  render: (args) => {
-    return (
-      <Box flexWrap="wrap" gap={12}>
-        <Button {...args}>
-          <Icon name="plus" />
-          {args.children}
-        </Button>
-        <Button {...args}>
-          {args.children}
-          <Icon name="download" />
-        </Button>
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box flexWrap="wrap" gap={12}>
+      <Button {...args}>
+        <Icon name="plus" />
+        {args.children}
+      </Button>
+      <Button {...args}>
+        {args.children}
+        <Icon name="download" />
+      </Button>
+    </Box>
+  ),
 }
 
 const IconOnly: TStory = {
-  render: (args) => {
-    return (
-      <Button {...args}>
-        <Icon name="search" />
-      </Button>
-    )
-  },
+  args: { children: <Icon name="search" /> },
+  argTypes: { children: { control: false } },
 }
 
 export { DocsPreview, Sizes, Variants, Disabled, Loading, WithIcons, IconOnly }

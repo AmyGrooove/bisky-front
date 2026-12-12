@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { SingleToggle } from '../core/SingleToggle'
 
 const meta = {
@@ -10,7 +12,7 @@ const meta = {
     icon: 'filter',
     isDisabled: false,
     label: 'Показывать фильтры',
-    onChange: () => {},
+    onChange: fn(),
     isPressed: false,
   },
   argTypes: {
@@ -30,20 +32,14 @@ const meta = {
     },
   },
   render: (args) => {
-    const [isPressed, setIsPressed] = useState(args.isPressed)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return (
-      <SingleToggle
-        className={args.className}
-        hintText={args.hintText}
-        icon={args.icon}
-        isDisabled={args.isDisabled}
-        label={args.label}
-        onChange={setIsPressed}
-        ref={args.ref}
-        isPressed={isPressed}
-      />
-    )
+    const handleChange = (isPressed: boolean) => {
+      args.onChange(isPressed)
+      updateArgs({ isPressed })
+    }
+
+    return <SingleToggle {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof SingleToggle>
 
@@ -64,9 +60,11 @@ const DocsPreview: TStory = {
   },
 }
 
+const Default: TStory = {}
+
 const Disabled: TStory = {
   args: { isDisabled: true },
 }
 
-export { DocsPreview, Disabled }
+export { DocsPreview, Default, Disabled }
 export default meta

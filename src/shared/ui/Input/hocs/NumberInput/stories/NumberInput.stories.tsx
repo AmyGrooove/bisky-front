@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { NumberInput } from '../core/NumberInput'
 
 const meta = {
@@ -8,12 +10,20 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
+    isPlaceholderVisibleOnFocus: false,
     label: 'Количество',
-    onChange: () => {},
+    onChange: fn(),
     placeholder: 'Введите число',
-    value: 14235324,
+    value: 42,
   },
   argTypes: {
+    isPlaceholderVisibleOnFocus: {
+      control: 'boolean',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
     autoComplete: { control: 'text', table: { type: { summary: 'string' } } },
     name: { control: 'text', table: { type: { summary: 'string' } } },
     className: { control: 'text' },
@@ -40,9 +50,14 @@ const meta = {
     },
   },
   render: (args) => {
-    const [value, setValue] = useState<number | null>(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <NumberInput {...args} onChange={setValue} value={value} />
+    const handleChange = (value: number | null) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <NumberInput {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof NumberInput>
 
@@ -59,7 +74,7 @@ const DocsPreview: TStory = {
 
 const MaximumSafeInteger: TStory = {
   args: {
-    hintText: 'Попробуйте дописать цифру: значение должно остаться прежним.',
+    hintText: 'Достигнуто максимальное целое число, которое можно ввести',
     value: Number.MAX_SAFE_INTEGER,
   },
 }

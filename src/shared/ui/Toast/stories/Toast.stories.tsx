@@ -8,6 +8,7 @@ import { showPromiseToast } from '../functions/showPromiseToast'
 import { showToast } from '../functions/showToast'
 import { updateToast } from '../functions/updateToast'
 import { TOAST_MANAGER } from '../static/TOAST_MANAGER'
+import { NOTIFICATIONS } from './NOTIFICATIONS'
 
 const meta = {
   title: 'Shared/Toast',
@@ -44,56 +45,15 @@ const DocsPreview: TStory = {
 }
 
 const Types: TStory = {
-  render: () => {
-    const handleShowSuccessToast = () => {
-      showToast({
-        title: 'Успешно',
-        type: 'success',
-      })
-    }
-
-    const handleShowInfoToast = () => {
-      showToast({
-        description: 'Доступна новая версия',
-        title: 'Информация',
-        type: 'info',
-      })
-    }
-
-    const handleShowWarningToast = () => {
-      showToast({
-        description: 'Проверьте заполнение формы',
-        title: 'Внимание',
-        type: 'warning',
-      })
-    }
-
-    const handleShowErrorToast = () => {
-      showToast({
-        description: 'Не удалось сохранить данные',
-        title: 'Ошибка',
-        type: 'error',
-      })
-    }
-
-    const handleShowLoadingToast = () => {
-      showToast({
-        description: 'Подождите немного',
-        title: 'Загрузка',
-        type: 'loading',
-      })
-    }
-
-    return (
-      <Box flexWrap="wrap" gap={12}>
-        <Button onClick={handleShowSuccessToast}>Успех</Button>
-        <Button onClick={handleShowInfoToast}>Информация</Button>
-        <Button onClick={handleShowWarningToast}>Внимание</Button>
-        <Button onClick={handleShowErrorToast}>Ошибка</Button>
-        <Button onClick={handleShowLoadingToast}>Загрузка</Button>
-      </Box>
-    )
-  },
+  render: () => (
+    <Box flexWrap="wrap" gap={12}>
+      {NOTIFICATIONS.map((notification) => (
+        <Button key={notification.type} onClick={() => showToast(notification)}>
+          {notification.title}
+        </Button>
+      ))}
+    </Box>
+  ),
 }
 
 const WithAction: TStory = {
@@ -111,7 +71,7 @@ const WithAction: TStory = {
       })
     }
 
-    return <Button onClick={handleShowToast}>Показать действие</Button>
+    return <Button onClick={handleShowToast}>Удалить элемент</Button>
   },
 }
 
@@ -124,7 +84,7 @@ const PromiseToast: TStory = {
         }, 1200)
       })
 
-      void showPromiseToast<string>({
+      void showPromiseToast({
         error: {
           description: 'Повторите попытку позже',
           title: 'Не удалось обновить данные',
@@ -142,22 +102,19 @@ const PromiseToast: TStory = {
       })
     }
 
-    return <Button onClick={handleRunPromise}>Запустить promise</Button>
+    return <Button onClick={handleRunPromise}>Обновить данные</Button>
   },
 }
 
 const Stack: TStory = {
   render: () => {
     const handleShowStack = () => {
-      Array.from({ length: 5 }, (_, index) => {
-        showToast({
-          description: `Описание уведомления №${index + 1}`,
-          title: `Уведомление №${index + 1}`,
-        })
-      })
+      for (let index = 1; index <= 5; index++) {
+        showToast({ title: `Уведомление №${index}` })
+      }
     }
 
-    return <Button onClick={handleShowStack}>Показать стек</Button>
+    return <Button onClick={handleShowStack}>Показать пять уведомлений</Button>
   },
 }
 
@@ -189,14 +146,15 @@ const LongContent: TStory = {
     const handleShowToast = () => {
       showToast({
         description:
-          'Это длинное описание проверяет перенос строк и сохраняет доступными действие и кнопку закрытия.',
-        title:
-          'Уведомление с достаточно длинным заголовком для проверки адаптивной раскладки',
+          'Мы сохранили все изменения. Теперь вы можете поделиться ссылкой или продолжить редактирование коллекции',
+        title: 'Все изображения из выбранной папки добавлены в вашу коллекцию',
         type: 'info',
       })
     }
 
-    return <Button onClick={handleShowToast}>Показать длинное</Button>
+    return (
+      <Button onClick={handleShowToast}>Показать длинное уведомление</Button>
+    )
   },
 }
 

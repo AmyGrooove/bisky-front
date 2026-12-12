@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Box } from '@shared/ui/Box'
 import { fn } from 'storybook/test'
 import { UploadField } from '../core/UploadField'
+import { VARIANTS } from './VARIANTS'
 
 const meta = {
   title: 'Shared/UploadField',
@@ -13,16 +14,10 @@ const meta = {
     variant: 'big',
   },
   argTypes: {
-    accept: {
-      control: { type: 'text' },
-      table: { type: { summary: 'string' } },
-    },
-    className: {
-      control: { type: 'text' },
-      table: { type: { summary: 'string' } },
-    },
+    accept: { control: 'text', table: { type: { summary: 'string' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
@@ -33,8 +28,8 @@ const meta = {
       table: { type: { summary: '(file: File) => void' } },
     },
     variant: {
-      control: { type: 'radio' },
-      options: ['big', 'small', 'mini'],
+      control: 'radio',
+      options: VARIANTS,
       table: {
         type: { summary: "'big' | 'small' | 'mini'" },
         defaultValue: { summary: 'big' },
@@ -51,27 +46,21 @@ const DocsPreview: TStory = {
 }
 
 const Variants: TStory = {
-  render: (args) => {
-    return (
-      <Box flexDirection="column" gap={12}>
-        <UploadField {...args} variant="big" />
-        <UploadField {...args} variant="small" />
-        <UploadField {...args} variant="mini" />
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box flexDirection="column" gap={12}>
+      {VARIANTS.map((variant) => (
+        <UploadField {...args} key={variant} variant={variant} />
+      ))}
+    </Box>
+  ),
 }
 
 const ImagesOnly: TStory = {
-  args: {
-    accept: 'image/*',
-  },
+  args: { accept: 'image/*' },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 export { DocsPreview, Variants, ImagesOnly, Disabled }

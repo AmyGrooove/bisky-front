@@ -1,14 +1,8 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
 import { InputGroup } from '../core/InputGroup'
 import type { IInputGroupProps } from '../types/IInputGroupProps'
-
-const inputs: IInputGroupProps['inputs'] = [
-  { name: 'firstName', placeholder: 'Имя' },
-  { name: 'lastName', placeholder: 'Фамилия' },
-  { name: 'email', placeholder: 'Почта' },
-  { name: 'phone', placeholder: 'Телефон' },
-].map((input) => ({ ...input, value: '', onChange: () => {} }))
+import { INPUTS } from './INPUTS'
 
 const InputGroupPreview = (props: IInputGroupProps) => {
   const { inputs } = props
@@ -29,16 +23,14 @@ const meta = {
   title: 'Shared/InputGroup',
   component: InputGroup,
   tags: ['autodocs'],
-  args: {
-    inputs: inputs.slice(0, 2),
-  },
+  args: { inputs: INPUTS.slice(0, 2) },
   argTypes: {
     inputs: {
       control: false,
       table: { type: { summary: 'readonly IInputGroupItem[]' } },
     },
   },
-  render: (args) => <InputGroupPreview {...args} />,
+  render: InputGroupPreview,
 } satisfies Meta<typeof InputGroup>
 
 type TStory = StoryObj<typeof meta>
@@ -51,11 +43,11 @@ const DocsPreview: TStory = {
 const TwoInputs: TStory = {}
 
 const ThreeInputs: TStory = {
-  args: { inputs: inputs.slice(0, 3) },
+  args: { inputs: INPUTS.slice(0, 3) },
 }
 
 const FourInputs: TStory = {
-  args: { inputs },
+  args: { inputs: INPUTS },
 }
 
 export { DocsPreview, TwoInputs, ThreeInputs, FourInputs }

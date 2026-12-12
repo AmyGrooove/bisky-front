@@ -4,29 +4,26 @@ import { useState } from 'react'
 import { expect, fn, spyOn, waitFor, within } from 'storybook/test'
 
 import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+import { DialogProvider } from '@providers/DialogProvider'
 import { ENV } from '@shared/static/ENV'
 import { Button } from '@shared/ui/Button'
-import { closeDialog, Dialog } from '@shared/ui/Dialog'
-import { Text } from '@shared/ui/Text'
+import { closeDialog } from '@shared/ui/Dialog'
 import { NoAuthorizeModal } from '../core/NoAuthorizeModal'
 import { openNoAuthorizeModal } from '../functions/openNoAuthorizeModal'
+import { DEMO_REGISTRATION } from './DEMO_REGISTRATION'
+import { TRIGGER_LABEL } from './TRIGGER_LABEL'
 
-const DEMO_REGISTRATION = {
-  username: 'demo_user',
-  accessCode: '0123456789abcdef0123456789abcdef',
-}
-const TRIGGER_LABEL = 'Открыть диалог входа'
+const text = getEntitiesText('ru')
 
 const meta = {
   title: 'Entities/UserSession/NoAuthorizeModal',
   component: NoAuthorizeModal,
   tags: ['autodocs'],
-  args: {
-    onSuccess: fn(),
-  },
+  args: { onSuccess: fn() },
   argTypes: {
     onSuccess: {
       control: false,
+      description: 'Вызывается после успешного входа',
     },
   },
   parameters: {
@@ -73,16 +70,15 @@ const meta = {
 
       return (
         <QueryClientProvider client={queryClient}>
-          <Story />
-          <Dialog />
+          <DialogProvider>
+            <Story />
+          </DialogProvider>
         </QueryClientProvider>
       )
     },
   ],
   render: (args) => (
-    <Button onClick={() => openNoAuthorizeModal(args)}>
-      <Text render={<span />}>{TRIGGER_LABEL}</Text>
-    </Button>
+    <Button onClick={() => openNoAuthorizeModal(args)}>{TRIGGER_LABEL}</Button>
   ),
 } satisfies Meta<typeof NoAuthorizeModal>
 
@@ -90,7 +86,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => meta.render({}),
+  render: () => meta.render(meta.args),
 }
 
 const SignInRequired = {
@@ -100,7 +96,7 @@ const SignInRequired = {
     const preview = within(canvasElement.ownerDocument.body)
     const dialog = within(await preview.findByRole('dialog'))
     const accessCodeInput = dialog.getByPlaceholderText(
-      getEntitiesText('ru').noAuthorizeModal.fields.accessCode,
+      text.noAuthorizeModal.fields.accessCode,
     )
     await waitFor(async () => {
       await expect(accessCodeInput).toHaveFocus()
@@ -113,7 +109,6 @@ const Registered = {
     await SignInRequired.play(context)
 
     const { canvasElement, userEvent } = context
-    const text = getEntitiesText('ru')
     const preview = within(canvasElement.ownerDocument.body)
     const dialog = within(preview.getByRole('dialog'))
     await userEvent.click(

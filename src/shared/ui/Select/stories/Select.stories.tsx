@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Select } from '../core/Select'
-
-const DENSITY_OPTIONS = [
-  { value: 'default', label: 'Стандартная' },
-  { value: 'comfortable', label: 'Комфортная' },
-  { value: 'compact', label: 'Компактная' },
-]
+import { DENSITY_OPTIONS } from './DENSITY_OPTIONS'
 
 const meta = {
   title: 'Shared/Select',
@@ -14,9 +11,9 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
-    value: null,
+    onChange: fn(),
     options: DENSITY_OPTIONS,
+    value: null,
   },
   argTypes: {
     className: { control: 'text' },
@@ -24,56 +21,39 @@ const meta = {
     options: { control: 'object' },
     ref: { control: false },
     value: { control: 'text' },
-    errorText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    errorText: { control: 'text', table: { type: { summary: 'string' } } },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
     icon: {
-      control: { type: 'select' },
+      control: 'select',
       options: ['search', 'eye', 'info'],
-      table: {
-        type: { summary: 'TIconName' },
-      },
+      table: { type: { summary: 'TIconName' } },
     },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
     isRequired: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    placeholder: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
+    placeholder: { control: 'text', table: { type: { summary: 'string' } } },
   },
   render: (args) => {
-    const [value, setValue] = useState<string | null>(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Select {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string | null) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <Select {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof Select>
 
@@ -96,44 +76,31 @@ const DocsPreview: TStory = {
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Плотность',
-  },
+  args: { label: 'Плотность' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Настройка меняет расстояние между строками.',
-  },
+  args: { hintText: 'Плотность задаёт расстояние между строками' },
 }
 
 const WithPlaceholder: TStory = {
-  args: {
-    placeholder: 'Выберите плотность',
-  },
+  args: { placeholder: 'Выберите плотность' },
 }
 
 const WithError: TStory = {
-  args: {
-    errorText: 'Выберите один из вариантов.',
-  },
+  args: { errorText: 'Выберите один из вариантов' },
 }
 
 const WithIcon: TStory = {
-  args: {
-    icon: 'search',
-  },
+  args: { icon: 'search' },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const DisabledWithValue: TStory = {
   args: {
-    hintText: 'Выбор и очистка недоступны.',
     isDisabled: true,
     value: 'default',
   },
@@ -141,18 +108,15 @@ const DisabledWithValue: TStory = {
 
 const DisabledOption: TStory = {
   args: {
-    options: [
-      { value: 'default', label: 'Стандартная' },
-      { value: 'comfortable', label: 'Комфортная', isDisabled: true },
-      { value: 'compact', label: 'Компактная' },
-    ],
+    options: DENSITY_OPTIONS.map((option) => ({
+      ...option,
+      isDisabled: option.value === 'comfortable',
+    })),
   },
 }
 
 const Required: TStory = {
-  args: {
-    isRequired: true,
-  },
+  args: { isRequired: true },
 }
 
 export {

@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { OtpInput } from '../core/OtpInput'
 
 const meta = {
@@ -8,7 +10,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
+    onChange: fn(),
     value: '',
   },
   argTypes: {
@@ -16,10 +18,11 @@ const meta = {
       control: false,
       table: { type: { summary: '(value: string) => void' } },
     },
-    value: {
+    ref: {
       control: false,
-      table: { type: { summary: 'string' } },
+      table: { type: { summary: 'Ref<HTMLInputElement>' } },
     },
+    value: { control: 'text', table: { type: { summary: 'string' } } },
     className: { control: 'text' },
     isDisabled: {
       control: 'boolean',
@@ -27,9 +30,14 @@ const meta = {
     },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <OtpInput {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <OtpInput {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof OtpInput>
 
@@ -44,9 +52,11 @@ const DocsPreview: TStory = {
   },
 }
 
+const Default: TStory = {}
+
 const Disabled: TStory = {
   args: { isDisabled: true },
 }
 
-export { DocsPreview, Disabled }
+export { DocsPreview, Default, Disabled }
 export default meta

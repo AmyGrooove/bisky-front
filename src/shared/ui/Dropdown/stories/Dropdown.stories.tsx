@@ -13,78 +13,40 @@ const meta = {
     children: <button type="button">Открыть список</button>,
     content: 'Содержимое выпадающего списка',
     isDisabled: false,
-    isOpen: undefined,
     side: 'bottom',
   },
   argTypes: {
     align: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['start', 'center', 'end'],
       table: {
         type: { summary: 'TDropdownAlign' },
         defaultValue: { summary: 'center' },
       },
     },
-    children: {
-      control: false,
-      table: {
-        type: { summary: 'ReactElement' },
-      },
-    },
-    className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    content: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'ReactNode' },
-      },
-    },
+    children: { control: false, table: { type: { summary: 'ReactElement' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    content: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    isOpen: {
-      control: false,
-      table: {
-        type: { summary: 'boolean' },
-      },
-    },
+    isOpen: { control: false, table: { type: { summary: 'boolean' } } },
     onOpenChange: {
       control: false,
-      table: {
-        type: { summary: '(isOpen: boolean) => void' },
-      },
+      table: { type: { summary: '(isOpen: boolean) => void' } },
     },
     side: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['top', 'right', 'bottom', 'left'],
       table: {
         type: { summary: 'TDropdownSide' },
         defaultValue: { summary: 'bottom' },
       },
     },
-  },
-  render: (args) => {
-    return (
-      <Dropdown
-        align={args.align}
-        className={args.className}
-        content={args.content}
-        isDisabled={args.isDisabled}
-        isOpen={args.isOpen}
-        onOpenChange={args.onOpenChange}
-        side={args.side}
-      >
-        {args.children}
-      </Dropdown>
-    )
   },
 } satisfies Meta<typeof Dropdown>
 
@@ -99,10 +61,10 @@ const DocsPreview: TStory = {
   ),
 }
 
+const Default: TStory = {}
+
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const OpenedExternally: TStory = {
@@ -111,28 +73,14 @@ const OpenedExternally: TStory = {
 
     return (
       <Box alignItems="center" gap={8}>
-        <Button
-          onClick={() => {
-            setIsOpen(true)
-          }}
-        >
+        <Button isDisabled={args.isDisabled} onClick={() => setIsOpen(true)}>
           Открыть снаружи
         </Button>
-        <Dropdown
-          align={args.align}
-          className={args.className}
-          content={args.content}
-          isDisabled={args.isDisabled}
-          isOpen={isOpen}
-          onOpenChange={setIsOpen}
-          side={args.side}
-        >
-          {args.children}
-        </Dropdown>
+        <Dropdown {...args} isOpen={isOpen} onOpenChange={setIsOpen} />
       </Box>
     )
   },
 }
 
-export { DocsPreview, Disabled, OpenedExternally }
+export { DocsPreview, Default, Disabled, OpenedExternally }
 export default meta

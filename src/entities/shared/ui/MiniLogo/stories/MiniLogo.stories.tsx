@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 import { Box } from '@shared/ui/Box'
 import { MiniLogo } from '../core/MiniLogo'
+import { SIZES } from './SIZES'
 
 const meta = {
   title: 'Entities/Shared/MiniLogo',
@@ -13,12 +14,10 @@ const meta = {
     isOnlyIcon: false,
   },
   argTypes: {
-    className: {
-      control: 'text',
-    },
+    className: { control: 'text' },
     size: {
       control: 'radio',
-      options: ['small', 'medium', 'big'],
+      options: SIZES,
       table: { defaultValue: { summary: 'medium' } },
     },
     isDisabled: {
@@ -42,9 +41,9 @@ const DocsPreview: TStory = {
 const Sizes: TStory = {
   render: (args) => (
     <Box alignItems="center" flexWrap="wrap" gap={12}>
-      <MiniLogo {...args} size="small" />
-      <MiniLogo {...args} size="medium" />
-      <MiniLogo {...args} size="big" />
+      {SIZES.map((size) => (
+        <MiniLogo {...args} key={size} size={size} />
+      ))}
     </Box>
   ),
 }

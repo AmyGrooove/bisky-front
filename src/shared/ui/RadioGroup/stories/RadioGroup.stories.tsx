@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { RadioGroup } from '../core/RadioGroup'
-
-const options = [
-  { value: 'default', label: 'Стандартная' },
-  { value: 'comfortable', label: 'Комфортная' },
-  { value: 'compact', label: 'Компактная' },
-]
+import { OPTIONS } from './OPTIONS'
 
 const meta = {
   title: 'Shared/RadioGroup',
@@ -14,8 +11,8 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
-    options,
+    onChange: fn(),
+    options: OPTIONS,
     value: 'default',
   },
   argTypes: {
@@ -32,30 +29,18 @@ const meta = {
       control: false,
       table: { type: { summary: 'Ref<HTMLDivElement>' } },
     },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
     value: {
-      control: { type: 'select' },
-      options: options.map((option) => {
-        return option.value
-      }),
+      control: 'select',
+      options: OPTIONS.map((option) => option.value),
       table: {
         type: { summary: 'string' },
         defaultValue: { summary: 'default' },
@@ -63,9 +48,14 @@ const meta = {
     },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <RadioGroup {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <RadioGroup {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof RadioGroup>
 
@@ -76,36 +66,29 @@ const DocsPreview: TStory = {
   render: () => {
     const [value, setValue] = useState('default')
 
-    return <RadioGroup value={value} onChange={setValue} options={options} />
+    return <RadioGroup value={value} onChange={setValue} options={OPTIONS} />
   },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const DisabledOption: TStory = {
   args: {
-    options: [
-      { value: 'default', label: 'Стандартная' },
-      { value: 'comfortable', label: 'Комфортная', isDisabled: true },
-      { value: 'compact', label: 'Компактная' },
-    ],
+    options: OPTIONS.map((option) => ({
+      ...option,
+      isDisabled: option.value === 'comfortable',
+    })),
   },
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Можно изменить позже',
-  },
+  args: { label: 'Плотность списка' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Можно изменить позже',
-  },
+  args: { hintText: 'Можно изменить позже' },
 }
 
 export { DocsPreview, Disabled, DisabledOption, WithLabel, WithHint }

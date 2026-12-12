@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { CheckboxGroup } from '../core/CheckboxGroup'
-
-const options = [
-  { value: 'email', label: 'Получать уведомления на почту' },
-  { value: 'push', label: 'Получать push-уведомления' },
-  { value: 'messages', label: 'Получать уведомления о новых сообщениях' },
-]
+import { OPTIONS } from './OPTIONS'
 
 const meta = {
   title: 'Shared/CheckboxGroup',
@@ -14,8 +11,8 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
-    options,
+    onChange: fn(),
+    options: OPTIONS,
     value: ['email'],
   },
   argTypes: {
@@ -33,30 +30,25 @@ const meta = {
       control: false,
       table: { type: { summary: 'Ref<HTMLDivElement>' } },
     },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <CheckboxGroup {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string[]) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <CheckboxGroup {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof CheckboxGroup>
 
@@ -67,40 +59,29 @@ const DocsPreview: TStory = {
   render: () => {
     const [value, setValue] = useState(['email'])
 
-    return <CheckboxGroup value={value} onChange={setValue} options={options} />
+    return <CheckboxGroup value={value} onChange={setValue} options={OPTIONS} />
   },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const DisabledOption: TStory = {
   args: {
-    options: [
-      { value: 'email', label: 'Получать уведомления на почту' },
-      {
-        value: 'push',
-        label: 'Получать push-уведомления',
-        isDisabled: true,
-      },
-      { value: 'messages', label: 'Получать уведомления о новых сообщениях' },
-    ],
+    options: OPTIONS.map((option) => ({
+      ...option,
+      isDisabled: option.value === 'push',
+    })),
   },
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Настройки уведомлений',
-  },
+  args: { label: 'Настройки уведомлений' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Можно изменить позже в настройках профиля.',
-  },
+  args: { hintText: 'Можно изменить позже в настройках профиля' },
 }
 
 export { DocsPreview, Disabled, DisabledOption, WithLabel, WithHint }

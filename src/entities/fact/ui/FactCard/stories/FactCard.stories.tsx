@@ -2,15 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 import { Box } from '@shared/ui/Box'
 import { FactCard } from '../core/FactCard'
-
-const DEMO_FACT = {
-  text: 'Свет от Солнца доходит до Земли примерно за восемь минут.',
-  author: {
-    userId: '507f1f77bcf86cd799439011',
-    displayName: 'lunar_fox',
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
-  },
-}
+import { DEMO_FACT } from './DEMO_FACT'
+import { VARIANTS } from './VARIANTS'
 
 const meta = {
   title: 'Entities/Fact/FactCard',
@@ -21,15 +14,11 @@ const meta = {
     variant: 'big',
   },
   argTypes: {
-    data: {
-      control: 'object',
-    },
-    className: {
-      control: 'text',
-    },
+    data: { control: 'object' },
+    className: { control: 'text' },
     variant: {
       control: 'radio',
-      options: ['small', 'big'],
+      options: VARIANTS,
       table: { defaultValue: { summary: 'big' } },
     },
   },
@@ -45,8 +34,9 @@ const DocsPreview: TStory = {
 const Variants: TStory = {
   render: (args) => (
     <Box flexDirection="column" gap={12}>
-      <FactCard {...args} variant="big" />
-      <FactCard {...args} variant="small" />
+      {VARIANTS.map((variant) => (
+        <FactCard {...args} key={variant} variant={variant} />
+      ))}
     </Box>
   ),
 }

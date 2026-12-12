@@ -1,13 +1,9 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { ToggleGroup } from '../core/ToggleGroup'
-import type { IToggleGroupOption } from '../types/IToggleGroupOption'
-
-const options: IToggleGroupOption[] = [
-  { value: 'filter', label: 'Фильтры', icon: 'filter' },
-  { value: 'image', label: 'Изображения', icon: 'image' },
-  { value: 'download', label: 'Загрузки', icon: 'download' },
-]
+import { OPTIONS } from './OPTIONS'
 
 const meta = {
   title: 'Shared/ToggleGroup',
@@ -15,8 +11,8 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
-    options,
+    onChange: fn(),
+    options: OPTIONS,
     value: ['filter'],
   },
   argTypes: {
@@ -34,30 +30,25 @@ const meta = {
       control: false,
       table: { type: { summary: 'Ref<HTMLDivElement>' } },
     },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <ToggleGroup {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string[]) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <ToggleGroup {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof ToggleGroup>
 
@@ -68,36 +59,29 @@ const DocsPreview: TStory = {
   render: () => {
     const [value, setValue] = useState(['filter'])
 
-    return <ToggleGroup value={value} onChange={setValue} options={options} />
+    return <ToggleGroup value={value} onChange={setValue} options={OPTIONS} />
   },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const DisabledOption: TStory = {
   args: {
-    options: [
-      { value: 'filter', label: 'Фильтры', icon: 'filter' },
-      { value: 'image', label: 'Изображения', icon: 'image', isDisabled: true },
-      { value: 'download', label: 'Загрузки', icon: 'download' },
-    ],
+    options: OPTIONS.map((option) => ({
+      ...option,
+      isDisabled: option.value === 'image',
+    })),
   },
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Показывать в выдаче',
-  },
+  args: { label: 'Показывать в выдаче' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Можно выбрать несколько вариантов.',
-  },
+  args: { hintText: 'Можно выбрать несколько вариантов' },
 }
 
 export { DocsPreview, Disabled, DisabledOption, WithLabel, WithHint }

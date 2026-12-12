@@ -4,48 +4,35 @@ import { useState } from 'react'
 import { expect, fn, spyOn, within } from 'storybook/test'
 
 import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
-import type { IWhoamiResponse } from '@entities/user/api/useGetWhoami'
 import { DialogProvider } from '@providers/DialogProvider'
 import { ToastProvider } from '@providers/ToastProvider'
 import { ENV } from '@shared/static/ENV'
 import { Button } from '@shared/ui/Button'
 import { closeDialog } from '@shared/ui/Dialog'
-import { Text } from '@shared/ui/Text'
 
 import { AddInListModal } from '../core/AddInListModal'
 import { useOpenAddInListModal } from '../hooks/useOpenAddInListModal'
+import { LIBRARY_STATUSES } from '../static/LIBRARY_STATUSES'
+import { ACCOUNT } from './ACCOUNT'
+import { TRIGGER_LABEL } from './TRIGGER_LABEL'
 
-const ITEM_ID = '000000000000000000000001'
-const TRIGGER_LABEL = 'Открыть список статусов'
-const ACCOUNT = {
-  user: {
-    userId: '000000000000000000000002',
-    username: 'demo_user',
-    displayName: 'Пользователь',
-    avatarUrl: null,
-    role: 'user',
-    language: 'ru',
-  },
-  session: {
-    sessionId: '000000000000000000000003',
-    country: 'ru',
-    expiresAt: '2099-01-01T00:00:00.000Z',
-  },
-} satisfies IWhoamiResponse
+const text = getEntitiesText('ru')
 
 const meta = {
   title: 'Entities/UserItem/AddInListModal',
   component: AddInListModal,
   tags: ['autodocs'],
   args: {
-    itemId: ITEM_ID,
+    itemId: '000000000000000000000001',
     currentStatus: null,
     onStatusChange: fn(),
   },
   argTypes: {
-    itemId: { control: false },
+    itemId: { control: false, description: 'Идентификатор тайтла' },
     currentStatus: {
-      control: { type: 'select' },
+      control: 'select',
+      description:
+        'Статус тайтла в библиотеке. null означает, что тайтл ещё не добавлен',
       options: [
         null,
         'planned',
@@ -57,7 +44,10 @@ const meta = {
         'blocked',
       ],
     },
-    onStatusChange: { control: false },
+    onStatusChange: {
+      control: false,
+      description: 'Вызывается после сохранения или удаления статуса',
+    },
   },
   parameters: {
     docs: { story: { inline: false, iframeHeight: 440 } },
@@ -126,25 +116,29 @@ const meta = {
     const openAddInListModal = useOpenAddInListModal()
 
     return (
-      <Button onClick={() => openAddInListModal(args)}>
-        <Text render={<span />}>{TRIGGER_LABEL}</Text>
-      </Button>
+      <Button onClick={() => openAddInListModal(args)}>{TRIGGER_LABEL}</Button>
     )
   },
 } satisfies Meta<typeof AddInListModal>
 
 type TStory = StoryObj<typeof meta>
 
-const getDialog = async (canvasElement: HTMLElement) => {
-  const preview = within(canvasElement.ownerDocument.body)
-  const dialog = await preview.findByRole('dialog')
+type TPlayContext = Parameters<NonNullable<TStory['play']>>[0]
 
-  return within(dialog)
+const openDialog = async (context: TPlayContext) => {
+  const { canvas, canvasElement, userEvent } = context
+
+  await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
+
+  const preview = within(canvasElement.ownerDocument.body)
+  const popup = await preview.findByRole('dialog')
+
+  return { popup, dialog: within(popup) }
 }
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => meta.render({ itemId: ITEM_ID, currentStatus: null }),
+  render: () => meta.render(meta.args),
 }
 
 const ItemOutsideLibrary = {
@@ -153,20 +147,10 @@ const ItemOutsideLibrary = {
       description: { story: 'У тайтла ещё нет статуса в личной библиотеке' },
     },
   },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
+  play: async (context) => {
+    const { dialog, popup } = await openDialog(context)
 
-    const preview = within(canvasElement.ownerDocument.body)
-    const popup = await preview.findByRole('dialog')
-    const dialog = within(popup)
-    const text = getEntitiesText('ru')
-
-    for (const action of [
-      'planned',
-      'inProgress',
-      'completed',
-      'dropped',
-    ] as const) {
+    for (const action of LIBRARY_STATUSES) {
       await expect(
         dialog.getByRole('button', {
           name: text.userItem.addInListModal.actions[action],
@@ -193,11 +177,8 @@ const CompletedItem = {
       },
     },
   },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
-
-    const dialog = await getDialog(canvasElement)
-    const text = getEntitiesText('ru')
+  play: async (context) => {
+    const { dialog } = await openDialog(context)
 
     await expect(
       dialog.queryByRole('button', {
@@ -224,11 +205,8 @@ const SignInRequired = {
       description: { story: 'Гость сначала видит окно входа и регистрации' },
     },
   },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
-
-    const dialog = await getDialog(canvasElement)
-    const text = getEntitiesText('ru')
+  play: async (context) => {
+    const { dialog } = await openDialog(context)
 
     await expect(
       dialog.getByPlaceholderText(text.noAuthorizeModal.fields.accessCode),

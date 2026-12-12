@@ -1,6 +1,5 @@
-import { Text } from '@shared/ui/Text'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import type { CSSProperties } from 'react'
+import { Text } from '@shared/ui/Text'
 import { Box } from '../core/Box'
 
 const meta = {
@@ -9,7 +8,28 @@ const meta = {
   tags: ['autodocs'],
   args: {
     alignItems: 'normal',
-    children: null,
+    children: [1, 2, 3, 4, 5, 6].map((number) => (
+      <Box
+        key={number}
+        alignItems="center"
+        justifyContent="center"
+        style={{
+          backgroundColor: 'var(--color-specific-delta)',
+          borderRadius: 'var(--border-radius-12)',
+          flexShrink: 0,
+          height: 48,
+          width: 48,
+        }}
+      >
+        {number}
+      </Box>
+    )),
+    style: {
+      border: '1px dashed var(--color-specific-delta)',
+      padding: 12,
+      maxWidth: 480,
+      minHeight: 160,
+    },
     flexDirection: 'row',
     flexWrap: 'nowrap',
     gap: 0,
@@ -26,7 +46,7 @@ const meta = {
     },
     style: { control: 'object', table: { type: { summary: 'CSSProperties' } } },
     alignItems: {
-      control: { type: 'select' },
+      control: 'select',
       options: ['normal', 'start', 'center', 'end', 'stretch', 'baseline'],
       table: {
         type: { summary: 'TBoxAlign' },
@@ -34,7 +54,7 @@ const meta = {
       },
     },
     flexDirection: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['row', 'rowReverse', 'column', 'columnReverse'],
       table: {
         type: { summary: 'TBoxDirection' },
@@ -42,7 +62,7 @@ const meta = {
       },
     },
     flexWrap: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['nowrap', 'wrap', 'wrapReverse'],
       table: {
         type: { summary: 'TBoxWrap' },
@@ -50,7 +70,7 @@ const meta = {
       },
     },
     gap: {
-      control: { type: 'select' },
+      control: 'select',
       options: [0, 4, 8, 12, 16, 20, 24, 32, 40, 64],
       table: {
         type: { summary: 'TBoxGap' },
@@ -58,7 +78,7 @@ const meta = {
       },
     },
     justifyContent: {
-      control: { type: 'select' },
+      control: 'select',
       options: [
         'normal',
         'start',
@@ -74,43 +94,12 @@ const meta = {
       },
     },
     isFocusable: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-  },
-  render: (args) => {
-    const itemStyle: CSSProperties = {
-      backgroundColor: 'var(--color-specific-delta)',
-      height: 48,
-      width: 48,
-      flexShrink: 0,
-      borderRadius: 'var(--border-radius-12)',
-      alignItems: 'center',
-      justifyContent: 'center',
-      display: 'flex',
-    }
-
-    return (
-      <Box
-        {...args}
-        style={{
-          border: '1px dashed var(--color-specific-delta)',
-          padding: 12,
-          height: 500,
-          width: 500,
-        }}
-      >
-        <div style={itemStyle}>1</div>
-        <div style={itemStyle}>2</div>
-        <div style={itemStyle}>3</div>
-        <div style={itemStyle}>4</div>
-        <div style={itemStyle}>5</div>
-        <div style={itemStyle}>6</div>
-      </Box>
-    )
   },
 } satisfies Meta<typeof Box>
 
@@ -143,14 +132,13 @@ const FlexDirection: TStory = {
 const FlexWrap: TStory = {
   args: {
     flexWrap: 'wrap',
+    style: { ...meta.args.style, maxWidth: 240 },
     gap: 12,
   },
 }
 
 const Gap: TStory = {
-  args: {
-    gap: 12,
-  },
+  args: { gap: 12 },
 }
 
 const JustifyContent: TStory = {

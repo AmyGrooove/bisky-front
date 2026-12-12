@@ -1,110 +1,71 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { Box } from '@shared/ui/Box'
 import { Carousel } from '../core/Carousel'
-
-const items = [
-  <div
-    key="red"
-    style={{
-      backgroundColor: 'var(--color-specific-alpha)',
-      height: 180,
-      width: 180,
-    }}
-  />,
-  <div
-    key="orange"
-    style={{
-      backgroundColor: 'var(--color-specific-beta)',
-      height: 180,
-      width: 180,
-    }}
-  />,
-  <div
-    key="yellow"
-    style={{
-      backgroundColor: 'var(--color-specific-gamma)',
-      height: 180,
-      width: 180,
-    }}
-  />,
-  <div
-    key="green"
-    style={{
-      backgroundColor: 'var(--color-specific-delta)',
-      height: 180,
-      width: 180,
-    }}
-  />,
-]
+import { GAPS } from './GAPS'
+import { ITEMS } from './ITEMS'
 
 const meta = {
   title: 'Shared/Carousel',
   component: Carousel,
   tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 800 }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     gap: 12,
     isCentered: false,
     isDraggable: true,
     isLoop: false,
     isNavigationVisible: true,
-    items: [],
+    items: ITEMS,
   },
   argTypes: {
     className: { control: 'text', table: { type: { summary: 'string' } } },
-    items: {
-      control: false,
-      table: {
-        type: { summary: 'ReactElement[]' },
-      },
-    },
+    items: { control: false, table: { type: { summary: 'ReactElement[]' } } },
     isNavigationVisible: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
         type: { summary: 'boolean' },
       },
     },
     isDraggable: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         defaultValue: { summary: 'true' },
         type: { summary: 'boolean' },
       },
     },
     autoScrollInterval: {
-      control: { type: 'number' },
-      table: {
-        type: { summary: 'number' },
-      },
+      control: 'number',
+      table: { type: { summary: 'number' } },
     },
     gap: {
-      control: { type: 'radio' },
-      options: [12, 16, 20, 24],
+      control: 'radio',
+      options: GAPS,
       table: {
         defaultValue: { summary: '12' },
         type: { summary: 'TCarouselGap' },
       },
     },
     isCentered: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
         type: { summary: 'boolean' },
       },
     },
     isLoop: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         defaultValue: { summary: 'false' },
         type: { summary: 'boolean' },
       },
     },
-  },
-  render: (args) => {
-    return (
-      <div style={{ width: 800 }}>
-        <Carousel {...args} items={[...items, ...items]} />
-      </div>
-    )
   },
 } satisfies Meta<typeof Carousel>
 
@@ -112,13 +73,11 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => <Carousel items={items} />,
+  render: () => <Carousel items={ITEMS} />,
 }
 
 const DisabledDragging: TStory = {
-  args: {
-    isDraggable: false,
-  },
+  args: { isDraggable: false },
 }
 
 const AutomaticMovement: TStory = {
@@ -129,9 +88,7 @@ const AutomaticMovement: TStory = {
 }
 
 const Centered: TStory = {
-  args: {
-    isCentered: true,
-  },
+  args: { isCentered: true },
 }
 
 const CenteredLooping: TStory = {
@@ -142,25 +99,13 @@ const CenteredLooping: TStory = {
 }
 
 const Gaps: TStory = {
-  render: (args) => {
-    const moreItems = [...items, ...items]
-
-    return (
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 24,
-          width: 800,
-        }}
-      >
-        <Carousel {...args} items={moreItems} gap={12} />
-        <Carousel {...args} items={moreItems} gap={16} />
-        <Carousel {...args} items={moreItems} gap={20} />
-        <Carousel {...args} items={moreItems} gap={24} />
-      </div>
-    )
-  },
+  render: (args) => (
+    <Box flexDirection="column" gap={24}>
+      {GAPS.map((gap) => (
+        <Carousel {...args} gap={gap} key={gap} />
+      ))}
+    </Box>
+  ),
 }
 
 export {

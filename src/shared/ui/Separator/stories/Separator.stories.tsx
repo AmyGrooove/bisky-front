@@ -6,18 +6,11 @@ const meta = {
   title: 'Shared/Separator',
   component: Separator,
   tags: ['autodocs'],
-  args: {
-    orientation: 'horizontal',
-  },
+  args: { orientation: 'horizontal' },
   argTypes: {
-    className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
     orientation: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['horizontal', 'vertical'],
       table: {
         type: { summary: 'TSeparatorOrientation' },
@@ -26,35 +19,19 @@ const meta = {
     },
     ref: {
       control: false,
-      table: {
-        type: { summary: 'Ref<HTMLDivElement>' },
-      },
+      table: { type: { summary: 'Ref<HTMLDivElement>' } },
     },
   },
-  render: (args) => {
-    return (
-      <Box
-        flexDirection={args.orientation === 'horizontal' ? 'column' : 'row'}
-        gap={12}
-      >
-        <div
-          style={{
-            backgroundColor: 'var(--color-accent-deepest)',
-            height: 64,
-            width: 64,
-          }}
-        />
-        <Separator {...args} />
-        <div
-          style={{
-            backgroundColor: 'var(--color-accent-deepest)',
-            height: 64,
-            width: 64,
-          }}
-        />
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box
+      flexDirection={args.orientation === 'horizontal' ? 'column' : 'row'}
+      gap={12}
+    >
+      <span>Обзор</span>
+      <Separator {...args} />
+      <span>Отзывы</span>
+    </Box>
+  ),
 } satisfies Meta<typeof Separator>
 
 type TStory = StoryObj<typeof meta>
@@ -64,16 +41,10 @@ const DocsPreview: TStory = {
   render: () => <Separator />,
 }
 
-const Horizontal: TStory = {
-  args: {
-    orientation: 'horizontal',
-  },
-}
+const Horizontal: TStory = {}
 
 const Vertical: TStory = {
-  args: {
-    orientation: 'vertical',
-  },
+  args: { orientation: 'vertical' },
 }
 
 export { DocsPreview, Horizontal, Vertical }

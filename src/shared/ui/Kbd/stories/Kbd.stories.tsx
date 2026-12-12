@@ -7,33 +7,14 @@ const meta = {
   title: 'Shared/Kbd',
   component: Kbd,
   tags: ['autodocs'],
-  args: {
-    children: 'Ctrl',
-  },
+  args: { children: 'Ctrl' },
   argTypes: {
-    children: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'ReactNode' },
-      },
-    },
-    className: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    ref: {
-      control: false,
-      table: {
-        type: { summary: 'Ref<HTMLElement>' },
-      },
-    },
+    children: { control: 'text', table: { type: { summary: 'ReactNode' } } },
+    className: { control: 'text', table: { type: { summary: 'string' } } },
+    ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
     render: {
       control: false,
-      table: {
-        type: { summary: 'useRender.ComponentProps<"kbd">["render"]' },
-      },
+      table: { type: { summary: 'useRender.ComponentProps<"kbd">["render"]' } },
     },
   },
 } satisfies Meta<typeof Kbd>
@@ -46,39 +27,33 @@ const DocsPreview: TStory = {
 }
 
 const Modifiers: TStory = {
-  render: () => {
-    return (
-      <Box alignItems="center" gap={4}>
-        <Kbd>⌘</Kbd>
-        <Kbd>⇧</Kbd>
-        <Kbd>⌥</Kbd>
-        <Kbd>⌃</Kbd>
-      </Box>
-    )
-  },
+  render: () => (
+    <Box alignItems="center" gap={4}>
+      <Kbd>⌘</Kbd>
+      <Kbd>⇧</Kbd>
+      <Kbd>⌥</Kbd>
+      <Kbd>⌃</Kbd>
+    </Box>
+  ),
 }
 
 const Shortcut: TStory = {
-  render: () => {
-    return (
-      <Box alignItems="center" gap={4}>
-        <Kbd>Ctrl</Kbd>
-        <span>+</span>
-        <Kbd>B</Kbd>
-      </Box>
-    )
-  },
+  render: (args) => (
+    <Box alignItems="center" gap={4}>
+      <Kbd {...args} />
+      <span>+</span>
+      <Kbd>B</Kbd>
+    </Box>
+  ),
 }
 
 const InButton: TStory = {
-  render: () => {
-    return (
-      <Button size="medium" variant="primary">
-        Accept
-        <Kbd>⏎</Kbd>
-      </Button>
-    )
-  },
+  render: () => (
+    <Button>
+      Подтвердить
+      <Kbd>⏎</Kbd>
+    </Button>
+  ),
 }
 
 export { DocsPreview, Modifiers, Shortcut, InButton }

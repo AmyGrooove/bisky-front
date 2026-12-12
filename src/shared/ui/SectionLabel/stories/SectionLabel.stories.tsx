@@ -1,12 +1,11 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { fn } from 'storybook/test'
 import { SectionLabel } from '../core/SectionLabel'
-import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 const meta = {
   title: 'Shared/SectionLabel',
   component: SectionLabel,
   tags: ['autodocs'],
-  parameters: { nextjs: { appDirectory: true } },
   args: {
     children: 'Раздел',
     onBack: fn(),
@@ -23,10 +22,7 @@ const meta = {
       control: false,
       table: { type: { summary: 'readonly TMenuItem[]' } },
     },
-    onBack: {
-      control: false,
-      table: { type: { summary: '() => void' } },
-    },
+    onBack: { control: false, table: { type: { summary: '() => void' } } },
   },
 } satisfies Meta<typeof SectionLabel>
 

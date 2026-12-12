@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Slider } from '../core/Slider'
 
 const meta = {
@@ -12,7 +14,7 @@ const meta = {
     min: 0,
     step: 1,
     value: 0,
-    onChange: () => {},
+    onChange: fn(),
   },
   argTypes: {
     onChange: {
@@ -28,44 +30,44 @@ const meta = {
     hintText: { control: 'text', table: { type: { summary: 'string' } } },
     errorText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
     max: {
-      control: { type: 'number' },
+      control: 'number',
       table: {
         type: { summary: 'number' },
         defaultValue: { summary: '100' },
       },
     },
     min: {
-      control: { type: 'number' },
+      control: 'number',
       table: {
         type: { summary: 'number' },
         defaultValue: { summary: '0' },
       },
     },
     step: {
-      control: { type: 'number' },
+      control: 'number',
       table: {
         type: { summary: 'number' },
         defaultValue: { summary: '1' },
       },
     },
-    value: {
-      control: { type: 'number' },
-      table: {
-        type: { summary: 'number' },
-      },
-    },
+    value: { control: 'number', table: { type: { summary: 'number' } } },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Slider {...args} onChange={setValue} value={value} />
+    const handleChange = (value: number) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <Slider {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof Slider>
 
@@ -81,27 +83,19 @@ const DocsPreview: TStory = {
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Значение',
-  },
+  args: { label: 'Значение' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Выберите значение от 0 до 100.',
-  },
+  args: { hintText: 'Выберите значение от 0 до 100' },
 }
 
 const WithError: TStory = {
-  args: {
-    errorText: 'Выберите корректное значение.',
-  },
+  args: { errorText: 'Выберите корректное значение' },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 export { DocsPreview, WithLabel, WithHint, WithError, Disabled }

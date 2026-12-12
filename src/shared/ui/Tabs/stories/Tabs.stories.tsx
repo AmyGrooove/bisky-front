@@ -1,21 +1,9 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Tabs } from '../core/Tabs'
-
-const TAB_ITEMS = [
-  {
-    value: 'overview',
-    label: 'Обзор',
-  },
-  {
-    value: 'activity',
-    label: 'Активность',
-  },
-  {
-    value: 'settings',
-    label: 'Настройки',
-  },
-]
+import { TAB_ITEMS } from './TAB_ITEMS'
 
 const meta = {
   title: 'Shared/Tabs',
@@ -23,7 +11,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     items: TAB_ITEMS,
-    onChange: () => {},
+    onChange: fn(),
     value: 'overview',
   },
   argTypes: {
@@ -36,23 +24,18 @@ const meta = {
       control: false,
       table: { type: { summary: 'Ref<HTMLDivElement>' } },
     },
-    items: {
-      control: { type: 'object' },
-      table: {
-        type: { summary: 'ITabItem[]' },
-      },
-    },
-    value: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    items: { control: 'object', table: { type: { summary: 'ITabItem[]' } } },
+    value: { control: 'text', table: { type: { summary: 'string' } } },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Tabs {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <Tabs {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof Tabs>
 
@@ -69,42 +52,19 @@ const DocsPreview: TStory = {
 
 const Disabled: TStory = {
   args: {
-    items: [
-      {
-        value: 'overview',
-        label: 'Обзор',
-      },
-      {
-        value: 'disabled',
-        label: 'Недоступно',
-        isDisabled: true,
-      },
-      {
-        value: 'settings',
-        label: 'Настройки',
-      },
-    ],
+    items: TAB_ITEMS.map((item) => ({
+      ...item,
+      isDisabled: item.value === 'activity',
+    })),
   },
 }
 
 const WithIcons: TStory = {
   args: {
     items: [
-      {
-        value: 'overview',
-        label: 'Обзор',
-        icon: 'eye',
-      },
-      {
-        value: 'activity',
-        label: 'Активность',
-        icon: 'info',
-      },
-      {
-        value: 'settings',
-        label: 'Настройки',
-        icon: 'filter',
-      },
+      { ...TAB_ITEMS[0], icon: 'eye' },
+      { ...TAB_ITEMS[1], icon: 'info' },
+      { ...TAB_ITEMS[2], icon: 'filter' },
     ],
   },
 }

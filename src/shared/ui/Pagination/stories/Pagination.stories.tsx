@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Pagination } from '../core/Pagination'
 
 const meta = {
@@ -7,9 +9,9 @@ const meta = {
   component: Pagination,
   tags: ['autodocs'],
   args: {
-    onPageChange: () => {},
+    onPageChange: fn(),
     page: 1,
-    totalPages: 1,
+    totalPages: 16,
   },
   argTypes: {
     onPageChange: {
@@ -17,23 +19,18 @@ const meta = {
       table: { type: { summary: '(page: number) => void' } },
     },
     className: { control: 'text', table: { type: { summary: 'string' } } },
-    page: {
-      control: { type: 'number' },
-      table: {
-        type: { summary: 'number' },
-      },
-    },
-    totalPages: {
-      control: { type: 'number' },
-      table: {
-        type: { summary: 'number' },
-      },
-    },
+    page: { control: 'number', table: { type: { summary: 'number' } } },
+    totalPages: { control: 'number', table: { type: { summary: 'number' } } },
   },
   render: (args) => {
-    const [page, setPage] = useState(args.page)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Pagination {...args} onPageChange={setPage} page={page} />
+    const handlePageChange = (page: number) => {
+      args.onPageChange(page)
+      updateArgs({ page })
+    }
+
+    return <Pagination {...args} onPageChange={handlePageChange} />
   },
 } satisfies Meta<typeof Pagination>
 
@@ -49,24 +46,13 @@ const DocsPreview: TStory = {
 }
 
 const Middle: TStory = {
-  args: {
-    page: 8,
-    totalPages: 16,
-  },
+  args: { page: 8 },
 }
 
-const FirstPage: TStory = {
-  args: {
-    page: 1,
-    totalPages: 16,
-  },
-}
+const FirstPage: TStory = {}
 
 const LastPage: TStory = {
-  args: {
-    page: 16,
-    totalPages: 16,
-  },
+  args: { page: 16 },
 }
 
 const FewPages: TStory = {

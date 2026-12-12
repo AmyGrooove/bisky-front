@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { SingleCheckbox } from '../core/SingleCheckbox'
 
 const meta = {
@@ -9,7 +11,7 @@ const meta = {
   args: {
     isDisabled: false,
     label: 'Получать уведомления на почту',
-    onChange: () => {},
+    onChange: fn(),
     isChecked: false,
   },
   argTypes: {
@@ -28,19 +30,14 @@ const meta = {
     },
   },
   render: (args) => {
-    const [isChecked, setIsChecked] = useState(args.isChecked)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return (
-      <SingleCheckbox
-        className={args.className}
-        hintText={args.hintText}
-        isDisabled={args.isDisabled}
-        label={args.label}
-        onChange={setIsChecked}
-        ref={args.ref}
-        isChecked={isChecked}
-      />
-    )
+    const handleChange = (isChecked: boolean) => {
+      args.onChange(isChecked)
+      updateArgs({ isChecked })
+    }
+
+    return <SingleCheckbox {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof SingleCheckbox>
 
@@ -61,9 +58,11 @@ const DocsPreview: TStory = {
   },
 }
 
+const Default: TStory = {}
+
 const Disabled: TStory = {
   args: { isDisabled: true },
 }
 
-export { DocsPreview, Disabled }
+export { DocsPreview, Default, Disabled }
 export default meta

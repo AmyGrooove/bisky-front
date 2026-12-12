@@ -39,40 +39,30 @@ const DocsPreview: TStory = {
 const VisibilityToggle: TStory = {
   args: { isVisible: false },
   render: (args) => {
-    const [, updateArgs] = useArgs()
+    const [, updateArgs] = useArgs<typeof args>()
     const { isVisible = true } = args
 
     return (
-      <Box alignItems="start" flexDirection="column">
+      <Box alignItems="start" flexDirection="column" gap={8}>
         <Button onClick={() => updateArgs({ isVisible: !isVisible })}>
           {isVisible ? 'Скрыть содержимое' : 'Показать содержимое'}
         </Button>
         <Reveal {...args} />
-        <Text>Текст после блока</Text>
       </Box>
     )
   },
 }
 
 const NullableChildren: TStory = {
-  args: {
-    children: (
-      <Box flexDirection="column" gap={8}>
-        <Text>Первый элемент</Text>
-        <Text>Второй элемент</Text>
-      </Box>
-    ),
-  },
   render: (args) => {
     const [isContentPresent, setIsContentPresent] = useState(false)
 
     return (
-      <Box alignItems="start" flexDirection="column">
+      <Box alignItems="start" flexDirection="column" gap={8}>
         <Button onClick={() => setIsContentPresent(!isContentPresent)}>
           {isContentPresent ? 'Убрать содержимое' : 'Добавить содержимое'}
         </Button>
         <Reveal {...args}>{isContentPresent ? args.children : null}</Reveal>
-        <Text>Текст после блока</Text>
       </Box>
     )
   },

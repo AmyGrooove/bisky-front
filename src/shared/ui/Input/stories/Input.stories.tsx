@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Input } from '../core/Input'
 
 const meta = {
@@ -8,11 +10,19 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
+    isPlaceholderVisibleOnFocus: false,
+    onChange: fn(),
     type: 'text',
     value: '',
   },
   argTypes: {
+    isPlaceholderVisibleOnFocus: {
+      control: 'boolean',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
     onChange: {
       control: false,
       table: { type: { summary: '(value: string) => void' } },
@@ -31,40 +41,23 @@ const meta = {
     },
     placeholder: { control: 'text', table: { type: { summary: 'string' } } },
     ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    errorText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
+    errorText: { control: 'text', table: { type: { summary: 'string' } } },
     icon: {
-      control: { type: 'select' },
+      control: 'select',
       options: ['search', 'eye', 'info'],
-      table: {
-        type: { summary: 'TIconName' },
-      },
+      table: { type: { summary: 'TIconName' } },
     },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
     type: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['text', 'password'],
       table: {
         type: { summary: 'TInputType' },
@@ -73,9 +66,14 @@ const meta = {
     },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Input {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <Input {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof Input>
 
@@ -91,45 +89,31 @@ const DocsPreview: TStory = {
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Email',
-  },
+  args: { label: 'Электронная почта' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Мы не отправляем спам.',
-  },
+  args: { hintText: 'На эту почту придёт код подтверждения' },
 }
 
 const WithPlaceholder: TStory = {
-  args: {
-    placeholder: 'Найти аниме',
-  },
+  args: { placeholder: 'Найти аниме' },
 }
 
 const WithIcon: TStory = {
-  args: {
-    icon: 'search',
-  },
+  args: { icon: 'search' },
 }
 
 const WithError: TStory = {
-  args: {
-    errorText: 'Введите корректный email.',
-  },
+  args: { errorText: 'Проверьте адрес электронной почты' },
 }
 
 const Password: TStory = {
-  args: {
-    type: 'password',
-  },
+  args: { type: 'password' },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 export {

@@ -2,12 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 import { Box } from '@shared/ui/Box'
 import { AuthorBadge } from '../core/AuthorBadge'
-
-const DEMO_AUTHOR = {
-  userId: '507f1f77bcf86cd799439011',
-  displayName: 'lunar_fox',
-  avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
-}
+import { DEMO_AUTHOR } from './DEMO_AUTHOR'
+import { VARIANTS } from './VARIANTS'
 
 const meta = {
   title: 'Entities/User/AuthorBadge',
@@ -19,19 +15,15 @@ const meta = {
     variant: 'big',
   },
   argTypes: {
-    data: {
-      control: 'object',
-    },
-    className: {
-      control: 'text',
-    },
+    data: { control: 'object' },
+    className: { control: 'text' },
     isCurrentUser: {
       control: 'boolean',
       table: { defaultValue: { summary: 'false' } },
     },
     variant: {
       control: 'radio',
-      options: ['small', 'medium', 'big'],
+      options: VARIANTS,
       table: { defaultValue: { summary: 'big' } },
     },
   },
@@ -47,9 +39,9 @@ const DocsPreview: TStory = {
 const Sizes: TStory = {
   render: (args) => (
     <Box alignItems="center" gap={12}>
-      <AuthorBadge {...args} variant="small" />
-      <AuthorBadge {...args} variant="medium" />
-      <AuthorBadge {...args} variant="big" />
+      {VARIANTS.map((variant) => (
+        <AuthorBadge {...args} key={variant} variant={variant} />
+      ))}
     </Box>
   ),
 }
@@ -64,7 +56,7 @@ const WithoutAvatar: TStory = {
 }
 
 const CurrentUser: TStory = {
-  args: { isCurrentUser: true, variant: 'medium' },
+  args: { isCurrentUser: true },
 }
 
 export { DocsPreview, Sizes, WithoutAvatar, CurrentUser }

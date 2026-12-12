@@ -2,13 +2,12 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { within } from 'storybook/test'
 
 import { SUPPORT_EMAIL } from '@entities/shared/static/SUPPORT_EMAIL'
+import { DialogProvider } from '@providers/DialogProvider'
 import { Button } from '@shared/ui/Button'
-import { closeDialog, Dialog } from '@shared/ui/Dialog'
-import { Text } from '@shared/ui/Text'
+import { closeDialog } from '@shared/ui/Dialog'
 import { SupportModal } from '../core/SupportModal'
 import { openSupportModal } from '../functions/openSupportModal'
-
-const TRIGGER_LABEL = 'Открыть поддержку'
+import { TRIGGER_LABEL } from './TRIGGER_LABEL'
 
 const meta = {
   title: 'Entities/Shared/SupportModal',
@@ -20,24 +19,19 @@ const meta = {
   beforeEach: () => closeDialog,
   decorators: [
     (Story) => (
-      <>
+      <DialogProvider>
         <Story />
-        <Dialog />
-      </>
+      </DialogProvider>
     ),
   ],
-  render: () => (
-    <Button onClick={openSupportModal}>
-      <Text render={<span />}>{TRIGGER_LABEL}</Text>
-    </Button>
-  ),
+  render: () => <Button onClick={openSupportModal}>{TRIGGER_LABEL}</Button>,
 } satisfies Meta<typeof SupportModal>
 
 type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => meta.render(),
+  render: meta.render,
 }
 
 const Opened = {

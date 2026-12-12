@@ -3,24 +3,25 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useState } from 'react'
 import { fn, within } from 'storybook/test'
 
+import { getEntitiesText } from '@entities/shared/hooks/useEntitiesText'
+import { DialogProvider } from '@providers/DialogProvider'
 import { Button } from '@shared/ui/Button'
-import { closeDialog, Dialog } from '@shared/ui/Dialog'
-import { Text } from '@shared/ui/Text'
+import { closeDialog } from '@shared/ui/Dialog'
 import { AuthModal } from '../core/AuthModal'
 import { openAuthModal } from '../functions/openAuthModal'
+import { TRIGGER_LABEL } from './TRIGGER_LABEL'
 
-const TRIGGER_LABEL = 'Открыть диалог входа'
+const text = getEntitiesText('ru')
 
 const meta = {
   title: 'Entities/UserSession/AuthModal',
   component: AuthModal,
   tags: ['autodocs'],
-  args: {
-    onSuccess: fn(),
-  },
+  args: { onSuccess: fn() },
   argTypes: {
     onSuccess: {
       control: false,
+      description: 'Вызывается после успешного входа',
     },
   },
   parameters: {
@@ -44,16 +45,15 @@ const meta = {
 
       return (
         <QueryClientProvider client={queryClient}>
-          <Story />
-          <Dialog />
+          <DialogProvider>
+            <Story />
+          </DialogProvider>
         </QueryClientProvider>
       )
     },
   ],
   render: (args) => (
-    <Button onClick={() => openAuthModal(args)}>
-      <Text render={<span />}>{TRIGGER_LABEL}</Text>
-    </Button>
+    <Button onClick={() => openAuthModal(args)}>{TRIGGER_LABEL}</Button>
   ),
 } satisfies Meta<typeof AuthModal>
 
@@ -68,7 +68,7 @@ const getAuthDialog = async (canvasElement: HTMLElement) => {
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => meta.render({}),
+  render: () => meta.render(meta.args),
 }
 
 const Start = {
@@ -76,7 +76,7 @@ const Start = {
     await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
 
     const dialog = await getAuthDialog(canvasElement)
-    await dialog.findByPlaceholderText('Имя пользователя')
+    await dialog.findByPlaceholderText(text.authModal.fields.username)
   },
 } satisfies TStory
 
@@ -87,13 +87,15 @@ const Password = {
     const { canvasElement, userEvent } = context
     const dialog = await getAuthDialog(canvasElement)
     await userEvent.type(
-      dialog.getByPlaceholderText('Имя пользователя'),
+      dialog.getByPlaceholderText(text.authModal.fields.username),
       'demo_user',
     )
     await userEvent.click(
-      dialog.getByRole('button', { name: 'Войти с паролем' }),
+      dialog.getByRole('button', {
+        name: text.authModal.actions.signInWithPassword,
+      }),
     )
-    await dialog.findByPlaceholderText('Пароль')
+    await dialog.findByPlaceholderText(text.authModal.fields.password)
   },
 } satisfies TStory
 
@@ -104,9 +106,11 @@ const Email = {
     const { canvasElement, userEvent } = context
     const dialog = await getAuthDialog(canvasElement)
     await userEvent.click(
-      dialog.getByRole('button', { name: 'Забыли пароль?' }),
+      dialog.getByRole('button', {
+        name: text.authModal.actions.signInWithEmail,
+      }),
     )
-    await dialog.findByPlaceholderText('Почта')
+    await dialog.findByPlaceholderText(text.authModal.fields.email)
   },
 } satisfies TStory
 
@@ -117,11 +121,15 @@ const ResetCode = {
     const { canvasElement, userEvent } = context
     const dialog = await getAuthDialog(canvasElement)
     await userEvent.type(
-      dialog.getByPlaceholderText('Почта'),
+      dialog.getByPlaceholderText(text.authModal.fields.email),
       'demo@example.com',
     )
-    await userEvent.click(dialog.getByRole('button', { name: 'Отправить код' }))
-    await dialog.findByRole('button', { name: 'Проверить' })
+    await userEvent.click(
+      dialog.getByRole('button', { name: text.authModal.actions.continue }),
+    )
+    await dialog.findByRole('button', {
+      name: text.authModal.actions.verifyCode,
+    })
   },
 } satisfies TStory
 
@@ -134,8 +142,10 @@ const NewPassword = {
     const [firstCodeInput] = dialog.getAllByRole('textbox')
     await userEvent.click(firstCodeInput)
     await userEvent.paste('123456')
-    await userEvent.click(dialog.getByRole('button', { name: 'Проверить' }))
-    await dialog.findByPlaceholderText('Новый пароль')
+    await userEvent.click(
+      dialog.getByRole('button', { name: text.authModal.actions.verifyCode }),
+    )
+    await dialog.findByPlaceholderText(text.authModal.fields.newPassword)
   },
 } satisfies TStory
 

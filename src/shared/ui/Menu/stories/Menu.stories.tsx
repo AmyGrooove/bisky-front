@@ -1,13 +1,8 @@
-import { useState } from 'react'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useArgs } from 'storybook/preview-api'
 import { fn } from 'storybook/test'
 import { Menu } from '../core/Menu'
-import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import type { TMenuItem } from '../types/TMenuItem'
-
-const MENU_ITEMS = [
-  { label: 'Просмотреть', icon: 'eye', onSelect: fn() },
-  { label: 'Скачать', icon: 'download', onSelect: fn() },
-] as const satisfies readonly TMenuItem[]
+import { MENU_ITEMS } from './MENU_ITEMS'
 
 const meta = {
   title: 'Shared/Menu',
@@ -24,25 +19,18 @@ const meta = {
   },
   argTypes: {
     align: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['start', 'center', 'end'],
       table: { defaultValue: { summary: 'start' } },
     },
-    children: {
-      control: false,
-      table: { type: { summary: 'ReactElement' } },
-    },
-    className: {
-      control: 'text',
-    },
+    children: { control: false, table: { type: { summary: 'ReactElement' } } },
+    className: { control: 'text' },
     iconPosition: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['start', 'end'],
       table: { defaultValue: { summary: 'start' } },
     },
-    isOpen: {
-      control: false,
-    },
+    isOpen: { control: false },
     items: {
       control: false,
       table: { type: { summary: 'readonly TMenuItem[]' } },
@@ -52,7 +40,7 @@ const meta = {
       table: { type: { summary: '(isOpen: boolean) => void' } },
     },
     side: {
-      control: { type: 'radio' },
+      control: 'radio',
       options: ['top', 'right', 'bottom', 'left'],
       table: { defaultValue: { summary: 'bottom' } },
     },
@@ -71,21 +59,15 @@ const DocsPreview: TStory = {
 }
 
 const ActiveItem: TStory = {
-  args: {
-    items: [{ ...MENU_ITEMS[0], isActive: true }, MENU_ITEMS[1]],
-  },
+  args: { items: [{ ...MENU_ITEMS[0], isActive: true }, MENU_ITEMS[1]] },
 }
 
 const DisabledItem: TStory = {
-  args: {
-    items: [MENU_ITEMS[0], { ...MENU_ITEMS[1], isDisabled: true }],
-  },
+  args: { items: [MENU_ITEMS[0], { ...MENU_ITEMS[1], isDisabled: true }] },
 }
 
 const TrailingIcons: TStory = {
-  args: {
-    iconPosition: 'end',
-  },
+  args: { iconPosition: 'end' },
 }
 
 const KeepOpenOnSelect: TStory = {
@@ -95,18 +77,16 @@ const KeepOpenOnSelect: TStory = {
 }
 
 const InitiallyOpen: TStory = {
-  args: {
-    isOpen: true,
-  },
+  args: { isOpen: true },
   render: (args) => {
-    const [isOpen, setIsOpen] = useState(args.isOpen ?? false)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    const handleOpenChange = (isNextOpen: boolean) => {
-      setIsOpen(isNextOpen)
-      args.onOpenChange?.(isNextOpen)
+    const handleOpenChange = (isOpen: boolean) => {
+      args.onOpenChange?.(isOpen)
+      updateArgs({ isOpen })
     }
 
-    return <Menu {...args} isOpen={isOpen} onOpenChange={handleOpenChange} />
+    return <Menu {...args} onOpenChange={handleOpenChange} />
   },
 }
 

@@ -12,9 +12,7 @@ const meta = {
     isIconVisible: true,
   },
   argTypes: {
-    value: {
-      control: 'text',
-    },
+    value: { control: 'text' },
     variant: {
       control: 'radio',
       options: ['input', 'button', 'text'],
@@ -64,7 +62,7 @@ type TStory = StoryObj<typeof meta>
 
 const DocsPreview: TStory = {
   tags: ['!dev'],
-  render: () => <CopyText value="Код BISKY-2026" variant="input" />,
+  render: () => <CopyText value={meta.args.value} variant="input" />,
 }
 
 const Input: TStory = {}

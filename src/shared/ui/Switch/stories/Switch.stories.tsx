@@ -1,6 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { Box } from '@shared/ui/Box'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Switch } from '../core/Switch'
 
 const meta = {
@@ -9,8 +10,8 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    label: 'Заголовок',
-    onChange: () => {},
+    label: 'Уведомления',
+    onChange: fn(),
     isChecked: false,
   },
   argTypes: {
@@ -20,36 +21,26 @@ const meta = {
     },
     className: { control: 'text', table: { type: { summary: 'string' } } },
     ref: { control: false, table: { type: { summary: 'Ref<HTMLElement>' } } },
-    isChecked: {
-      control: { type: 'boolean' },
-      table: {
-        type: { summary: 'boolean' },
-      },
-    },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    isChecked: { control: 'boolean', table: { type: { summary: 'boolean' } } },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
   },
   render: (args) => {
-    const [isChecked, setIsChecked] = useState(args.isChecked)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Switch {...args} onChange={setIsChecked} isChecked={isChecked} />
+    const handleChange = (isChecked: boolean) => {
+      args.onChange(isChecked)
+      updateArgs({ isChecked })
+    }
+
+    return <Switch {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof Switch>
 
@@ -61,27 +52,22 @@ const DocsPreview: TStory = {
     const [isChecked, setIsChecked] = useState(false)
 
     return (
-      <Switch isChecked={isChecked} onChange={setIsChecked} label="Настройка" />
+      <Switch
+        isChecked={isChecked}
+        onChange={setIsChecked}
+        label="Уведомления"
+      />
     )
   },
 }
 
-const Disabled: TStory = {
-  render: (args) => {
-    return (
-      <Box alignItems="start" flexDirection="column" gap={12}>
-        <Switch {...args} isDisabled onChange={() => {}} isChecked={false} />
-        <Switch {...args} isDisabled onChange={() => {}} isChecked />
-      </Box>
-    )
-  },
-}
+const Disabled: TStory = { args: { isDisabled: true } }
+
+const DisabledChecked: TStory = { args: { isDisabled: true, isChecked: true } }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Выберите значение от 0 до 100.',
-  },
+  args: { hintText: 'Присылать уведомления о новых сообщениях' },
 }
 
-export { DocsPreview, Disabled, WithHint }
+export { DocsPreview, Disabled, DisabledChecked, WithHint }
 export default meta

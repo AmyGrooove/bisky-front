@@ -1,5 +1,7 @@
-import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useState } from 'react'
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import { Textarea } from '../core/Textarea'
 
 const meta = {
@@ -8,7 +10,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     isDisabled: false,
-    onChange: () => {},
+    onChange: fn(),
     value: '',
   },
   argTypes: {
@@ -19,36 +21,26 @@ const meta = {
     placeholder: { control: 'text' },
     ref: { control: false },
     value: { control: 'text' },
-    errorText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
-    hintText: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    errorText: { control: 'text', table: { type: { summary: 'string' } } },
+    hintText: { control: 'text', table: { type: { summary: 'string' } } },
     isDisabled: {
-      control: { type: 'boolean' },
+      control: 'boolean',
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'false' },
       },
     },
-    label: {
-      control: { type: 'text' },
-      table: {
-        type: { summary: 'string' },
-      },
-    },
+    label: { control: 'text', table: { type: { summary: 'string' } } },
   },
   render: (args) => {
-    const [value, setValue] = useState(args.value)
+    const [, updateArgs] = useArgs<typeof args>()
 
-    return <Textarea {...args} onChange={setValue} value={value} />
+    const handleChange = (value: string) => {
+      args.onChange(value)
+      updateArgs({ value })
+    }
+
+    return <Textarea {...args} onChange={handleChange} />
   },
 } satisfies Meta<typeof Textarea>
 
@@ -64,42 +56,31 @@ const DocsPreview: TStory = {
 }
 
 const WithLabel: TStory = {
-  args: {
-    label: 'Email',
-  },
+  args: { label: 'Описание' },
 }
 
 const WithHint: TStory = {
-  args: {
-    hintText: 'Мы не отправляем спам.',
-  },
+  args: { hintText: 'Расскажите, что объединяет эти тайтлы' },
 }
 
 const WithPlaceholder: TStory = {
-  args: {
-    placeholder: 'Найти аниме',
-  },
+  args: { placeholder: 'О чём эта коллекция?' },
 }
 
 const WithError: TStory = {
-  args: {
-    errorText: 'Введите корректный email.',
-  },
+  args: { errorText: 'Добавьте описание' },
 }
 
 const Disabled: TStory = {
-  args: {
-    isDisabled: true,
-  },
+  args: { isDisabled: true },
 }
 
 const ResizableWidth: TStory = {
   args: {
     label: 'Автоматическая высота',
-    hintText:
-      'Потяните правый нижний угол контейнера. Высота должна меняться без редактирования текста.',
+    hintText: 'Измените ширину поля за правый нижний угол',
     value:
-      'Один и тот же текст занимает разное количество строк в зависимости от ширины поля. При сужении контейнера поле увеличивается до максимальной высоты, после чего появляется прокрутка. При расширении контейнера поле снова уменьшается, а лишняя прокрутка исчезает.',
+      'Высота поля зависит от количества строк. Сузьте поле, чтобы увидеть, как текст переносится на новые строки. Когда поле достигнет максимальной высоты, появится прокрутка',
   },
   decorators: [
     (Story) => {
