@@ -10,14 +10,16 @@
   background-color: var(--color-dark-lightest);
   color: inherit;
   @include interactive();
+
+  &[data-popup-open] .chevron {
+    transform: rotate(180deg);
+  }
 }
 
 .avatar {
-  display: grid;
   flex: none;
   inline-size: 40px;
   block-size: 40px;
-  place-items: center;
   border-radius: var(--border-radius-12);
   background-color: var(--color-dark-light);
 }
@@ -31,7 +33,9 @@
 }
 
 .panel {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
   gap: 8px;
 }
 

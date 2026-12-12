@@ -29,13 +29,9 @@
   border-radius: var(--border-radius-4);
   color: var(--color-light-light);
   text-decoration: none;
+  @include interactive();
 
   &:hover {
     text-decoration: underline;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-accent-lightest);
-    outline-offset: 2px;
   }
 }

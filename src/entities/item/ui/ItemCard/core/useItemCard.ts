@@ -2,40 +2,36 @@ import { useContext, useState } from 'react'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { useOpenAddInListModal } from '@entities/userItem/ui/AddInListModal'
+import type { TUserItemStatus } from '@entities/userItem/types/TUserItemStatus'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 import { TEXT_LOCALE_CONTEXT } from '@shared/hooks/useText'
+import type { TBadgeSize } from '@shared/ui/Badge'
 import type { TIconName } from '@shared/ui/Icon'
 
 import type { IItemCardProps } from '../types/IItemCardProps'
 
 const useItemCard = (props: IItemCardProps) => {
   const { data, className, href, variant = 'big', onEditLibraryEntry } = props
-  const {
-    itemId,
-    posterUrl,
-    ratingAverage,
-    title: itemTitle,
-    viewer,
-    series,
-    relation,
-    repeatCount,
-  } = data
-
-  const viewerStatus = viewer?.status
+  const { itemId, series } = data
+  const viewerStatus = data.viewer?.status ?? null
 
   const text = useEntitiesText()
   const locale = useContext(TEXT_LOCALE_CONTEXT)
   const openAddInListModal = useOpenAddInListModal()
   const [statusUpdate, setStatusUpdate] = useState<{
-    itemId: typeof itemId
-    previousStatus: typeof viewerStatus
-    status: NonNullable<typeof viewerStatus> | null
+    itemId: string
+    previousStatus: TUserItemStatus | null
+    status: TUserItemStatus | null
   }>()
 
-  const title = isEmptyString(itemTitle)
+  const title = isEmptyString(data.title)
     ? text.item.card.untitled
-    : itemTitle.trim()
+    : data.title.trim()
+  const badgeSize: TBadgeSize = variant === 'big' ? 'medium' : 'small'
+  const rating = data.ratingAverage?.toLocaleString(locale, {
+    maximumFractionDigits: 1,
+  })
 
   const { releasedEpisodeCount, episodeCount } = series ?? {}
   const episodeProgress =
@@ -55,16 +51,6 @@ const useItemCard = (props: IItemCardProps) => {
   const isInLibrary =
     !isNil(status) && status !== 'skipped' && status !== 'blocked'
 
-  const badges = {
-    rating: ratingAverage?.toLocaleString(locale, {
-      maximumFractionDigits: 1,
-    }),
-    status,
-    episodeProgress,
-    relation,
-    repeatCount,
-  }
-
   const editIcon: TIconName =
     variant === 'small' ? 'ellipsis' : isInLibrary ? 'check' : 'plus'
 
@@ -76,26 +62,25 @@ const useItemCard = (props: IItemCardProps) => {
 
     openAddInListModal({
       itemId,
-      currentStatus: status ?? null,
+      currentStatus: status,
       onStatusChange: (status) => {
         setStatusUpdate({ itemId, previousStatus: viewerStatus, status })
       },
     })
   }
 
-  const edit = {
-    icon: editIcon,
-    onClick: handleEdit,
-  }
-
   return {
     className,
+    data,
     href,
     variant,
     title,
-    posterUrl,
-    badges,
-    edit,
+    badgeSize,
+    rating,
+    status,
+    episodeProgress,
+    editIcon,
+    handleEdit,
     text,
   }
 }

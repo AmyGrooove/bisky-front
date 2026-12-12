@@ -22,7 +22,7 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
     isShowingSkeletons,
     label,
     link,
-    slideLink,
+    isSlideVisible,
     variant,
   } = useItemCardCarousel(props)
 
@@ -38,13 +38,15 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
         <ItemCard {...entry} key={entry.data.itemId} variant={variant} />
       ))
 
-  if (!isNil(slideLink)) {
+  if (isSlideVisible && !isNil(link)) {
     slides.push(
-      <Link className={st.linkSlide} href={slideLink.href} key="catalogue-link">
+      <Link
+        className={cn(st.link, st.link_slide)}
+        href={link.href}
+        key="catalogue-link"
+      >
         <Icon name="chevronRight" size={32} />
-        <Text className={st.linkLabel} render={<span />}>
-          {slideLink.label}
-        </Text>
+        {link.label}
       </Link>,
     )
   }
@@ -60,9 +62,7 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
           )}
           {!isNil(link) && (
             <Link className={st.link} href={link.href}>
-              <Text className={st.linkLabel} render={<span />}>
-                {link.label}
-              </Text>
+              {link.label}
               <Icon name="chevronRight" size={16} />
             </Link>
           )}
@@ -71,6 +71,7 @@ const ItemCardCarousel = (props: IItemCardCarouselProps) => {
       <Carousel
         gap={variant === 'big' ? 24 : 12}
         isDraggable={!isShowingSkeletons}
+        isNavigationVisible={!isShowingSkeletons}
         items={slides}
       />
     </section>

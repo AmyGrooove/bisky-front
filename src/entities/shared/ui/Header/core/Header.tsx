@@ -14,6 +14,7 @@ const Header = () => {
     handleRetry,
     handleSignIn,
     isAccountUnavailable,
+    isGuest,
     isFetching,
     isPending,
     text,
@@ -22,12 +23,10 @@ const Header = () => {
 
   return (
     <header className={st.root}>
-      <MiniLogo size="medium" />
-      {isPending ? (
-        <Skeleton className={st.skeleton} />
-      ) : !isNil(user) ? (
-        <ProfileMenu data={user} />
-      ) : isAccountUnavailable ? (
+      <MiniLogo />
+      {isPending && <Skeleton className={st.skeleton} />}
+      {!isNil(user) && <ProfileMenu data={user} />}
+      {isAccountUnavailable && (
         <div className={st.error}>
           <Text render={<output />}>{text.header.accountUnavailable}</Text>
           <Button
@@ -35,14 +34,13 @@ const Header = () => {
             onClick={handleRetry}
             variant="outlined"
           >
-            <Text render={<span />}>{text.header.retry}</Text>
+            {text.header.retry}
           </Button>
         </div>
-      ) : (
+      )}
+      {isGuest && (
         <Button onClick={handleSignIn} size="big">
-          <Text className={st.signInLabel} render={<span />}>
-            {text.authModal.actions.signIn}
-          </Text>
+          {text.authModal.actions.signIn}
         </Button>
       )}
     </header>

@@ -12,14 +12,17 @@ import st from './ProfileMenu.module.scss'
 
 const ProfileMenu = (props: IProfileMenuProps) => {
   const {
-    avatarUrl,
-    displayName,
+    data,
+    viewport,
     handleCopyUsername,
     handleSignOut,
     isSigningOut,
     text,
-    username,
   } = useProfileMenu(props)
+
+  if (viewport === 'mobile') {
+    return null
+  }
 
   return (
     <Dropdown
@@ -27,10 +30,10 @@ const ProfileMenu = (props: IProfileMenuProps) => {
       content={
         <div className={st.panel}>
           <Text className={st.username} render={<PopoverPrimitive.Title />}>
-            {username}
+            {data.username}
           </Text>
           <Button onClick={() => void handleCopyUsername()} variant="ghost">
-            <Text render={<span />}>{text.header.copyUsername}</Text>
+            {text.header.copyUsername}
           </Button>
           <Separator />
           <Button
@@ -38,22 +41,21 @@ const ProfileMenu = (props: IProfileMenuProps) => {
             onClick={handleSignOut}
             variant="secondary"
           >
-            <Text render={<span />}>{text.header.signOut}</Text>
+            {text.header.signOut}
           </Button>
         </div>
       }
     >
       <button className={st.root} type="button">
         <Attachment
-          alt=""
           className={st.avatar}
           fallbackIcon="user"
-          src={avatarUrl}
+          src={data.avatarUrl}
         />
         <Text className={st.name} render={<span />}>
-          {displayName}
+          {data.displayName}
         </Text>
-        <Icon name="chevronDown" size={16} />
+        <Icon className={st.chevron} name="chevronDown" size={16} />
       </button>
     </Dropdown>
   )

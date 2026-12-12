@@ -1,19 +1,20 @@
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
 import { usePostLogout } from '@entities/userSession/api/usePostLogout'
+import { useViewportType } from '@shared/hooks/useViewportType'
 import { showToast } from '@shared/ui/Toast'
 import type { IProfileMenuProps } from '../types/IProfileMenuProps'
 
 const useProfileMenu = (props: IProfileMenuProps) => {
   const { data } = props
-  const { avatarUrl, displayName, username } = data
 
   const { isPending: isSigningOut, mutate: postLogout } = usePostLogout()
 
   const text = useEntitiesText()
+  const viewport = useViewportType()
 
   const handleCopyUsername = async () => {
     try {
-      await navigator.clipboard.writeText(username)
+      await navigator.clipboard.writeText(data.username)
     } catch {
       showToast({ title: text.header.copyUsernameError, type: 'error' })
       return
@@ -31,13 +32,12 @@ const useProfileMenu = (props: IProfileMenuProps) => {
   }
 
   return {
-    avatarUrl,
-    displayName,
+    data,
+    viewport,
     handleCopyUsername,
     handleSignOut,
     isSigningOut,
     text,
-    username,
   }
 }
 

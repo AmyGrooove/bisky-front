@@ -14,7 +14,7 @@
       @include text-style(32, 700);
     }
 
-    .linkLabel {
+    .link {
       @include text-style(20);
     }
   }
@@ -28,10 +28,14 @@
       @include text-style(20, 700);
     }
 
-    .linkLabel {
+    .link {
       @include text-style(12);
     }
   }
+}
+
+.heading {
+  overflow-wrap: anywhere;
 }
 
 .header {
@@ -47,10 +51,33 @@
   gap: 4px;
   margin-inline-start: auto;
   color: var(--color-accent-lightest);
+  text-decoration: none;
+  overflow-wrap: anywhere;
 
   &:hover,
   &:focus-visible {
     text-decoration: underline;
+  }
+
+  &_slide {
+    flex-direction: column;
+    justify-content: center;
+    inline-size: var(--slide-width);
+    aspect-ratio: var(--poster-ratio);
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-20);
+    background-color: var(--color-dark-light);
+    color: var(--color-light-lightest);
+    text-align: center;
+    @include transition(border-color);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-accent-lightest);
+      text-decoration: none;
+    }
   }
 }
 
@@ -58,27 +85,4 @@
   inline-size: var(--slide-width);
   aspect-ratio: var(--poster-ratio);
   border-radius: var(--border-radius-20);
-}
-
-.linkSlide {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  inline-size: var(--slide-width);
-  aspect-ratio: var(--poster-ratio);
-  gap: 8px;
-  padding: 12px;
-  border: 2px solid transparent;
-  border-radius: var(--border-radius-20);
-  background-color: var(--color-dark-light);
-  color: var(--color-light-lightest);
-  text-align: center;
-  overflow-wrap: anywhere;
-  @include transition(border-color);
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--color-accent-lightest);
-  }
 }

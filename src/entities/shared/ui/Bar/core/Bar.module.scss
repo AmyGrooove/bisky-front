@@ -29,14 +29,11 @@
   border-radius: var(--border-radius-12);
   color: var(--color-light-deep);
   text-decoration: none;
+  @include text-style(12);
   @include interactive();
 
   &_selected {
     background-color: var(--color-dark-lightest);
     color: var(--color-light-lightest);
   }
-}
-
-.linkText {
-  @include text-style(12);
 }

@@ -16,63 +16,57 @@ import st from './CollectionCard.module.scss'
 const CollectionCard = (props: ICollectionCardProps) => {
   const {
     authorData,
-    authorName,
+    badgeSize,
+    data,
     averageRating,
     className,
     href,
-    itemCount,
-    posterUrl,
     text,
     title,
     variant,
     viewerRating,
   } = useCollectionCard(props)
 
-  const badgeSize = variant === 'big' ? 'medium' : 'small'
-
   return (
     <article className={cn(st.root, st[`root_${variant}`], className)}>
       <div className={st.frame}>
-        <Attachment className={st.poster} src={posterUrl} />
+        <Attachment className={st.poster} src={data.posterUrl} />
         <div className={st.metadata}>
           {!isNil(averageRating) && (
             <Badge size={badgeSize} variant="secondary">
               <Icon name="star" size={12} />
-              <Text className={st.badgeText} render={<span />}>
-                {averageRating}
-              </Text>
+              {averageRating}
             </Badge>
           )}
-          {!isNil(authorData) ? (
-            <AuthorBadge
-              data={authorData}
-              className={st.author}
-              variant={badgeSize}
-            />
-          ) : !isNil(authorName) ? (
-            <Text className={cn(st.author, st.authorName)}>{authorName}</Text>
-          ) : null}
+          <AuthorBadge
+            data={authorData}
+            className={st.author}
+            variant={badgeSize}
+          />
+          {isNil(authorData) && !isNil(data.author) && (
+            <Text className={st.authorName} maxLines={1}>
+              {data.author.displayName}
+            </Text>
+          )}
         </div>
         <div className={st.caption}>
-          <Text className={st.title}>
-            {isNil(href) ? (
-              title
-            ) : (
-              <Link className={st.link} href={href}>
-                {title}
-              </Link>
-            )}
+          <Text
+            className={st.title}
+            maxLines={2}
+            render={
+              isNil(href) ? undefined : <Link className={st.link} href={href} />
+            }
+          >
+            {title}
           </Text>
           <Text className={st.count}>
-            {text.collection.card.itemCount({ count: itemCount })}
+            {text.collection.card.itemCount({ count: data.summary.itemCount })}
           </Text>
         </div>
       </div>
       {!isNil(viewerRating) && (
         <Badge className={st.viewerRating} size={badgeSize} variant="outlined">
-          <Text className={st.badgeText} render={<span />}>
-            {text.collection.card.viewerRating({ rating: viewerRating })}
-          </Text>
+          {text.collection.card.viewerRating({ rating: viewerRating })}
         </Badge>
       )}
     </article>

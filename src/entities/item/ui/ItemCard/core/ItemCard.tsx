@@ -14,70 +14,71 @@ import { useItemCard } from './useItemCard'
 import st from './ItemCard.module.scss'
 
 const ItemCard = (props: IItemCardProps) => {
-  const { className, href, variant, title, posterUrl, badges, edit, text } =
-    useItemCard(props)
-
-  const badgeSize = variant === 'big' ? 'medium' : 'small'
+  const {
+    className,
+    data,
+    href,
+    variant,
+    title,
+    badgeSize,
+    rating,
+    status,
+    episodeProgress,
+    editIcon,
+    handleEdit,
+    text,
+  } = useItemCard(props)
 
   return (
     <div className={cn(st.root, st[`root_${variant}`], className)}>
-      <div className={st.main}>
-        <div
-          className={cn(st.frame, { [st.frame_withPoster]: !isNil(posterUrl) })}
+      <div
+        className={cn(st.main, {
+          [st.main_withPoster]: !isNil(data.posterUrl),
+        })}
+      >
+        <Attachment className={st.poster} src={data.posterUrl} />
+        {!isNil(rating) && (
+          <Badge className={st.rating} size={badgeSize} variant="secondary">
+            <Icon name="star" size={12} />
+            {rating}
+          </Badge>
+        )}
+        <Text
+          className={st.title}
+          maxLines={2}
+          render={
+            isNil(href) ? undefined : <Link className={st.link} href={href} />
+          }
         >
-          <Attachment className={st.poster} src={posterUrl} />
-          {!isNil(href) && <Link className={st.link} href={href} />}
-          {!isNil(badges.rating) && (
-            <Badge className={st.rating} size={badgeSize} variant="secondary">
-              <Icon name="star" size={12} />
-              <Text className={st.badgeText} render={<span />}>
-                {badges.rating}
-              </Text>
-            </Badge>
-          )}
-        </div>
-        <div className={st.caption}>
-          <Text className={st.title} maxLines={2}>
-            {title}
-          </Text>
-          <Button
-            className={st.edit}
-            onClick={edit.onClick}
-            size="small"
-            variant={variant === 'big' ? 'secondary' : 'ghost'}
-          >
-            <Icon name={edit.icon} size={16} />
-          </Button>
-        </div>
+          {title}
+        </Text>
+        <Button
+          className={st.edit}
+          onClick={handleEdit}
+          size="small"
+          variant={variant === 'big' ? 'secondary' : 'ghost'}
+        >
+          <Icon name={editIcon} size={16} />
+        </Button>
       </div>
       <div className={st.badges}>
-        {!isNil(badges.episodeProgress) && (
-          <Badge size={badgeSize}>
-            <Text className={st.badgeText} render={<span />}>
-              {badges.episodeProgress}
-            </Text>
-          </Badge>
+        {!isNil(episodeProgress) && (
+          <Badge size={badgeSize}>{episodeProgress}</Badge>
         )}
-        {!isNil(badges.status) && (
+        {!isNil(status) && (
           <Badge size={badgeSize} variant="secondary">
-            <Text className={st.badgeText} render={<span />}>
-              {text.userItem.status[badges.status]}
-            </Text>
+            {text.userItem.status[status]}
           </Badge>
         )}
-        {!isNil(badges.repeatCount) && (
+        {!isNil(data.repeatCount) && (
           <Badge size={badgeSize} variant="secondary">
             <Icon name="history" size={12} />
-            <Text className={st.badgeText} render={<span />}>
-              {badges.repeatCount}
-            </Text>
+            {data.repeatCount}
           </Badge>
         )}
-        {!isNil(badges.relation) && (
+        {!isNil(data.relation) && (
           <Badge size={badgeSize} variant="outlined">
-            <Text className={st.badgeText} render={<span />}>
-              {badges.relation}
-            </Text>
+            {data.relation}
           </Badge>
         )}
       </div>

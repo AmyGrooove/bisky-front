@@ -9,25 +9,18 @@ import { useMobileHeader } from './useMobileHeader'
 import st from './MobileHeader.module.scss'
 
 const MobileHeader = () => {
-  const {
-    chevron,
-    handleMenuNavigate,
-    handleMenuOpenChange,
-    homeHref,
-    isMenuOpen,
-    text,
-  } = useMobileHeader()
+  const { handleMenuNavigate, handleMenuOpenChange, isMenuOpen, text } =
+    useMobileHeader()
 
   return (
     <header className={st.root}>
       <Dropdown
         align="start"
-        className={st.menu}
         content={
           <nav>
             <Text
               className={st.link}
-              render={<Link href={homeHref} onNavigate={handleMenuNavigate} />}
+              render={<Link href="/" onNavigate={handleMenuNavigate} />}
             >
               {text.mobileHeader.home}
             </Text>
@@ -40,7 +33,7 @@ const MobileHeader = () => {
           <Text className={st.menuLabel} render={<span />}>
             {text.mobileHeader.home}
           </Text>
-          <Icon name={chevron} size={20} />
+          <Icon name={isMenuOpen ? 'chevronUp' : 'chevronDown'} size={20} />
         </button>
       </Dropdown>
     </header>

@@ -26,7 +26,8 @@
 .frame {
   position: relative;
   display: grid;
-  align-items: end;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  isolation: isolate;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--border-radius-20);
@@ -35,8 +36,7 @@
 }
 
 .poster {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
 }
 
 .metadata {
@@ -52,22 +52,23 @@
   min-inline-size: 0;
   margin-inline-start: auto;
   background-color: var(--color-dark-lightest);
-
-  &:any-link {
-    position: relative;
-    z-index: 2;
-  }
+  z-index: 1;
 }
 
 .authorName {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  margin-inline-start: auto;
+  padding-inline: 4px;
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-dark-lightest);
   @include text-style(12);
 }
 
 .caption {
-  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 0;
   min-inline-size: 0;
   padding: 8px;
   background-color: color-mix(
@@ -78,11 +79,7 @@
 }
 
 .title {
-  display: -webkit-box;
-  overflow: hidden;
   overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .link {
@@ -110,8 +107,4 @@
 
 .viewerRating {
   align-self: flex-start;
-}
-
-.badgeText {
-  @include text-style(12);
 }

@@ -9,31 +9,13 @@
   &_big {
     inline-size: 200px;
 
-    .frame {
+    .poster {
       aspect-ratio: 5 / 8;
-
-      &::after {
-        @include transition(opacity);
-
-        @media (hover: hover) {
-          position: absolute;
-          inset: 0;
-          background-color: color-alpha(var(--color-dark-deepest), medium);
-          pointer-events: none;
-          content: '';
-        }
-      }
-    }
-
-    .caption {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      align-items: flex-end;
-      pointer-events: none;
     }
 
     .title {
+      grid-area: 1 / 1;
+      align-self: end;
       padding: 8px;
       border-radius: 0 0 var(--border-radius-20) var(--border-radius-20);
       background-color: color-mix(
@@ -41,30 +23,27 @@
         var(--color-dark-deepest) 88%,
         transparent
       );
-      @include transition(opacity);
     }
 
     .edit {
-      position: absolute;
-      inset-block-start: 8px;
-      inset-inline-start: 8px;
-      pointer-events: auto;
-      @include transition(opacity);
+      grid-area: 1 / 1;
+      place-self: start;
+      margin: 8px;
     }
 
     @media (hover: hover) {
       .main:not(:hover, :focus-within) {
-        .frame::after {
-          opacity: 0;
-        }
-
         .edit {
           opacity: 0;
         }
 
-        &:has(.frame_withPoster) .title {
+        &.main_withPoster .title {
           opacity: 0;
         }
+      }
+
+      .main:is(:hover, :focus-within) .poster {
+        filter: brightness(0.52);
       }
     }
   }
@@ -72,7 +51,13 @@
   &_small {
     inline-size: 120px;
 
-    .frame {
+    .main {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .poster {
       aspect-ratio: 12 / 19;
     }
   }
@@ -80,62 +65,53 @@
 
 .main {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.frame {
-  position: relative;
   display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: var(--border-radius-20);
-  background-color: var(--color-dark-light);
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
 }
 
 .poster {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1 / 2 / -1;
+  inline-size: 100%;
+  border-radius: var(--border-radius-20);
+  background-color: var(--color-dark-light);
+  z-index: -1;
+  @include transition(filter);
+}
+
+.rating {
+  grid-area: 1 / 1 / 2 / -1;
+  place-self: start end;
+  margin: 8px;
+}
+
+.title {
+  overflow-wrap: anywhere;
+  @include text-style(12, 700);
+  @include transition(opacity);
 }
 
 .link {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border: 2px solid transparent;
-  border-radius: inherit;
-  @include transition(border-color);
+  color: inherit;
+  text-decoration: none;
 
-  &:hover,
-  &:focus-visible {
+  &::after {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-20);
+    content: '';
+    @include transition(border-color);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
     border-color: var(--color-accent-lightest);
   }
 }
 
-.rating {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: 8px;
-  inset-inline-end: 8px;
-  pointer-events: none;
-}
-
-.caption {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.title {
-  flex: 1;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  @include text-style(12, 700);
-}
-
 .edit {
-  flex: none;
+  z-index: 1;
 }
 
 .badges {
@@ -146,8 +122,4 @@
   &:empty {
     display: none;
   }
-}
-
-.badgeText {
-  @include text-style(12);
 }

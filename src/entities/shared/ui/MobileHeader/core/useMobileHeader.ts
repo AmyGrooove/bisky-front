@@ -1,24 +1,24 @@
 import { useState } from 'react'
 
 import { useEntitiesText } from '@entities/shared/hooks/useEntitiesText'
-import type { TIconName } from '@shared/ui/Icon'
+import { useViewportType } from '@shared/hooks/useViewportType'
 
 const useMobileHeader = () => {
   const text = useEntitiesText()
+  const viewport = useViewportType()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  const homeHref = '/'
-  const chevron: TIconName = isMenuOpen ? 'chevronUp' : 'chevronDown'
+  if (viewport === 'desktop' && isMenuOpen) {
+    setIsMenuOpen(false)
+  }
 
   const handleMenuNavigate = () => {
     setIsMenuOpen(false)
   }
 
   return {
-    chevron,
     handleMenuNavigate,
     handleMenuOpenChange: setIsMenuOpen,
-    homeHref,
     isMenuOpen,
     text,
   }

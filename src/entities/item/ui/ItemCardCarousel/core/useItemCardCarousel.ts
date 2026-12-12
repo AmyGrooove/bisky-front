@@ -1,4 +1,3 @@
-import { isEmptyArray } from '@shared/functions/checks/isEmptyArray'
 import { isEmptyString } from '@shared/functions/checks/isEmptyString'
 import { isNil } from '@shared/functions/checks/isNil'
 
@@ -18,11 +17,9 @@ const useItemCardCarousel = (props: IItemCardCarouselProps) => {
   const link = isEmptyString(catalogueLink?.label) ? undefined : catalogueLink
   const isHeaderVisible = !isNil(label) || !isNil(link)
 
-  const isDataEmpty = isEmptyArray(data)
-  const isShowingSkeletons = isLoading && isDataEmpty
-  const slideLink =
-    !isShowingSkeletons && link?.isSlideVisible === true ? link : undefined
-  const isEmpty = isDataEmpty && !isShowingSkeletons && isNil(slideLink)
+  const isShowingSkeletons = isLoading && data.length === 0
+  const isSlideVisible = !isShowingSkeletons && link?.isSlideVisible === true
+  const isEmpty = !isLoading && data.length === 0 && !isSlideVisible
 
   return {
     className,
@@ -32,7 +29,7 @@ const useItemCardCarousel = (props: IItemCardCarouselProps) => {
     isShowingSkeletons,
     label,
     link,
-    slideLink,
+    isSlideVisible,
     variant,
   }
 }

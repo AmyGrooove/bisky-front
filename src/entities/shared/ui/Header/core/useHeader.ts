@@ -10,8 +10,8 @@ const useHeader = () => {
   const { openAuthorization } = useRequireAuthorization()
 
   const isGuest = error instanceof ApiError && error.status === 401
-  const isAccountUnavailable = !isNil(error) && !isGuest
   const user = isGuest ? undefined : data?.user
+  const isAccountUnavailable = !isPending && isNil(user) && !isGuest
 
   const handleRetry = () => {
     void refetch()
@@ -21,6 +21,7 @@ const useHeader = () => {
     handleRetry,
     handleSignIn: openAuthorization,
     isAccountUnavailable,
+    isGuest,
     isFetching,
     isPending,
     text,

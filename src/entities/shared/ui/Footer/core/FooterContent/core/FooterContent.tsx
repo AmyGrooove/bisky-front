@@ -22,11 +22,9 @@ const FooterContent = (props: IFooterContentProps) => {
         </Text>
       </div>
       {!isNil(apiDocsHref) && (
-        <nav>
-          <Text className={st.link} render={<a href={apiDocsHref} />}>
-            {text.footer.apiDocsLabel}
-          </Text>
-        </nav>
+        <Text className={st.link} render={<a href={apiDocsHref} />}>
+          {text.footer.apiDocsLabel}
+        </Text>
       )}
     </footer>
   )
