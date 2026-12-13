@@ -69,6 +69,7 @@
     border: 2px solid transparent;
     border-radius: var(--border-radius-20);
     background-color: var(--color-dark-light);
+    box-shadow: var(--box-shadow);
     color: var(--color-light-lightest);
     text-align: center;
     @include transition(border-color);

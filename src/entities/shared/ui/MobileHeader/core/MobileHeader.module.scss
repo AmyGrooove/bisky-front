@@ -31,7 +31,7 @@
   border-radius: var(--border-radius-8);
   color: inherit;
   text-decoration: none;
-  @include interactive();
+  @include interactive($shadow: none);
 
   &:hover {
     background-color: var(--color-dark-lightest);

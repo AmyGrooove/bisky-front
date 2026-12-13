@@ -16,7 +16,7 @@
   padding: 8px;
   border-radius: var(--border-radius-12);
   background-color: var(--color-dark-lightest);
-  box-shadow: 0 0 32px color-alpha(var(--color-dark-deepest), medium);
+  box-shadow: var(--box-shadow-backdrop);
   isolation: isolate;
   pointer-events: none;
   transform: translate(0, 0);

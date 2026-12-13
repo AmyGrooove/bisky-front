@@ -1,3 +1,3 @@
 export { Button } from './core/Button'
-export type { TButtonSize } from './types/TButtonSize'
-export type { TButtonVariant } from './types/TButtonVariant'
+export { BigButton } from './hocs/BigButton'
+export { VerticalButton } from './hocs/VerticalButton'

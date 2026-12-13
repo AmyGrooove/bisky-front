@@ -18,16 +18,12 @@ const text = getEntitiesText('ru')
 const meta = {
   title: 'Entities/UserSession/NoAuthorizeModal',
   component: NoAuthorizeModal,
-  tags: ['autodocs'],
   args: { onSuccess: fn() },
   argTypes: {
     onSuccess: {
       control: false,
       description: 'Вызывается после успешного входа',
     },
-  },
-  parameters: {
-    docs: { story: { inline: false, iframeHeight: 440 } },
   },
   beforeEach: () => {
     const apiUrl = new URL('/storybook-no-authorize', window.location.href).href
@@ -84,11 +80,6 @@ const meta = {
 
 type TStory = StoryObj<typeof meta>
 
-const DocsPreview: TStory = {
-  tags: ['!dev'],
-  render: () => meta.render(meta.args),
-}
-
 const SignInRequired = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
@@ -123,5 +114,5 @@ const Registered = {
   },
 } satisfies TStory
 
-export { DocsPreview, SignInRequired, Registered }
+export { SignInRequired, Registered }
 export default meta

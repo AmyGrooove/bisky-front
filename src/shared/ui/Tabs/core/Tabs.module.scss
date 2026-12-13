@@ -26,7 +26,7 @@
   background-color: transparent;
   color: var(--color-light-lightest);
   @include text-style(16, 700);
-  @include interactive();
+  @include interactive($shadow: none);
 }
 
 .label {
@@ -44,6 +44,7 @@
   height: var(--active-tab-height);
   border-radius: var(--border-radius-12);
   background-color: var(--color-accent-light);
+  box-shadow: var(--box-shadow);
   pointer-events: none;
   @include transition((left, top, width, height, background-color));
 }

@@ -21,7 +21,6 @@ const text = getEntitiesText('ru')
 const meta = {
   title: 'Entities/UserItem/AddInListModal',
   component: AddInListModal,
-  tags: ['autodocs'],
   args: {
     itemId: '000000000000000000000001',
     currentStatus: null,
@@ -48,9 +47,6 @@ const meta = {
       control: false,
       description: 'Вызывается после сохранения или удаления статуса',
     },
-  },
-  parameters: {
-    docs: { story: { inline: false, iframeHeight: 440 } },
   },
   beforeEach: ({ args, parameters }) => {
     let isSignedIn = parameters.isGuest !== true
@@ -136,17 +132,7 @@ const openDialog = async (context: TPlayContext) => {
   return { popup, dialog: within(popup) }
 }
 
-const DocsPreview: TStory = {
-  tags: ['!dev'],
-  render: () => meta.render(meta.args),
-}
-
 const ItemOutsideLibrary = {
-  parameters: {
-    docs: {
-      description: { story: 'У тайтла ещё нет статуса в личной библиотеке' },
-    },
-  },
   play: async (context) => {
     const { dialog, popup } = await openDialog(context)
 
@@ -169,14 +155,6 @@ const ItemOutsideLibrary = {
 
 const CompletedItem = {
   args: { currentStatus: 'completed' },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Просмотренный тайтл можно отметить как пересмотренный или удалить из библиотеки',
-      },
-    },
-  },
   play: async (context) => {
     const { dialog } = await openDialog(context)
 
@@ -201,9 +179,6 @@ const CompletedItem = {
 const SignInRequired = {
   parameters: {
     isGuest: true,
-    docs: {
-      description: { story: 'Гость сначала видит окно входа и регистрации' },
-    },
   },
   play: async (context) => {
     const { dialog } = await openDialog(context)
@@ -214,5 +189,5 @@ const SignInRequired = {
   },
 } satisfies TStory
 
-export { DocsPreview, ItemOutsideLibrary, CompletedItem, SignInRequired }
+export { ItemOutsideLibrary, CompletedItem, SignInRequired }
 export default meta

@@ -16,16 +16,12 @@ const text = getEntitiesText('ru')
 const meta = {
   title: 'Entities/UserSession/AuthModal',
   component: AuthModal,
-  tags: ['autodocs'],
   args: { onSuccess: fn() },
   argTypes: {
     onSuccess: {
       control: false,
       description: 'Вызывается после успешного входа',
     },
-  },
-  parameters: {
-    docs: { story: { inline: false, iframeHeight: 440 } },
   },
   beforeEach: () => closeDialog,
   decorators: [
@@ -64,11 +60,6 @@ const getAuthDialog = async (canvasElement: HTMLElement) => {
   const dialog = await preview.findByRole('dialog')
 
   return within(dialog)
-}
-
-const DocsPreview: TStory = {
-  tags: ['!dev'],
-  render: () => meta.render(meta.args),
 }
 
 const Start = {
@@ -149,5 +140,5 @@ const NewPassword = {
   },
 } satisfies TStory
 
-export { DocsPreview, Start, Password, Email, ResetCode, NewPassword }
+export { Start, Password, Email, ResetCode, NewPassword }
 export default meta

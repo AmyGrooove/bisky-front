@@ -47,6 +47,7 @@
   border: 2px solid transparent;
   border-radius: var(--input-radius, var(--border-radius-12));
   background-color: var(--color-dark-lightest);
+  box-shadow: var(--box-shadow);
   cursor: text;
   @include transition((border-color, background-color));
 

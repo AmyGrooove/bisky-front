@@ -22,7 +22,7 @@
   border-radius: var(--border-radius-12);
   background-color: transparent;
   color: var(--color-light-lightest);
-  @include interactive();
+  @include interactive($shadow: drop);
 }
 
 .heading {

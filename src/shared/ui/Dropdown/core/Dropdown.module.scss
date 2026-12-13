@@ -12,7 +12,7 @@
   border: 2px solid var(--color-dark-lightest);
   border-radius: var(--border-radius-12);
   background-color: var(--color-dark-light);
-  box-shadow: 0 0 32px color-alpha(var(--color-dark-deepest), medium);
+  box-shadow: var(--box-shadow-backdrop);
   isolation: isolate;
   transform: translate(0, 0);
   transform-origin: var(--transform-origin);

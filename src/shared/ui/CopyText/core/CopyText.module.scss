@@ -45,7 +45,7 @@
   color: var(--color-accent-lightest);
   font: inherit;
   text-align: inherit;
-  @include interactive();
+  @include interactive($shadow: none);
 }
 
 .label {

@@ -2,10 +2,12 @@
 
 ## Global resources
 
-[src/app/layout.tsx](../src/app/layout.tsx) imports [global.scss](../src/shared/styles/global.scss). The global sheet loads the reset, extends color and radius placeholders on body, and establishes the dark background, light foreground, Roboto font and hidden horizontal overflow.
+[src/app/layout.tsx](../src/app/layout.tsx) imports [global.scss](../src/shared/styles/global.scss). The global sheet loads the reset, extends color, radius and shadow placeholders on body, and establishes the dark background, light foreground, Roboto font and hidden horizontal overflow.
 
 - [colors.scss](../src/shared/styles/variables/colors.scss) owns color custom properties.
 - [borderRadiuses.scss](../src/shared/styles/variables/borderRadiuses.scss) owns border-radius custom properties.
+- [boxShadows.scss](../src/shared/styles/variables/boxShadows.scss) defines `--box-shadow` for individual elements and the darker `--box-shadow-backdrop` for panels.
+- [interactive.scss](../src/shared/styles/mixins/interactive.scss) applies `$shadow: box` by default to the control or its specified target. Use `$shadow: drop` for transparent icons and logos and `$shadow: none` for text links or transparent rows. Controls with custom interactions apply shadows directly to the visible surface.
 - [reusable.scss](../src/shared/styles/reusable.scss) forwards `colorAlpha` and the interactive, liquidGlass, shimmer, transition, textStyle and fadeScaleIn mixins. The shimmer and fadeScaleIn mixins emit their keyframes when included. Reuse their actual signatures instead of copying effects into another file.
 - The [PostCSS plugin](../scripts/postcssComposeTransitions.mjs) automatically combines transitions from `interactive()` and `transition()` for the same compiled selector within one CSS container. Add extra properties with `transition()` on that selector. When `interactive()` takes a `$target`, place the extra transitions on the nested target selector. A regular `transition`, `transition-*`, or `all` declaration for that selector starts a new group.
 - [liquidGlass.scss](../src/shared/styles/mixins/liquidGlass.scss) works with the root [GlassDistortionFilter](../src/routes/layout/RootLayout/core/GlassDistortionFilter/core/GlassDistortionFilter.tsx); changes to the filter identifier or effect need both sources checked.

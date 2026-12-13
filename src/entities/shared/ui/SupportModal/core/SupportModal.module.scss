@@ -46,7 +46,7 @@
 .email {
   color: var(--color-accent-lightest);
   text-underline-offset: 2px;
-  @include interactive();
+  @include interactive($shadow: none);
 }
 
 .socials {
@@ -62,5 +62,5 @@
   display: inline-flex;
   border-radius: var(--border-radius-8);
   color: color-mix(in srgb, var(--color-light-lightest) 60%, transparent);
-  @include interactive();
+  @include interactive($shadow: drop);
 }

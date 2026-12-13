@@ -8,7 +8,7 @@
   color: var(--color-light-lightest);
   text-decoration: none;
   width: fit-content;
-  @include interactive();
+  @include interactive($shadow: none);
   @include transition(background-color);
 
   &_small {
@@ -55,6 +55,7 @@
 
   &_currentUser {
     background-color: var(--color-accent-deepest);
+    box-shadow: var(--box-shadow);
   }
 
   &:hover {

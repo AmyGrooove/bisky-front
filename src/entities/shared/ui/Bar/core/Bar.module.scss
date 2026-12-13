@@ -30,10 +30,11 @@
   color: var(--color-light-deep);
   text-decoration: none;
   @include text-style(12);
-  @include interactive();
+  @include interactive($shadow: none);
 
   &_selected {
     background-color: var(--color-dark-lightest);
+    box-shadow: var(--box-shadow);
     color: var(--color-light-lightest);
   }
 }

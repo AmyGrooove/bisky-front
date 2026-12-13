@@ -1,0 +1,9 @@
+$-shadow: 0 4px 16px;
+$-color: color-mix(in srgb, var(--color-dark-deepest) 20%, transparent);
+
+%box-shadows {
+  --box-shadow: #{$-shadow} #{$-color};
+  --drop-shadow: 0 4px 8px #{$-color};
+  --box-shadow-backdrop: #{$-shadow}
+    color-mix(in srgb, var(--color-dark-deepest) 80%, transparent);
+}

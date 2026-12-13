@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use '@shared/styles/reusable.scss' as *;
+
+$size-variants: (
+  small: (
+    side: 48px,
+    borderRadius: var(--border-radius-12),
+    textStyle: 24,
+    iconSize: 32px,
+  ),
+  big: (
+    side: 100px,
+    borderRadius: var(--border-radius-20),
+    textStyle: 40,
+    iconSize: 60px,
+  ),
+);
+
+.root.root {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background-color: color-alpha(var(--color-dark-deep), medium);
+
+  &_size {
+    @each $variantName, $variantValues in $size-variants {
+      &_#{$variantName} {
+        --icon-size: #{map.get($variantValues, iconSize)};
+
+        width: map.get($variantValues, side);
+        min-width: map.get($variantValues, side);
+        height: map.get($variantValues, side);
+        border-radius: map.get($variantValues, borderRadius);
+        @include text-style(map.get($variantValues, textStyle), 700);
+      }
+    }
+  }
+
+  &_accent {
+    color: var(--color-accent-lightest);
+  }
+}

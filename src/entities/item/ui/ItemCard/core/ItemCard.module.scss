@@ -100,6 +100,7 @@
     inset: 0;
     border: 2px solid transparent;
     border-radius: var(--border-radius-20);
+    box-shadow: var(--box-shadow);
     content: '';
     @include transition(border-color);
   }

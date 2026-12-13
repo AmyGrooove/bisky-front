@@ -39,5 +39,5 @@ $font-weight-variants: 400, 700;
   text-align: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
-  @include interactive();
+  @include interactive($shadow: none);
 }

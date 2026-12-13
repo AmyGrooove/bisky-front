@@ -3,10 +3,10 @@ import type { TIconName } from '@shared/ui/Icon'
 import type { TLibraryStatus } from '../types/TLibraryStatus'
 
 const STATUS_ICONS = {
-  planned: 'eye',
+  planned: 'cassetteTape',
   inProgress: 'play',
   completed: 'check',
-  dropped: 'book',
+  dropped: 'bookMinus',
   rewatched: 'rotateCcw',
   remove: 'eyeOff',
 } as const satisfies Partial<

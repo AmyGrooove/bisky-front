@@ -12,10 +12,6 @@ import { TRIGGER_LABEL } from './TRIGGER_LABEL'
 const meta = {
   title: 'Entities/Shared/SupportModal',
   component: SupportModal,
-  tags: ['autodocs'],
-  parameters: {
-    docs: { story: { inline: false, iframeHeight: 440 } },
-  },
   beforeEach: () => closeDialog,
   decorators: [
     (Story) => (
@@ -29,11 +25,6 @@ const meta = {
 
 type TStory = StoryObj<typeof meta>
 
-const DocsPreview: TStory = {
-  tags: ['!dev'],
-  render: meta.render,
-}
-
 const Opened = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: TRIGGER_LABEL }))
@@ -44,5 +35,5 @@ const Opened = {
   },
 } satisfies TStory
 
-export { DocsPreview, Opened }
+export { Opened }
 export default meta

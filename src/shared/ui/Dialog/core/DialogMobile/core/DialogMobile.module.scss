@@ -33,7 +33,7 @@
   padding: 16px 16px 32px;
   border-radius: var(--border-radius-20) var(--border-radius-20) 0 0;
   background-color: var(--color-dark-light);
-  box-shadow: 0 0 32px color-alpha(var(--color-dark-deepest), medium);
+  box-shadow: var(--box-shadow-backdrop);
   transform: translateY(var(--drawer-swipe-movement-y, 0));
   @include transition(transform, 320ms);
 

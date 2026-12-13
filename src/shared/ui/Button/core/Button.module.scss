@@ -64,6 +64,14 @@ $size-variants: (
 
     &_ghost {
       background-color: transparent;
+      box-shadow: none;
+
+      &.root_iconOnly {
+        .content,
+        .loadingIcon {
+          filter: drop-shadow(var(--drop-shadow));
+        }
+      }
     }
   }
 

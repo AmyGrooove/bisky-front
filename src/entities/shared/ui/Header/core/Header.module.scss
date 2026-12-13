@@ -13,7 +13,7 @@
   padding: 16px 20px;
   border-radius: var(--border-radius-20);
   background-color: color-alpha(var(--color-dark-light), medium);
-  box-shadow: 0 8px 24px color-alpha(var(--color-dark-deepest), medium);
+  box-shadow: var(--box-shadow-backdrop);
   backdrop-filter: blur(16px);
 
   @media (width < 768px) {

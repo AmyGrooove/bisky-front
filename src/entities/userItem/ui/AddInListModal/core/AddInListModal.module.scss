@@ -7,53 +7,16 @@
   grid-auto-rows: 1fr;
   gap: 16px;
 
-  .action {
+  .action.action {
+    width: 100%;
     min-width: 0;
     height: auto;
     min-height: 92px;
-    padding: 8px;
-    border-radius: var(--border-radius-20);
+    overflow-wrap: anywhere;
+    @include library-status-background();
 
-    &_planned {
-      @include library-status-background(planned);
+    @media (width <= 380px) {
+      @include text-style(16, 700);
     }
-
-    &_inProgress {
-      @include library-status-background(inProgress);
-    }
-
-    &_completed,
-    &_rewatched {
-      @include library-status-background(completed);
-    }
-
-    &_dropped {
-      @include library-status-background(dropped);
-    }
-
-    &_remove {
-      background-color: color-mix(
-        in srgb,
-        var(--color-light-deepest) 77%,
-        var(--color-dark-light)
-      );
-    }
-  }
-}
-
-.actionContent {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.actionLabel {
-  overflow-wrap: anywhere;
-  @include text-style(20, 700);
-
-  @media (width <= 380px) {
-    @include text-style(16, 700);
   }
 }

@@ -1,5 +1,3 @@
-@use 'sass:map';
-
 $-backgrounds: (
   planned: color-mix(
       in srgb,
@@ -12,9 +10,19 @@ $-backgrounds: (
       var(--color-system-success) 84%,
       var(--color-dark-light)
     ),
+  rewatched: var(--color-specific-gamma),
   dropped: var(--color-accent-deepest),
+  remove: color-mix(
+      in srgb,
+      var(--color-light-deepest) 77%,
+      var(--color-dark-light)
+    ),
 );
 
-@mixin library-status-background($status) {
-  background-color: map.get($-backgrounds, $status);
+@mixin library-status-background() {
+  @each $status, $background in $-backgrounds {
+    &_#{$status} {
+      background-color: $background;
+    }
+  }
 }

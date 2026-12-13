@@ -1,6 +1,17 @@
 @use '@shared/styles/mixins/transition' as *;
 
-@mixin interactive($target: null) {
+@mixin interactive($target: null, $shadow: box) {
+  $box-shadow: null;
+  $drop-shadow: null;
+
+  @if $shadow == box {
+    $box-shadow: var(--box-shadow);
+  } @else if $shadow == drop {
+    $drop-shadow: drop-shadow(var(--drop-shadow));
+  } @else if $shadow != none {
+    @error 'Unknown interactive shadow: #{$shadow}.';
+  }
+
   $transition-properties: (
     filter,
     transform,
@@ -15,35 +26,39 @@
 
   @if $target {
     #{$target} {
+      box-shadow: $box-shadow;
+      filter: $drop-shadow;
       outline: 2px solid transparent;
       outline-offset: 2px;
       @include transition($transition-properties);
     }
 
     &:hover #{$target} {
-      filter: brightness(1.2);
+      filter: $drop-shadow brightness(1.2);
     }
 
     &:active #{$target} {
       transform: scale(0.95);
-      filter: brightness(0.8);
+      filter: $drop-shadow brightness(0.8);
     }
 
     #{$target}:focus-visible {
       outline-color: var(--color-accent-lightest);
     }
   } @else {
+    box-shadow: $box-shadow;
+    filter: $drop-shadow;
     outline: 2px solid transparent;
     outline-offset: 2px;
     @include transition($transition-properties);
 
     &:hover {
-      filter: brightness(1.2);
+      filter: $drop-shadow brightness(1.2);
     }
 
     &:active {
       transform: scale(0.95);
-      filter: brightness(0.8);
+      filter: $drop-shadow brightness(0.8);
     }
 
     &:focus-visible {

@@ -56,6 +56,7 @@
   height: 8px;
   border-radius: var(--border-radius-100);
   background-color: var(--color-dark-lightest);
+  box-shadow: var(--box-shadow);
 }
 
 .indicator {
@@ -76,6 +77,7 @@
   outline-offset: 2px;
   background-color: var(--color-accent-deep);
   cursor: grab;
+  box-shadow: var(--box-shadow);
   @include transition((outline-color, transform));
 
   &:hover {

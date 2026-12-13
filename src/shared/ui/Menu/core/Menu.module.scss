@@ -33,7 +33,7 @@
   color: var(--color-light-lightest);
   text-align: start;
   text-decoration: none;
-  @include interactive();
+  @include interactive($shadow: none);
   @include transition((background-color, color));
   outline-offset: -2px;
 

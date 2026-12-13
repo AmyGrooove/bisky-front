@@ -17,7 +17,7 @@ $type-colors: (
   overflow: hidden;
   border-radius: var(--border-radius-16);
   background-color: var(--color-dark-light);
-  box-shadow: 0 0 32px color-alpha(var(--color-dark-deepest), medium);
+  box-shadow: var(--box-shadow-backdrop);
   pointer-events: auto;
   padding: 16px;
   transform: scale(calc(max(0, 1 - (var(--toast-index) * 0.06))))

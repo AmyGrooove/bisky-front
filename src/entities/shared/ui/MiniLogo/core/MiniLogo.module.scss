@@ -6,7 +6,7 @@
   gap: 4px;
   text-decoration: none;
   width: fit-content;
-  @include interactive();
+  @include interactive($shadow: drop);
 
   :where(&) {
     color: var(--color-accent-lightest);

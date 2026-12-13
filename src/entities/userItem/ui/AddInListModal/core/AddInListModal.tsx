@@ -1,8 +1,6 @@
 import { STATUS_ICONS } from '@entities/userItem/static/STATUS_ICONS'
 import { cn } from '@shared/functions/utility/cn'
-import { Button } from '@shared/ui/Button'
-import { Icon } from '@shared/ui/Icon'
-import { Text } from '@shared/ui/Text'
+import { VerticalButton } from '@shared/ui/Button'
 
 import type { IAddInListModalProps } from '../types/IAddInListModalProps'
 import st from './AddInListModal.module.scss'
@@ -14,19 +12,15 @@ const AddInListModal = (props: IAddInListModalProps) => {
   return (
     <div className={st.root}>
       {actions.map((action) => (
-        <Button
+        <VerticalButton
           className={cn(st.action, st[`action_${action}`])}
+          icon={STATUS_ICONS[action]}
           key={action}
           onClick={() => void handleAction(action)}
-          variant="ghost"
+          size="big"
         >
-          <span className={st.actionContent}>
-            <Icon name={STATUS_ICONS[action]} size={36} />
-            <Text className={st.actionLabel} render={<span />}>
-              {text.userItem.addInListModal.actions[action]}
-            </Text>
-          </span>
-        </Button>
+          {text.userItem.addInListModal.actions[action]}
+        </VerticalButton>
       ))}
     </div>
   )

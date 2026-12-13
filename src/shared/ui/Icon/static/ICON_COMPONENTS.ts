@@ -1,6 +1,7 @@
 import {
   AlertCircle,
-  Book,
+  BookMinus,
+  CassetteTape,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -42,8 +43,9 @@ import { VkIcon } from '../icons/VkIcon'
 
 const ICON_COMPONENTS = {
   alertCircle: AlertCircle,
-  book: Book,
+  bookMinus: BookMinus,
   boosty: BoostyIcon,
+  cassetteTape: CassetteTape,
   check: Check,
   chevronDown: ChevronDown,
   chevronLeft: ChevronLeft,

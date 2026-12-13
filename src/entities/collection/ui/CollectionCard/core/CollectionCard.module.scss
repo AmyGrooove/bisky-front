@@ -33,6 +33,10 @@
   border-radius: var(--border-radius-20);
   background-color: var(--color-dark-light);
   color: var(--color-light-lightest);
+
+  &:has(.link) {
+    box-shadow: var(--box-shadow);
+  }
 }
 
 .poster {
@@ -52,6 +56,7 @@
   min-inline-size: 0;
   margin-inline-start: auto;
   background-color: var(--color-dark-lightest);
+  box-shadow: var(--box-shadow);
   z-index: 1;
 }
 

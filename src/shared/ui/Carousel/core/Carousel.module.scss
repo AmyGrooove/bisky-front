@@ -9,6 +9,7 @@ $carousel-gaps: 12, 16, 20, 24;
   &_draggable {
     .viewport {
       cursor: grab;
+      box-shadow: var(--box-shadow);
 
       &:active {
         cursor: grabbing;

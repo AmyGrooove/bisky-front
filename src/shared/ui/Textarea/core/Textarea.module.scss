@@ -46,6 +46,7 @@
   outline: 2px solid transparent;
   outline-offset: 2px;
   background-color: var(--color-dark-lightest);
+  box-shadow: var(--box-shadow);
   cursor: text;
   @include transition((border-color, outline-color, background-color));
 
